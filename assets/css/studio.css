@@ -47,8 +47,6 @@
 .signature-text strong { display: flex; align-items: center; gap: 8px; font-size: clamp(18px,1.5vw,22px); font-weight: 620; letter-spacing: -.035em; }
 .signature-text .icon { width: 14px; height: 14px; flex: none; color: var(--studio-muted); transition: transform .18s; }
 .signature-text > span { color: var(--studio-muted); font-size: clamp(13px,1.05vw,15px); }
-.signature:is(:hover,:focus-visible) strong { color: var(--studio-blue); }
-.signature:is(:hover,:focus-visible) .icon { transform: translateY(2px); color: currentColor; }
 .landing h1 { font-size: clamp(44px,5.05vw,75px); font-weight: 610; line-height: 1.005; letter-spacing: -.063em; }
 .landing-summary { color: var(--studio-muted); max-width: 38ch; font-size: clamp(17px,1.38vw,21px); line-height: 1.45; margin: clamp(18px,2.1vw,31px) 0; }
 .landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 23px; }
@@ -180,6 +178,7 @@
 .sample-reply mark { background:#dbe8ff; color:#123975; }
 .case-related { display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--studio-blue); text-decoration:underline; text-underline-offset:4px; }
 .case-panel .case-related { color:#c6ddff; }
+.film-chapter-note { grid-column: 1 / -1; margin: 2px 0 0; color: var(--studio-muted); font-size: 13.5px; line-height: 1.4; min-height: 1.4em; }
 .deal-open { grid-column:1 / -1; display:inline-flex; align-items:center; gap:8px; justify-self:start; min-height:44px; color:var(--studio-blue); font-weight:550; font-size:14px; }
 .deal-open:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:4px; }
 .deal-open .icon { width:16px; height:16px; flex:none; }

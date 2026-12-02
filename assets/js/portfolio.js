@@ -8,6 +8,13 @@
   const dealDialog = document.querySelector("#deal-dialog");
   const dealOpen = document.querySelector(".deal-open");
   const chapterList = document.querySelector(".film-chapters");
+  const chapterNote = document.querySelector("#film-chapter-note");
+  const chapterNotes = {
+    request: "Клиент пишет модель и память в Telegram — ассистент уточняет только город.",
+    catalog: "Сверка с каталогом: проверены наличие и цена именно выбранной комплектации.",
+    deal: "Цвет, память и город сохраняются в полях карточки сделки Битрикс24.",
+    handoff: "Менеджер принимает диалог с готовым контекстом, а автоответы ставятся на паузу.",
+  };
   const chapters = Array.from(chapterList.querySelectorAll("button"), (button) => ({
     button,
     start: Number(button.dataset.start),
@@ -48,8 +55,13 @@
       const end = next?.start ?? video.duration;
       const progress = end > start ? Math.max(0, Math.min(1, (time - start) / (end - start))) : 0;
       button.style.setProperty("--chapter-progress", progress);
-      if (time >= start && (!next || time < end)) button.setAttribute("aria-current", "step");
-      else button.removeAttribute("aria-current");
+      if (time >= start && (!next || time < end)) {
+        button.setAttribute("aria-current", "step");
+        const nextText = chapterNotes[button.dataset.chapter];
+        if (chapterNote && nextText && chapterNote.textContent !== nextText) {
+          chapterNote.textContent = nextText;
+        }
+      } else button.removeAttribute("aria-current");
     });
   };
   const seekInline = (time) => {
@@ -157,7 +169,7 @@
     const portrait = narrowFilm.matches;
     const fullUrl = portrait ? "media/hero-bitrix-9x16-v10.mp4" : filmUrl;
     fullFilm.style.aspectRatio = portrait ? "9 / 16" : "16 / 9";
-    fullFilm.poster = portrait ? "assets/img/hero-bitrix-portrait-v4.webp" : video.poster;
+    fullFilm.poster = portrait ? "assets/img/hero-bitrix-portrait-v5.webp" : video.poster;
     fullFilm.preload = "auto";
     if (fullFilm.getAttribute("src") !== fullUrl) fullFilm.src = fullUrl;
     fullFilm.currentTime = video.currentTime;
