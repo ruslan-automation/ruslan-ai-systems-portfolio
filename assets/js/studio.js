@@ -6,7 +6,7 @@
   const landing = document.querySelector(".landing");
   const film = document.getElementById("story-video");
   const contact = document.getElementById("contact");
-  const desktop = matchMedia("(min-width:900px) and (min-height:620px) and (prefers-reduced-motion:no-preference)");
+  const desktop = matchMedia("(min-width:900px) and (min-height:540px) and (prefers-reduced-motion:no-preference)");
   const reduced = matchMedia("(prefers-reduced-motion:reduce)");
   const navigation = [...header.querySelectorAll("nav a[href^='#']")];
   const sections = ["experience","works","about","contact"].map(id => document.getElementById(id));
