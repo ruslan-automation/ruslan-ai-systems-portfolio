@@ -22,7 +22,7 @@
   }));
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const narrowFilm = matchMedia("(max-width: 640px)");
-  const filmUrl = "media/hero-bitrix-16x9-v10.mp4";
+  const filmUrl = "media/hero-bitrix-16x9-v11.mp4";
   let userPaused = false;
   let explicitPlayback = false;
   let inView = false;
@@ -167,7 +167,7 @@
     dialog.showModal();
     document.body.classList.add("modal-open");
     const portrait = narrowFilm.matches;
-    const fullUrl = portrait ? "media/hero-bitrix-9x16-v10.mp4" : filmUrl;
+    const fullUrl = portrait ? "media/hero-bitrix-9x16-v11.mp4" : filmUrl;
     fullFilm.style.aspectRatio = portrait ? "9 / 16" : "16 / 9";
     fullFilm.poster = portrait ? "assets/img/hero-bitrix-portrait-v5.webp" : video.poster;
     fullFilm.preload = "auto";

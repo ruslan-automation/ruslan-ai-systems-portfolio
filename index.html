@@ -87,7 +87,7 @@
     <div class="film-chapters" role="group" aria-label="Главы ролика" hidden><button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="story-video">Запрос</button><button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="story-video">Каталог</button><button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="story-video">Сделка</button><button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="story-video">Менеджер</button></div>
     <p class="film-chapter-note" id="film-chapter-note" aria-live="polite">Клиент пишет модель и память в Telegram — ассистент уточняет только город.</p>
     <a class="deal-open" href="assets/img/deal-fields.webp" aria-controls="deal-dialog"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#file-text"></use></svg> Что сохранилось в CRM <span aria-hidden="true">↗</span></a>
-    <noscript><a href="media/hero-bitrix-16x9-v10.mp4">Смотреть ролик</a></noscript>
+    <noscript><a href="media/hero-bitrix-16x9-v11.mp4">Смотреть ролик</a></noscript>
   </figcaption>
 </figure></div></section></div><section id="experience" class="case-stage" aria-labelledby="experience-title">
  <div class="case-light" aria-hidden="true"></div><div class="case-pin"><div class="container case-layout">
@@ -99,21 +99,15 @@
 <div class="section-heading">
 <h2 id="projects-title">Демо-проекты</h2>
 <div class="demo-channels" data-delay="100">
-<p>Общее меню демо</p>
+<p>Запустить все демо в одном боте</p>
 <div class="channel-links">
 <a class="channel-link" href="https://t.me/RZAutomationBot" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="icon">
-<use href="assets/icons/lucide.svg#send"></use></svg>Telegram
-                <svg aria-hidden="true" class="icon small-icon">
-<use href="assets/icons/lucide.svg#arrow-up-right"></use>
-</svg>
+<svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#send"></use></svg>Telegram
+<svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg>
 </a>
 <a class="channel-link" href="https://max.ru/se13981254_1_bot" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" class="icon">
-<use href="assets/icons/lucide.svg#message-circle"></use></svg>MAX
-                <svg aria-hidden="true" class="icon small-icon">
-<use href="assets/icons/lucide.svg#arrow-up-right"></use>
-</svg>
+<svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#message-circle"></use></svg>MAX
+<svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg>
 </a>
 </div>
 </div>
@@ -124,48 +118,75 @@
 </div></a><button aria-label="Воспроизвести превью" class="knowledge-preview-toggle" hidden="" title="Воспроизвести превью" type="button">
 <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg>
 </button></div>
-<div class="feature-content"><h3>Ответы по документам</h3><p class="feature-desc">Ассистент находит ответ и показывает, каким фрагментом документа он подтверждён.</p><fieldset class="sample-deck" id="delivery-example"><legend>Выберите вопрос</legend>
-<input aria-controls="sample-q-reply" checked="" class="deck-input" id="sample-q" name="delivery-question" type="radio"/><input aria-controls="sample-deadline-reply" class="deck-input" id="sample-deadline" name="delivery-question" type="radio"/><div class="sample-options"><label for="sample-q">Во сколько доставите в субботу?</label><label for="sample-deadline">До какого времени оформить заказ?</label></div>
-<div aria-atomic="true" aria-live="polite" class="sample-replies"><div class="sample-reply" id="sample-q-reply"><small>Ответ ассистента</small>
-<p class="sample-answer">В субботу доставляем с 9:00 до 14:00.</p><small class="sample-source"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#file-text"></use></svg>Условия доставки.pdf</small>
-<p>Доставка <mark>в субботу с 9:00 до 14:00</mark>. Заказ оформляется до пятницы, 16:00.</p></div><div class="sample-reply" id="sample-deadline-reply"><small>Ответ ассистента</small>
-<p class="sample-answer">До пятницы, 16:00.</p><small class="sample-source"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#file-text"></use></svg>Условия доставки.pdf</small>
-<p>Доставка в субботу с 9:00 до 14:00. Заказ оформляется <mark>до пятницы, 16:00</mark>.</p></div></div></fieldset>
-<a class="feature-link" href="project-knowledge.html">Посмотреть ответ с источником <span aria-hidden="true">→</span></a></div></article>
-<article class="project" data-delay="90" data-demo="consultant" data-project-preview="" id="consultant">
+<div class="feature-content"><h3>Ответы по документам</h3><p class="feature-desc">Ассистент отвечает строго по загруженному регламенту, подсвечивает источник и не додумывает отсутствующие условия.</p><fieldset class="sample-deck" id="delivery-example"><legend>Проверьте три ситуации прямо здесь</legend>
+<input aria-controls="sample-q-reply" checked="" class="deck-input" id="sample-q" name="delivery-question" type="radio"/>
+<input aria-controls="sample-deadline-reply" class="deck-input" id="sample-deadline" name="delivery-question" type="radio"/>
+<input aria-controls="sample-sunday-reply" class="deck-input" id="sample-sunday" name="delivery-question" type="radio"/>
+<div class="sample-options">
+  <label for="sample-q">Во сколько доставите в субботу?</label>
+  <label for="sample-deadline">До какого времени оформить заказ?</label>
+  <label for="sample-sunday">А в воскресенье привезёте?</label>
+</div>
+<div aria-atomic="true" aria-live="polite" class="sample-replies">
+  <div class="sample-reply" id="sample-q-reply"><small>Ответ ассистента</small>
+    <p class="sample-answer">В субботу доставляем с 9:00 до 14:00.</p><small class="sample-source"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#file-text"></use></svg>Условия доставки.pdf</small>
+    <p>Доставка <mark>в субботу с 9:00 до 14:00</mark>. Заказ оформляется до пятницы, 16:00.</p></div>
+  <div class="sample-reply" id="sample-deadline-reply"><small>Ответ ассистента</small>
+    <p class="sample-answer">До пятницы, 16:00.</p><small class="sample-source"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#file-text"></use></svg>Условия доставки.pdf</small>
+    <p>Доставка в субботу с 9:00 до 14:00. Заказ оформляется <mark>до пятницы, 16:00</mark>.</p></div>
+  <div class="sample-reply" id="sample-sunday-reply"><small>Защита от выдумок (ответа нет в файле)</small>
+    <p class="sample-answer">В регламенте нет данных о воскресной доставке — передаю вопрос менеджеру.</p><small class="sample-source"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#file-text"></use></svg>Условия доставки.pdf · Проверка границ</small>
+    <p>В документе указана только суббота. <mark>Модель не придумывает условия</mark> и переводит запрос сотруднику.</p></div>
+</div></fieldset>
+<a class="feature-link" href="project-knowledge.html">Открыть полное демо с загрузкой файла <span aria-hidden="true">→</span></a></div></article>
+
+<article class="project" data-demo="dashboard" id="dashboard">
+<a class="project-link" href="project-dashboard.html">
+<div class="project-cover project-cover--film">
+<img alt="Превью дашборда: записи бота, записи после передачи, состоявшиеся визиты и список диалогов без ответа" height="600" loading="lazy" src="assets/img/dashboard-teaser-poster-v1.webp" width="960" style="object-fit:cover;"/>
+</div>
+<h3>Дашборд руководителя сети студий</h3>
+<p class="project-summary">Живой веб-макет в браузере: фильтры филиалов, сверка amoCRM + YCLIENTS и разбор обращений без ответа.</p>
+<span class="project-action"><span>Открыть интерактивный макет</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
+</a>
+</article>
+
+<article class="project" data-demo="consultant" data-project-preview="" id="consultant">
 <a class="project-link" href="project-consultant.html">
 <div class="project-cover project-cover--film">
-<video aria-label="Превью: консультант уточняет тип холодильника, обновляет бюджет и сохраняет пожелания к кухне" data-src="media/consultant-teaser-v2.mp4" height="600" id="consultant-preview" loop="" muted="" playsinline="" poster="assets/img/consultant-teaser-poster-v2.webp" preload="none" width="960"></video>
+<video aria-label="Превью: консультант уточняет тип холодильника, обновляет бюджет и сохраняет пожелания к кухне" data-src="media/consultant-teaser-v3.mp4" height="600" id="consultant-preview" loop="" muted="" playsinline="" poster="assets/img/consultant-teaser-poster-v3.webp" preload="none" width="960"></video>
 </div>
 <h3>ИИ-консультант по кухне</h3>
-<p class="project-summary">Уточняет пожелания и сохраняет контекст при смене бюджета.</p>
-<span class="project-action"><span>Посмотреть диалог</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
+<p class="project-summary">Принимает текст и голос, пересчитывает параметры при смене бюджета и держит контекст разговора.</p>
+<span class="project-action"><span>Посмотреть диалог и смену бюджета</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
 </a>
 <button aria-label="Воспроизвести превью" class="knowledge-preview-toggle" hidden="" title="Воспроизвести превью" type="button">
 <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg>
 </button>
 </article>
-<article class="project" data-delay="0" data-demo="quiz" data-project-preview="" id="quiz">
+
+<article class="project" data-demo="quiz" data-project-preview="" id="quiz">
 <a class="project-link" href="project-questionnaire.html">
 <div class="project-cover project-cover--film">
-<video aria-label="Превью: выбор планировки кухни и итог анкеты" data-src="media/questionnaire-teaser-v2.mp4" height="600" id="questionnaire-preview" loop="" muted="" playsinline="" poster="assets/img/questionnaire-teaser-poster-v2.webp" preload="none" width="960"></video>
+<video aria-label="Превью: выбор планировки кухни и итог анкеты" data-src="media/questionnaire-teaser-v3.mp4" height="600" id="questionnaire-preview" loop="" muted="" playsinline="" poster="assets/img/questionnaire-teaser-poster-v2.webp" preload="none" width="960"></video>
 </div>
 <h3>Анкета для заказа кухни</h3>
-<p class="project-summary">Собирает параметры кухни в готовый итог для менеджера.</p>
+<p class="project-summary">Кнопочный сценарий на n8n: четыре предсказуемых шага с возвратом назад и чистой сводкой менеджеру.</p>
 <span class="project-action"><span>Посмотреть итог анкеты</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
 </a>
 <button aria-label="Воспроизвести превью" class="knowledge-preview-toggle" hidden="" title="Воспроизвести превью" type="button">
 <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg>
 </button>
 </article>
-<article class="project" data-delay="90" data-demo="voice" data-project-preview="" id="voice">
+
+<article class="project" data-demo="voice" data-project-preview="" id="voice">
 <a class="project-link" href="project-voice.html">
 <div class="project-cover project-cover--film">
-<video aria-label="Превью: голосовой администратор уточняет время и подтверждает запись" data-src="media/voice-teaser-v1.mp4" height="600" id="voice-preview" loop="" muted="" playsinline="" poster="assets/img/voice-teaser-poster-v1.webp" preload="none" width="960"></video>
+<video aria-label="Превью: голосовой администратор уточняет время и подтверждает запись" data-src="media/voice-teaser-v2.mp4" height="600" id="voice-preview" loop="" muted="" playsinline="" poster="assets/img/voice-teaser-poster-v1.webp" preload="none" width="960"></video>
 </div>
 <h3>Голосовой администратор</h3>
-<p class="project-summary">Уточняет время голосом и подтверждает тестовую запись.</p>
-<span class="project-action"><span>Посмотреть пример звонка</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
+<p class="project-summary">Уточняет время голосом, оформляет запись и выводит расшифровку и карточку визита прямо на странице.</p>
+<span class="project-action"><span>Посмотреть разбор звонка</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
 </a>
 <button aria-label="Воспроизвести превью" class="knowledge-preview-toggle" hidden="" title="Воспроизвести превью" type="button">
 <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg>
