@@ -7,7 +7,7 @@
   <meta content="Интерактивный веб-макет дашборда руководителя поверх amoCRM и YCLIENTS: разделение записей бота и администратора, состоявшиеся визиты и список диалогов без ответа." name="description"/>
   <link href="https://ruslanzaynullin.ru/project-dashboard.html" rel="canonical"/>
   <meta content="Дашборд руководителя сети студий | Руслан Зайнуллин" property="og:title"/>
-  <meta content="Веб-инструмент поверх amoCRM и YCLIENTS: записи ассистента, дожим администратором, визиты и контроль диалогов без ответа." property="og:description"/>
+  <meta content="Веб-инструмент поверх amoCRM и YCLIENTS: записи ассистента, записи после передачи администратору, визиты и контроль диалогов без ответа." property="og:description"/>
   <meta content="https://ruslanzaynullin.ru/assets/img/portfolio-share.png?v=20261202" property="og:image"/>
   <meta content="website" property="og:type"/>
   <meta content="https://ruslanzaynullin.ru/project-dashboard.html" property="og:url"/>
@@ -65,9 +65,10 @@
       min-height: 34px; padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 560;
       color: #4b5c73; background: transparent; border: 1px solid transparent;
     }
-    .dash-tab[aria-selected="true"] { background: #183b74; color: #ffffff; }
-    .dash-tab:not([aria-selected="true"]):hover { background: #eaf0f9; }
+    .dash-tab[aria-pressed="true"] { background: #183b74; color: #ffffff; }
+    .dash-tab:not([aria-pressed="true"]):hover { background: #eaf0f9; }
     .dash-rows { list-style: none; margin: 0; padding: 0; }
+    .dash-rows > li { margin: 0; padding: 0; }
     .dash-row {
       width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px;
       padding: 14px 18px; border-bottom: 1px solid #edf1f7; text-align: left; background: #ffffff;
@@ -171,13 +172,13 @@
 
       <div class="dash-body">
         <div class="dash-list-pane">
-          <div class="dash-tabs" role="tablist" aria-label="Фильтр обращений">
-            <button type="button" class="dash-tab" role="tab" data-tab="all" aria-selected="true">Все примеры</button>
-            <button type="button" class="dash-tab" role="tab" data-tab="bot" aria-selected="false">Записал бот</button>
-            <button type="button" class="dash-tab" role="tab" data-tab="admin" aria-selected="false">После передачи</button>
-            <button type="button" class="dash-tab" role="tab" data-tab="wait" aria-selected="false">Нужен ответ</button>
+          <div class="dash-tabs" role="group" aria-label="Фильтр обращений">
+            <button type="button" class="dash-tab" data-tab="all" aria-pressed="true">Все примеры</button>
+            <button type="button" class="dash-tab" data-tab="bot" aria-pressed="false">Записал бот</button>
+            <button type="button" class="dash-tab" data-tab="admin" aria-pressed="false">После передачи</button>
+            <button type="button" class="dash-tab" data-tab="wait" aria-pressed="false">Нужен ответ</button>
           </div>
-          <div id="dash-rows" class="dash-rows" role="list"></div>
+          <ul id="dash-rows" class="dash-rows"></ul>
         </div>
 
         <aside class="dash-inspector" id="dash-inspector" aria-live="polite"></aside>
@@ -212,9 +213,9 @@
   </main>
 
   <div class="container next-wrap">
-    <a class="next-demo" href="project-knowledge.html">
-      <img alt="" loading="lazy" src="assets/img/knowledge-dynamic-teaser-v1.webp"/>
-      <span><small>Следующее демо</small><strong>Ответы по документам</strong></span>
+    <a class="next-demo" href="project-consultant.html">
+      <img alt="" loading="lazy" src="assets/img/consultant-teaser-poster-v3.webp"/>
+      <span><small>Следующее демо</small><strong>ИИ-консультант по кухне</strong></span>
       <span aria-hidden="true" class="next-arrow">→</span>
     </a>
   </div>
@@ -330,12 +331,12 @@
         state.selectedId = current.id;
 
         rowsEl.innerHTML = filtered.length ? filtered.map(item => `
-          <button type="button" class="dash-row" role="listitem" data-id="${item.id}" aria-current="${item.id === current.id}">
+          <li><button type="button" class="dash-row" data-id="${item.id}" aria-current="${item.id === current.id}">
             <span class="dash-row-title">${item.service}</span>
             <span class="dash-pill ${item.pillClass}">${item.pill}</span>
             <span class="dash-row-sub">${item.branchName} · ${item.client} — ${item.summary}</span>
-          </button>
-        `).join("") : `<div style="padding:24px 18px;color:#56667c;font-size:14px;">За выбранные 7 дней в этом филиале нет зависших обращений без ответа. Переключите период на «30 дней» или вкладку «Все примеры».</div>`;
+          </button></li>
+        `).join("") : `<li style="padding:24px 18px;color:#56667c;font-size:14px;">За выбранные 7 дней в этом филиале нет зависших обращений без ответа. Переключите период на «30 дней» или вкладку «Все примеры».</li>`;
 
         insEl.innerHTML = `
           <div class="dash-ins-head">
@@ -377,7 +378,7 @@
 
       function setTab(tab) {
         state.tab = tab;
-        document.querySelectorAll("[data-tab]").forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
+        document.querySelectorAll("[data-tab]").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.tab === tab)));
         render();
       }
 
