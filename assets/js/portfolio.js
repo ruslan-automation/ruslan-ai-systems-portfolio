@@ -331,5 +331,35 @@
   motion.addEventListener("change", reconcileMotion);
   filmOpen.addEventListener("click", reconcileMotion);
   dialog.addEventListener("close", reconcileMotion);
+  const copyBtn = document.querySelector("#copy-email");
+  if (copyBtn) {
+    let copyTimer = null;
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email || "rzaynullin108@gmail.com";
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(email);
+        copied = true;
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = email;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { copied = document.execCommand("copy"); } catch {}
+        area.remove();
+      }
+      if (copied) {
+        copyBtn.textContent = "Скопировано ✓";
+        copyBtn.classList.add("is-copied");
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.textContent = "Скопировать почту";
+          copyBtn.classList.remove("is-copied");
+        }, 2200);
+      }
+    });
+  }
   reconcileMotion();
 })();
