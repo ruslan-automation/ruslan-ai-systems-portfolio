@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#0b1526"/>
-  <text x="9" y="44" font-family="Onest, system-ui, -apple-system, Segoe UI, sans-serif" font-size="29" font-weight="700" letter-spacing="-1" fill="#f8fafc">RZ</text>
-  <circle cx="52" cy="40.5" r="4.5" fill="#3b82f6"/>
+  <path d="M16 0h42c3.3 0 6 2.7 6 6v42c0 8.8-7.2 16-16 16H6c-3.3 0-6-2.7-6-6V16C0 7.2 7.2 0 16 0z" fill="#0d0d0d"/>
+  <text x="11" y="44" font-family="system-ui,-apple-system,sans-serif" font-size="31" font-weight="800" letter-spacing="-2" fill="#f4eee4">RZ</text>
+  <circle cx="53" cy="40" r="4.5" fill="#f05a28"/>
 </svg>
