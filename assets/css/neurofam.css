@@ -71,8 +71,8 @@
   --nf-ivory-card: #ffffff;
   --nf-ivory-tint: #ebe3d5;
   --nf-ink: #10100f;
-  --nf-ink-body: rgba(16, 16, 15, 0.74);
-  --nf-ink-muted: rgba(16, 16, 15, 0.52);
+  --nf-ink-body: rgba(16, 16, 15, 0.72);
+  --nf-ink-muted: rgba(16, 16, 15, 0.5);
   --nf-light: #f4eee4;
   --nf-light-body: rgba(244, 238, 228, 0.78);
   --nf-light-muted: rgba(244, 238, 228, 0.52);
@@ -80,11 +80,11 @@
   --nf-orange-hover: #ff6b38;
   --nf-orange-deep: #c93d12;
   --nf-emerald: #10b981;
-  --nf-line-dark: rgba(244, 238, 228, 0.14);
+  --nf-line-dark: rgba(244, 238, 228, 0.13);
   --nf-line-dark-strong: rgba(244, 238, 228, 0.24);
   --nf-line-light: rgba(16, 16, 15, 0.14);
-  --nf-grid-dark: rgba(244, 238, 228, 0.045);
-  --nf-grid-light: rgba(16, 16, 15, 0.045);
+  --nf-grid-dark: rgba(244, 238, 228, 0.042);
+  --nf-grid-light: rgba(16, 16, 15, 0.042);
   --nf-display: "Oswald", "Onest", sans-serif;
   --nf-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --nf-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -218,17 +218,18 @@ img, video, svg {
 }
 
 .nf-sheet {
-  border-radius: 36px 36px 0 0;
-  margin-top: -28px;
+  border-radius: 40px 40px 0 0;
+  margin-top: -36px;
   z-index: 2;
-  box-shadow: 0 -24px 64px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 -28px 72px rgba(0, 0, 0, 0.36);
 }
 
 .nf-sheet--z3 { z-index: 3; }
 .nf-sheet--z4 { z-index: 4; }
+.nf-sheet--z5 { z-index: 5; }
 
 .nf-container {
-  width: min(calc(100% - clamp(32px, 8vw, 128px)), 1312px);
+  width: min(calc(100% - clamp(32px, 8vw, 136px)), 1320px);
   margin-inline: auto;
 }
 
@@ -267,19 +268,18 @@ img, video, svg {
 }
 
 .nf-header.on-ivory.is-scrolled {
-  background: rgba(244, 238, 228, 0.84);
+  background: rgba(244, 238, 228, 0.86);
 }
 
 .nf-brand {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   font-family: var(--nf-sans);
   font-size: 1.42rem;
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1;
   min-height: 44px;
-  align-items: center;
 }
 
 .nf-brand span {
@@ -360,7 +360,7 @@ img, video, svg {
   opacity: 0.85;
 }
 
-/* Mobile Full-Screen Drawer (Neurofam Style) */
+/* Mobile Full-Screen Drawer */
 .nf-drawer {
   position: fixed;
   inset: 0;
@@ -427,7 +427,7 @@ img, video, svg {
   justify-content: center;
   gap: 10px;
   height: 52px;
-  padding: 0 26px;
+  padding: 0 28px;
   border-radius: 14px 5px 14px 5px;
   background: var(--nf-orange);
   color: #ffffff;
@@ -435,14 +435,14 @@ img, video, svg {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 14px 34px -10px rgba(240, 90, 40, 0.58);
+  box-shadow: 0 16px 36px -10px rgba(240, 90, 40, 0.56);
   transition: background 0.18s ease, transform 0.22s var(--nf-ease), box-shadow 0.22s ease;
 }
 
 .nf-btn:hover {
   background: var(--nf-orange-hover);
   transform: translateY(-2px);
-  box-shadow: 0 18px 40px -10px rgba(240, 90, 40, 0.72);
+  box-shadow: 0 20px 44px -10px rgba(240, 90, 40, 0.72);
 }
 
 .nf-btn--ghost {
@@ -458,25 +458,11 @@ img, video, svg {
   box-shadow: none;
 }
 
-.nf-btn--dark-ghost {
-  background: transparent;
-  border: 1px solid rgba(16, 16, 15, 0.28);
-  color: var(--nf-ink);
-  box-shadow: none;
-}
-
-.nf-btn--dark-ghost:hover {
-  background: var(--nf-ink);
-  border-color: var(--nf-ink);
-  color: var(--nf-light);
-  box-shadow: none;
-}
-
 /* Vertical Rotated Section Index Rail */
 .nf-grid-with-rail {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 44px);
+  gap: clamp(24px, 3.4vw, 48px);
   align-items: start;
 }
 
@@ -491,7 +477,7 @@ img, video, svg {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
-  padding-top: 4px;
+  padding-top: 6px;
   user-select: none;
 }
 
@@ -514,9 +500,9 @@ img, video, svg {
 /* Display Typography */
 .nf-display-h2 {
   font-family: var(--nf-display);
-  font-size: clamp(44px, 5.5vw, 84px);
+  font-size: clamp(46px, 5.6vw, 86px);
   font-weight: 700;
-  line-height: 1.03;
+  line-height: 1.02;
   letter-spacing: -0.018em;
   text-transform: uppercase;
 }
@@ -528,22 +514,22 @@ img, video, svg {
 /* Reveal Animation */
 .reveal-pending {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(24px);
 }
 
 .is-visible {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 0.6s var(--nf-ease) var(--reveal-delay, 0ms), transform 0.6s var(--nf-ease) var(--reveal-delay, 0ms);
+  transition: opacity 0.65s var(--nf-ease) var(--reveal-delay, 0ms), transform 0.65s var(--nf-ease) var(--reveal-delay, 0ms);
 }
 
 /* =========================================================
-   SECTION 0: HERO (Dark + 72px Grid + Warm Ember Glow)
+   SECTION 0: HERO (Dark + 72px Grid + Warm Ember Studio Portrait)
    ========================================================= */
 .nf-hero {
   position: relative;
-  min-height: min(96svh, 860px);
-  padding: calc(var(--nf-header-h) + clamp(32px, 5vh, 64px)) 0 clamp(64px, 7vh, 96px);
+  min-height: min(98svh, 880px);
+  padding: calc(var(--nf-header-h) + clamp(36px, 5.5vh, 72px)) 0 clamp(76px, 8vh, 112px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -554,8 +540,8 @@ img, video, svg {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(680px 520px at 78% 42%, rgba(240, 90, 40, 0.22), transparent 68%),
-    radial-gradient(460px 360px at 14% 82%, rgba(240, 90, 40, 0.08), transparent 72%);
+    radial-gradient(720px 540px at 78% 44%, rgba(240, 90, 40, 0.24), transparent 68%),
+    radial-gradient(480px 380px at 14% 82%, rgba(240, 90, 40, 0.08), transparent 72%);
   pointer-events: none;
 }
 
@@ -565,16 +551,15 @@ img, video, svg {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
   align-items: center;
-  gap: clamp(36px, 5vw, 72px);
+  gap: clamp(40px, 5.5vw, 80px);
 }
 
-/* Top Pill (Echoing Neurofam Blitz Banner) */
 .nf-status-pill {
   display: inline-flex;
   align-items: center;
   gap: 14px;
   padding: 10px 12px 10px 16px;
-  margin-bottom: clamp(24px, 3vh, 34px);
+  margin-bottom: clamp(26px, 3.2vh, 38px);
   border-radius: 16px 6px 16px 6px;
   background: rgba(244, 238, 228, 0.045);
   border: 1px solid rgba(244, 238, 228, 0.14);
@@ -635,7 +620,7 @@ img, video, svg {
 
 .nf-hero h1 {
   font-family: var(--nf-display);
-  font-size: clamp(44px, 6.7vw, 108px);
+  font-size: clamp(44px, 6.8vw, 112px);
   font-weight: 700;
   line-height: 0.96;
   letter-spacing: -0.02em;
@@ -644,10 +629,10 @@ img, video, svg {
 }
 
 .nf-hero-lead {
-  margin-top: clamp(20px, 2.8vh, 30px);
+  margin-top: clamp(22px, 3vh, 32px);
   max-width: 44ch;
   font-size: clamp(17px, 1.45vw, 21px);
-  line-height: 1.5;
+  line-height: 1.52;
   color: var(--nf-light-body);
 }
 
@@ -661,14 +646,14 @@ img, video, svg {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
-  margin-top: clamp(26px, 3.4vh, 38px);
+  margin-top: clamp(28px, 3.6vh, 40px);
 }
 
 .nf-scroll-cue {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-top: clamp(24px, 3vh, 38px);
+  margin-top: clamp(26px, 3.2vh, 42px);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -683,14 +668,14 @@ img, video, svg {
   background: var(--nf-orange);
 }
 
-/* Right Hero Portrait Orbital Composition (Signature Neurofam Motif) */
+/* Right Hero Portrait Orbital Composition */
 .nf-hero-visual {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   justify-self: center;
-  width: min(100%, 420px);
+  width: min(100%, 428px);
 }
 
 .nf-orbit-ring {
@@ -699,10 +684,9 @@ img, video, svg {
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   border: 1.5px solid rgba(240, 90, 40, 0.58);
-  background: radial-gradient(circle at 60% 35%, rgba(240, 90, 40, 0.16), transparent 65%);
+  background: radial-gradient(circle at 60% 35%, rgba(240, 90, 40, 0.2), transparent 65%);
 }
 
-/* Geometric orange bars behind portrait */
 .nf-orbit-bars {
   position: absolute;
   inset: 0;
@@ -728,7 +712,7 @@ img, video, svg {
   height: 12px;
   border-radius: 50%;
   background: var(--nf-orange);
-  box-shadow: 0 0 18px rgba(240, 90, 40, 0.8);
+  box-shadow: 0 0 18px rgba(240, 90, 40, 0.85);
 }
 
 .nf-portrait-circle {
@@ -737,7 +721,7 @@ img, video, svg {
   z-index: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: #1a1816;
+  background: #14100e;
   border: 1px solid rgba(244, 238, 228, 0.16);
 }
 
@@ -746,7 +730,7 @@ img, video, svg {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  box-shadow: inset 0 0 46px rgba(13, 13, 13, 0.34), inset 0 -28px 40px rgba(13, 13, 13, 0.22);
+  box-shadow: inset 0 0 42px rgba(10, 8, 7, 0.42);
   pointer-events: none;
 }
 
@@ -757,27 +741,24 @@ img, video, svg {
   height: 100%;
   object-fit: cover;
   object-position: center 46%;
-  filter: contrast(1.03) saturate(0.95);
 }
 
-/* Signature Orange Square Accent (Bottom-Right of Ring) */
 .nf-orbit-square {
   position: absolute;
   right: 8px;
-  bottom: 18px;
+  bottom: 14px;
   z-index: 2;
-  width: 68px;
-  height: 68px;
+  width: 66px;
+  height: 66px;
   border-radius: 12px 4px 12px 4px;
   background: linear-gradient(135deg, #ff7a45 0%, #f05a28 55%, #b8370e 100%);
-  box-shadow: 0 16px 36px rgba(240, 90, 40, 0.45);
+  box-shadow: 0 16px 36px rgba(240, 90, 40, 0.48);
   display: grid;
   place-items: center;
   color: #ffffff;
   font-family: var(--nf-display);
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .nf-orbit-video-btn {
@@ -790,7 +771,7 @@ img, video, svg {
   gap: 10px;
   padding: 10px 16px 10px 12px;
   border-radius: 14px 5px 14px 5px;
-  background: rgba(13, 13, 13, 0.9);
+  background: rgba(13, 13, 13, 0.92);
   border: 1px solid rgba(244, 238, 228, 0.22);
   backdrop-filter: blur(12px);
   color: var(--nf-light);
@@ -825,10 +806,10 @@ img, video, svg {
 }
 
 /* =========================================================
-   SECTION 01: DIRECTIONS (4 Bold Cards on Dark Grid)
+   SECTION 01: ASYMMETRIC BENTO 3 + 2 (Matching Neurofam Screenshot 1)
    ========================================================= */
 .nf-directions {
-  padding: clamp(64px, 7vw, 108px) 0 clamp(104px, 11vw, 152px);
+  padding: clamp(88px, 9vw, 136px) 0 clamp(128px, 13vw, 184px);
 }
 
 .nf-section-top {
@@ -837,7 +818,7 @@ img, video, svg {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px 36px;
-  margin-bottom: clamp(36px, 4.5vw, 56px);
+  margin-bottom: clamp(44px, 5vw, 68px);
 }
 
 .nf-anchor-link {
@@ -858,80 +839,80 @@ img, video, svg {
   border-color: var(--nf-orange);
 }
 
-.nf-dir-grid {
+/* Exact Neurofam 3 + 2 Bento Layout (Card 05 spans 2 columns!) */
+.nf-bento {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
-.nf-dir-card {
+.nf-bento-card {
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 286px;
-  padding: 26px 24px 28px;
-  border-radius: 26px 10px 26px 10px;
+  justify-content: flex-start;
+  min-height: 320px;
+  padding: 34px 32px 36px;
+  border-radius: 30px 12px 30px 12px;
   background:
-    radial-gradient(circle at 100% 100%, rgba(240, 90, 40, 0.34), transparent 52%),
-    linear-gradient(142deg, #24120c 0%, #161210 52%, #0e0d0d 100%);
+    radial-gradient(circle at 100% 100%, rgba(240, 90, 40, 0.36), transparent 54%),
+    linear-gradient(142deg, #24120c 0%, #16110f 52%, #0e0d0d 100%);
   border: 1px solid var(--nf-line-dark);
-  transition: transform 0.25s var(--nf-ease), border-color 0.25s ease;
+  transition: transform 0.3s var(--nf-ease), border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
-.nf-dir-card:hover {
+.nf-bento-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(240, 90, 40, 0.5);
+  border-color: rgba(240, 90, 40, 0.55);
+  box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.7);
 }
 
-.nf-dir-card--accent {
+.nf-bento-card--orange {
   background:
-    radial-gradient(circle at 100% 0%, rgba(255, 190, 152, 0.34), transparent 56%),
-    linear-gradient(142deg, #f05a28 0%, #ca3f14 100%);
-  border-color: rgba(255, 200, 175, 0.35);
+    radial-gradient(circle at 100% 0%, rgba(255, 198, 160, 0.34), transparent 56%),
+    linear-gradient(142deg, #f05a28 0%, #c93d12 100%);
+  border-color: rgba(255, 210, 185, 0.35);
   color: #ffffff;
 }
 
-.nf-dir-card--accent:hover {
-  border-color: #ffffff;
+.nf-bento-card--orange:hover {
+  border-color: rgba(255, 255, 255, 0.72);
 }
 
-.nf-card-watermark {
-  position: absolute;
-  right: 14px;
-  bottom: -14px;
+.nf-bento-card--wide {
+  grid-column: span 2;
+  min-height: 300px;
+  justify-content: center;
+}
+
+.nf-bento-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 62%;
+}
+
+.nf-bento-card--wide .nf-bento-copy {
+  max-width: 48%;
+}
+
+.nf-bento-num {
+  display: inline-block;
   font-family: var(--nf-display);
-  font-size: 108px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1;
-  color: rgba(244, 238, 228, 0.055);
-  pointer-events: none;
-  user-select: none;
-}
-
-.nf-dir-card--accent .nf-card-watermark {
-  color: rgba(255, 255, 255, 0.14);
-}
-
-.nf-dir-num {
-  font-family: var(--nf-mono);
-  font-size: 12px;
-  font-weight: 500;
   color: var(--nf-orange);
-  letter-spacing: 0.08em;
+  margin-bottom: 18px;
 }
 
-.nf-dir-card--accent .nf-dir-num {
-  color: rgba(255, 255, 255, 0.85);
+.nf-bento-card--orange .nf-bento-num {
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.nf-dir-card h3 {
-  position: relative;
-  z-index: 1;
-  margin-top: 18px;
+.nf-bento-card h3 {
   font-family: var(--nf-display);
-  font-size: clamp(24px, 2vw, 29px);
+  font-size: clamp(25px, 2.2vw, 32px);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.015em;
@@ -939,28 +920,49 @@ img, video, svg {
   color: var(--nf-light);
 }
 
-.nf-dir-card--accent h3 {
+.nf-bento-card--orange h3 {
   color: #ffffff;
 }
 
-.nf-dir-card p {
-  position: relative;
-  z-index: 1;
+.nf-bento-card p {
   margin-top: 14px;
   font-size: 14.5px;
   line-height: 1.56;
   color: var(--nf-light-body);
 }
 
-.nf-dir-card--accent p {
+.nf-bento-card--orange p {
   color: rgba(255, 255, 255, 0.92);
 }
 
+/* Sculptural 3D-lit Editorial Illustrations Inside Bento Corners */
+.nf-bento-art {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 168px;
+  height: 168px;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform 0.45s var(--nf-ease);
+}
+
+.nf-bento-card--wide .nf-bento-art {
+  width: 340px;
+  height: 230px;
+  right: 24px;
+  bottom: 24px;
+}
+
+.nf-bento-card:hover .nf-bento-art {
+  transform: translateY(-6px) scale(1.03);
+}
+
 /* =========================================================
-   LAYER 2: IVORY OVERLAPPING SHEET — SECTION 02 CASES
+   LAYER 2: IVORY OVERLAPPING SHEET — SECTION 02 AIRY CASES
    ========================================================= */
 .nf-cases {
-  padding: clamp(72px, 8vw, 116px) 0 clamp(96px, 10vw, 140px);
+  padding: clamp(104px, 11vw, 156px) 0 clamp(120px, 12vw, 176px);
 }
 
 .nf-cases .nf-anchor-link {
@@ -975,15 +977,15 @@ img, video, svg {
 
 .nf-cases-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-  gap: clamp(28px, 4vw, 52px);
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(44px, 6vw, 88px);
   align-items: start;
 }
 
-/* Sticky Left Video Showcase */
+/* Calm Sticky Left Video Frame */
 .nf-cases-sticky {
   position: sticky;
-  top: 104px;
+  top: 112px;
   display: grid;
   gap: 18px;
 }
@@ -991,10 +993,9 @@ img, video, svg {
 .nf-video-card {
   background: var(--nf-dark);
   color: var(--nf-light);
-  border-radius: 26px 10px 26px 10px;
+  border-radius: 28px 12px 28px 12px;
   padding: 14px 14px 18px;
-  border: 1px solid rgba(16, 16, 15, 0.14);
-  box-shadow: 0 28px 60px -30px rgba(16, 16, 15, 0.35);
+  box-shadow: 0 32px 68px -32px rgba(16, 16, 15, 0.36);
 }
 
 .nf-video-screen {
@@ -1025,14 +1026,14 @@ img, video, svg {
 }
 
 .nf-video-title strong {
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--nf-light);
 }
 
 .nf-video-title time {
   font-family: var(--nf-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--nf-light-muted);
 }
 
@@ -1065,11 +1066,8 @@ img, video, svg {
   border-radius: 9px 4px 9px 4px;
   background: rgba(244, 238, 228, 0.1);
   color: var(--nf-light);
-  font-size: 12px;
-  font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   transition: background 0.16s ease;
 }
 
@@ -1089,7 +1087,7 @@ img, video, svg {
   padding: 10px 2px 4px;
   text-align: left;
   font-family: var(--nf-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--nf-light-muted);
   transition: color 0.16s ease;
 }
@@ -1120,7 +1118,7 @@ img, video, svg {
   padding: 0 4px;
   font-size: 13px;
   line-height: 1.48;
-  color: var(--nf-light-body);
+  color: var(--nf-light-muted);
   min-height: 2.8em;
 }
 
@@ -1128,41 +1126,54 @@ img, video, svg {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-top: 8px;
-  padding: 6px 4px 0;
-  font-size: 13px;
+  justify-self: start;
+  font-size: 13.5px;
   font-weight: 600;
-  color: var(--nf-orange);
+  color: var(--nf-ink);
+  border-bottom: 1px solid rgba(16, 16, 15, 0.28);
+  padding-bottom: 3px;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .deal-open:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--nf-orange);
+  border-color: var(--nf-orange);
 }
 
-/* Right Stacked Dark Ember Case Cards (Exact Neurofam #products rhythm) */
+/* Right Stacked Ultra-Airy Dark Case Cards */
 .nf-case-stack {
   display: grid;
-  gap: 18px;
+  gap: 26px;
 }
 
 .nf-case-card {
   position: relative;
   overflow: hidden;
-  padding: clamp(24px, 2.8vw, 34px);
-  border-radius: 26px 10px 26px 10px;
+  padding: clamp(32px, 3.6vw, 46px);
+  border-radius: 30px 12px 30px 12px;
   background:
-    radial-gradient(circle at 100% 100%, rgba(240, 90, 40, 0.35), transparent 46%),
+    radial-gradient(circle at 100% 100%, rgba(240, 90, 40, 0.34), transparent 46%),
     linear-gradient(138deg, #22120d 0%, #151210 54%, #0d0d0d 100%);
-  border: 1px solid rgba(16, 16, 15, 0.14);
   color: var(--nf-light);
-  box-shadow: 0 24px 52px -30px rgba(16, 16, 15, 0.42);
-  transition: transform 0.25s var(--nf-ease), border-color 0.25s ease;
+  box-shadow: 0 28px 56px -30px rgba(16, 16, 15, 0.42);
+  transition: transform 0.28s var(--nf-ease);
 }
 
 .nf-case-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(240, 90, 40, 0.55);
+  transform: translateY(-4px);
+}
+
+.nf-card-watermark {
+  position: absolute;
+  right: 22px;
+  bottom: -18px;
+  font-family: var(--nf-display);
+  font-size: 124px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(244, 238, 228, 0.05);
+  pointer-events: none;
+  user-select: none;
 }
 
 .nf-case-top {
@@ -1173,7 +1184,7 @@ img, video, svg {
   align-items: center;
   justify-content: space-between;
   gap: 10px 16px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .nf-case-step {
@@ -1184,10 +1195,10 @@ img, video, svg {
 }
 
 .nf-case-pill {
-  padding: 4px 11px;
+  padding: 5px 12px;
   border-radius: 99px;
-  background: rgba(244, 238, 228, 0.08);
-  border: 1px solid rgba(244, 238, 228, 0.16);
+  background: rgba(244, 238, 228, 0.07);
+  border: 1px solid rgba(244, 238, 228, 0.14);
   font-size: 12px;
   font-weight: 500;
   color: var(--nf-light-body);
@@ -1197,13 +1208,13 @@ img, video, svg {
   position: relative;
   z-index: 1;
   font-family: var(--nf-display);
-  font-size: clamp(26px, 2.35vw, 35px);
+  font-size: clamp(27px, 2.5vw, 38px);
   font-weight: 700;
-  line-height: 1.09;
+  line-height: 1.08;
   letter-spacing: -0.012em;
   text-transform: uppercase;
   color: var(--nf-light);
-  max-width: 24ch;
+  max-width: 22ch;
 }
 
 .nf-case-card h3 span {
@@ -1213,10 +1224,10 @@ img, video, svg {
 .nf-case-body {
   position: relative;
   z-index: 1;
-  margin-top: 14px;
-  max-width: 56ch;
+  margin-top: 16px;
+  max-width: 46ch;
   font-size: 15.5px;
-  line-height: 1.58;
+  line-height: 1.62;
   color: var(--nf-light-body);
 }
 
@@ -1226,15 +1237,15 @@ img, video, svg {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 24px;
-  margin-top: 20px;
+  gap: 12px 26px;
+  margin-top: 24px;
 }
 
 .nf-case-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--nf-light);
   border-bottom: 1px solid rgba(244, 238, 228, 0.3);
@@ -1257,268 +1268,262 @@ img, video, svg {
   border-color: #ffffff;
 }
 
-/* Light Helper Bar at Bottom of Ivory Cases Section (Exact Neurofam Motif) */
 .nf-helper-bar {
-  margin-top: clamp(32px, 4vw, 48px);
-  padding: clamp(22px, 2.6vw, 30px) clamp(24px, 3vw, 36px);
-  border-radius: 24px 10px 24px 10px;
+  margin-top: clamp(52px, 6vw, 76px);
+  padding: clamp(28px, 3.2vw, 38px) clamp(28px, 3.6vw, 44px);
+  border-radius: 28px 12px 28px 12px;
   background: var(--nf-ivory-tint);
   border: 1px solid var(--nf-line-light);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px 32px;
+  gap: 20px 36px;
 }
 
 .nf-helper-bar h3 {
   font-family: var(--nf-display);
-  font-size: clamp(22px, 2.1vw, 28px);
+  font-size: clamp(23px, 2.2vw, 30px);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.015em;
   color: var(--nf-ink);
 }
 
 .nf-helper-bar p {
-  margin-top: 4px;
-  font-size: 15px;
+  margin-top: 6px;
+  font-size: 15.5px;
   color: var(--nf-ink-body);
+  max-width: 54ch;
 }
 
 /* =========================================================
-   LAYER 3: DARK OVERLAPPING SHEET — SECTION 03 INTERACTIVE DEMO
-   Floating Rounded Ivory Panel (Neurofam #guides + #vmeste receipt)
+   LAYER 3: DARK SHEET — SECTION 03 AIRY IVORY SHOWCASE (REBUILT!)
+   Matching Neurofam #guides: 3-word H2 + 2 lines + 3 Fanned 3D Slabs
    ========================================================= */
 .nf-demos {
-  padding: clamp(80px, 8.5vw, 124px) 0 clamp(96px, 10vw, 144px);
+  padding: clamp(104px, 11vw, 152px) 0 clamp(112px, 12vw, 160px);
 }
 
 .nf-floating-ivory {
   background: var(--nf-ivory);
   color: var(--nf-ink);
-  border-radius: 42px 18px 42px 18px;
-  padding: clamp(28px, 3.8vw, 52px);
-  box-shadow: 0 32px 72px -28px rgba(0, 0, 0, 0.65);
+  border-radius: 44px 18px 44px 18px;
+  padding: clamp(44px, 5.5vw, 80px) clamp(32px, 5vw, 76px);
+  box-shadow: 0 36px 84px -28px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
 }
 
-.nf-rag-grid {
+.nf-showcase-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  gap: clamp(28px, 4vw, 52px);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 5vw, 72px);
   align-items: center;
 }
 
-.nf-rag-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.nf-showcase-kicker {
+  display: inline-block;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--nf-orange);
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
-.nf-rag-left h2 {
+.nf-showcase-left h2 {
   font-family: var(--nf-display);
-  font-size: clamp(40px, 4.4vw, 64px);
+  font-size: clamp(48px, 5.4vw, 80px);
   font-weight: 700;
-  line-height: 0.94;
+  line-height: 0.96;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--nf-ink);
 }
 
-.nf-rag-desc {
-  margin-top: 14px;
-  font-size: 16px;
-  line-height: 1.56;
-  color: var(--nf-ink-body);
-  max-width: 44ch;
-}
-
-.nf-rag-questions {
-  display: grid;
-  gap: 8px;
-  margin: 22px 0 20px;
-}
-
-.nf-rag-btn {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 16px;
-  border-radius: 14px 5px 14px 5px;
-  border: 1px solid rgba(16, 16, 15, 0.16);
-  background: rgba(255, 255, 255, 0.66);
-  color: var(--nf-ink-body);
-  font-size: 14.5px;
-  font-weight: 500;
-  text-align: left;
-  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
-}
-
-.nf-rag-btn:hover {
-  border-color: var(--nf-orange);
-  background: #ffffff;
-  color: var(--nf-ink);
-}
-
-.nf-rag-btn[aria-pressed="true"] {
-  background: #ffffff;
-  border-color: var(--nf-orange);
-  color: var(--nf-ink);
-  font-weight: 600;
-  box-shadow: 0 8px 20px -12px rgba(240, 90, 40, 0.45);
-}
-
-.nf-rag-answer {
-  padding: 4px 0 4px 16px;
-  border-left: 2.5px solid var(--nf-emerald);
-  transition: opacity 0.2s var(--nf-ease), border-color 0.2s ease;
-}
-
-.nf-rag-answer.is-boundary {
-  border-left-color: var(--nf-orange);
-}
-
-.nf-rag-answer.is-switching {
-  opacity: 0.35;
-}
-
-.nf-rag-status {
-  display: inline-block;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #047857;
-}
-
-.nf-rag-status.is-boundary {
-  color: var(--nf-orange-deep);
-}
-
-.nf-rag-text {
-  margin-top: 5px;
+.nf-showcase-desc {
+  margin-top: 22px;
   font-size: 17px;
-  font-weight: 600;
-  line-height: 1.42;
-  color: var(--nf-ink);
+  line-height: 1.58;
+  color: var(--nf-ink-body);
+  max-width: 36ch;
 }
 
-.nf-rag-meta {
-  margin-top: 4px;
-  font-size: 13.5px;
-  color: var(--nf-ink-muted);
-}
-
-.nf-rag-links {
+.nf-showcase-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 20px;
-  font-size: 14px;
-  font-weight: 600;
+  align-items: center;
+  gap: 16px 26px;
+  margin-top: 34px;
 }
 
-.nf-rag-links a {
+.nf-ivory-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 600;
   color: var(--nf-ink);
-  border-bottom: 1px solid rgba(16, 16, 15, 0.3);
-  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(16, 16, 15, 0.34);
+  padding-bottom: 3px;
   transition: color 0.16s ease, border-color 0.16s ease;
 }
 
-.nf-rag-links a:hover {
+.nf-ivory-link:hover {
   color: var(--nf-orange);
   border-color: var(--nf-orange);
 }
 
-/* Right Paper Receipt / Regulation Sheet (Echoing Neurofam #vmeste White Card) */
-.nf-doc-paper {
+/* 3 Fanned 3D Sculptural Product Slabs (Echoing Neurofam 3 Fanned Guide Books) */
+.nf-fanned-stage {
   position: relative;
-  background: var(--nf-ivory-card);
-  color: var(--nf-ink);
-  border-radius: 22px 8px 22px 8px;
-  padding: clamp(22px, 2.6vw, 30px);
-  border: 1px solid rgba(16, 16, 15, 0.08);
-  box-shadow: 0 28px 54px -26px rgba(16, 16, 15, 0.22);
-}
-
-.nf-doc-head {
+  height: 390px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+
+.nf-fanned-shadow {
+  position: absolute;
+  bottom: 16px;
+  width: 78%;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(16, 16, 15, 0.24), transparent 72%);
+  filter: blur(8px);
+}
+
+.nf-slab {
+  position: absolute;
+  width: 224px;
+  height: 304px;
+  border-radius: 22px 8px 22px 8px;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 1px dashed rgba(16, 16, 15, 0.2);
-  font-size: 13.5px;
+  color: var(--nf-light);
+  box-shadow: 0 28px 54px -18px rgba(16, 16, 15, 0.45);
+  transition: transform 0.55s var(--nf-ease), box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.nf-slab--left {
+  background:
+    radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.26), transparent 55%),
+    linear-gradient(155deg, #22201e 0%, #11100f 100%);
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  transform: translateX(-142px) translateY(16px) rotateZ(-10deg) rotateY(12deg);
+  z-index: 1;
+}
+
+.nf-slab--center {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(240, 90, 40, 0.42), transparent 58%),
+    linear-gradient(155deg, #24140e 0%, #0f0e0d 100%);
+  border: 1px solid rgba(240, 90, 40, 0.45);
+  transform: translateY(-6px) rotateZ(-1deg);
+  z-index: 3;
+}
+
+.nf-slab--right {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 200, 160, 0.35), transparent 55%),
+    linear-gradient(155deg, #f05a28 0%, #c63b10 100%);
+  border: 1px solid rgba(255, 220, 195, 0.35);
+  transform: translateX(142px) translateY(18px) rotateZ(10deg) rotateY(-12deg);
+  text-align: right;
+  z-index: 2;
+}
+
+.nf-fanned-stage:hover .nf-slab--left {
+  transform: translateX(-166px) translateY(8px) rotateZ(-13deg) rotateY(14deg);
+}
+
+.nf-fanned-stage:hover .nf-slab--center {
+  transform: translateY(-16px) scale(1.03);
+  box-shadow: 0 36px 70px -18px rgba(16, 16, 15, 0.52);
+}
+
+.nf-fanned-stage:hover .nf-slab--right {
+  transform: translateX(166px) translateY(12px) rotateZ(13deg) rotateY(-14deg);
+}
+
+.nf-slab-tag {
+  font-family: var(--nf-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.nf-slab-title {
+  font-family: var(--nf-display);
+  font-size: 24px;
   font-weight: 700;
-  color: var(--nf-ink);
-  overflow-wrap: anywhere;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-top: 8px;
 }
 
-.nf-doc-tag {
-  font-family: var(--nf-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--nf-orange);
-  white-space: nowrap;
+.nf-slab-viz {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
 }
 
-.nf-clause {
-  padding: 12px 14px;
-  margin: 0 -14px 6px;
-  border-radius: 12px 4px 12px 4px;
-  transition: background 0.22s var(--nf-ease);
+.nf-slab-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(244, 238, 228, 0.16);
 }
 
-.nf-clause:last-child {
-  margin-bottom: 0;
+.nf-slab-bar--glow {
+  background: var(--nf-orange);
+  box-shadow: 0 0 14px rgba(240, 90, 40, 0.7);
 }
 
-.nf-clause small {
+.nf-slab-bar--green {
+  background: var(--nf-emerald);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.65);
+}
+
+.nf-slab-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(244, 238, 228, 0.14);
+}
+
+.nf-slab-kpis strong {
   display: block;
-  margin-bottom: 4px;
-  font-family: var(--nf-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--nf-ink-muted);
+  font-family: var(--nf-display);
+  font-size: 24px;
+  line-height: 1;
 }
 
-.nf-clause p {
-  font-size: 14.5px;
-  line-height: 1.56;
-  color: var(--nf-ink-body);
+.nf-slab-kpis small {
+  font-size: 10px;
+  opacity: 0.65;
 }
 
-.nf-clause mark {
-  background: transparent;
-  color: inherit;
-  transition: color 0.22s ease;
+.nf-slab-wave {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 52px;
 }
 
-.nf-clause.is-cited {
-  background: rgba(16, 185, 129, 0.12);
+.nf-slab-wave i {
+  flex: 1;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.88);
 }
 
-.nf-clause.is-cited mark {
-  color: #065f46;
-  font-weight: 600;
-}
-
-.nf-clause.is-missing {
-  background: rgba(240, 90, 40, 0.12);
-}
-
-.nf-clause.is-missing mark {
-  color: var(--nf-orange-deep);
-  font-weight: 600;
-}
-
-/* Editorial 4-Row Demo Catalog Below Floating Ivory Card */
+/* Editorial 4-Row Demo Catalog Below */
 .nf-catalog-wrap {
-  margin-top: clamp(56px, 6vw, 84px);
+  margin-top: clamp(72px, 8vw, 108px);
 }
 
 .nf-catalog-head {
@@ -1527,7 +1532,7 @@ img, video, svg {
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .nf-catalog-label {
@@ -1572,10 +1577,10 @@ img, video, svg {
 
 .nf-demo-row {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) auto;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 6px 20px;
-  padding: 22px 16px;
+  gap: 6px 24px;
+  padding: 26px 16px;
   margin: 0 -16px;
   border-radius: 16px 6px 16px 6px;
   transition: background 0.18s ease;
@@ -1593,11 +1598,11 @@ img, video, svg {
 
 .nf-demo-main {
   display: grid;
-  gap: 4px;
+  gap: 5px;
 }
 
 .nf-demo-main strong {
-  font-size: clamp(18px, 1.55vw, 21px);
+  font-size: clamp(19px, 1.6vw, 22px);
   font-weight: 600;
   color: var(--nf-light);
   transition: color 0.18s ease;
@@ -1609,7 +1614,7 @@ img, video, svg {
 }
 
 .nf-demo-cta {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--nf-orange);
   white-space: nowrap;
@@ -1620,30 +1625,95 @@ img, video, svg {
 }
 
 /* =========================================================
-   LAYER 4: ABOUT + PROCESS + FAQ + FOOTER
+   SECTION 04: CINEMATIC SCROLL-DRIVEN SILHOUETTE MASK TRANSITION
+   (Exact Neurofam Screenshot 3 Signature Scroll Transition!)
+   ========================================================= */
+.nf-mask-track {
+  position: relative;
+  height: 210svh;
+  background: var(--nf-dark);
+  z-index: 4;
+}
+
+.nf-mask-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--nf-dark);
+}
+
+.nf-ember-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Pure black overlay with cutout silhouette portal that zooms from 1x to 18x on scroll */
+.nf-mask-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nf-mask-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  opacity: var(--mask-text-opacity, 0);
+  transform: translateY(var(--mask-text-y, 28px));
+  transition: opacity 0.12s linear;
+}
+
+.nf-mask-caption {
+  margin-top: 22px;
+  max-width: 44ch;
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: var(--nf-light-body);
+}
+
+.nf-mask-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(13, 13, 13, 0.78) 0%, rgba(13, 13, 13, 0.35) 55%, rgba(13, 13, 13, 0.25) 100%);
+  opacity: var(--mask-text-opacity, 0);
+  pointer-events: none;
+}
+
+/* =========================================================
+   LAYER 5: ABOUT + PROCESS + FAQ + FOOTER
    ========================================================= */
 .nf-about {
-  padding: clamp(72px, 8vw, 116px) 0 clamp(64px, 7vw, 96px);
-  border-top: 1px solid var(--nf-line-dark);
+  padding: clamp(104px, 11vw, 152px) 0 clamp(88px, 9vw, 128px);
 }
 
 .nf-about-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(36px, 5vw, 80px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(44px, 6vw, 96px);
   align-items: center;
 }
 
 .nf-about-copy p {
-  margin-top: 18px;
-  max-width: 52ch;
+  margin-top: 20px;
+  max-width: 50ch;
   font-size: 17px;
-  line-height: 1.62;
+  line-height: 1.64;
   color: var(--nf-light-body);
 }
 
 .nf-about-stack {
-  margin-top: 24px !important;
+  margin-top: 26px !important;
   font-size: 15px !important;
   color: var(--nf-light-muted) !important;
 }
@@ -1658,70 +1728,70 @@ img, video, svg {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 28px;
-  margin-top: 26px;
+  margin-top: 28px;
 }
 
 .nf-about-photo {
   position: relative;
   justify-self: end;
-  width: min(100%, 380px);
+  width: min(100%, 400px);
 }
 
 .nf-about-photo img {
   width: 100%;
-  height: clamp(340px, 34vw, 440px);
+  height: clamp(360px, 36vw, 468px);
   object-fit: cover;
-  object-position: center 28%;
-  border-radius: 34px 12px 34px 12px;
+  object-position: center 26%;
+  border-radius: 36px 14px 36px 14px;
   border: 1px solid rgba(244, 238, 228, 0.16);
-  box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 32px 68px -24px rgba(0, 0, 0, 0.72);
 }
 
 .nf-process {
-  margin-top: clamp(56px, 6.5vw, 84px);
-  padding-top: clamp(36px, 4vw, 48px);
+  margin-top: clamp(72px, 8vw, 108px);
+  padding-top: clamp(44px, 5vw, 60px);
   border-top: 1px solid var(--nf-line-dark);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px 28px;
+  gap: 28px 34px;
   list-style: none;
   padding-left: 0;
 }
 
 .nf-process li {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   align-content: start;
 }
 
 .nf-process span {
   font-family: var(--nf-mono);
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--nf-orange);
 }
 
 .nf-process strong {
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--nf-light);
 }
 
 .nf-process p {
   font-size: 14.5px;
-  line-height: 1.56;
+  line-height: 1.58;
   color: var(--nf-light-muted);
 }
 
-/* Section 05: FAQ (Exact Neurofam 3-Track Hairline Accordion) */
+/* Section 06: FAQ */
 .nf-faq {
-  padding: clamp(64px, 7vw, 104px) 0 clamp(80px, 8vw, 120px);
+  padding: clamp(88px, 9vw, 132px) 0 clamp(104px, 10vw, 148px);
   border-top: 1px solid var(--nf-line-dark);
 }
 
 .nf-faq-split {
   display: grid;
   grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
-  gap: clamp(32px, 5vw, 72px);
+  gap: clamp(36px, 5vw, 80px);
   align-items: start;
 }
 
@@ -1739,7 +1809,7 @@ img, video, svg {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 22px 0;
+  padding: 24px 0;
   text-align: left;
   font-size: clamp(18px, 1.55vw, 22px);
   font-weight: 600;
@@ -1748,10 +1818,7 @@ img, video, svg {
   transition: color 0.18s ease;
 }
 
-.nf-faq-trigger:hover {
-  color: var(--nf-orange);
-}
-
+.nf-faq-trigger:hover,
 .nf-faq-item.is-open .nf-faq-trigger {
   color: var(--nf-orange);
 }
@@ -1774,9 +1841,9 @@ img, video, svg {
 }
 
 .nf-faq-panel {
-  padding: 0 40px 24px 0;
+  padding: 0 40px 26px 0;
   font-size: 16px;
-  line-height: 1.62;
+  line-height: 1.64;
   color: var(--nf-light-body);
 }
 
@@ -1786,16 +1853,14 @@ img, video, svg {
   text-underline-offset: 4px;
 }
 
-/* =========================================================
-   FOOTER (Ember CTA + Clean 4-Column Neurofam Directory)
-   ========================================================= */
+/* Footer */
 .nf-footer {
   position: relative;
   overflow: hidden;
-  padding: clamp(76px, 8vw, 116px) 0 40px;
+  padding: clamp(92px, 10vw, 136px) 0 44px;
   border-top: 1px solid var(--nf-line-dark);
   background:
-    radial-gradient(640px 360px at 80% 0%, rgba(240, 90, 40, 0.2), transparent 68%),
+    radial-gradient(680px 380px at 80% 0%, rgba(240, 90, 40, 0.22), transparent 68%),
     var(--nf-dark);
 }
 
@@ -1805,12 +1870,12 @@ img, video, svg {
   align-items: flex-end;
   justify-content: space-between;
   gap: 28px 48px;
-  padding-bottom: clamp(52px, 6vw, 80px);
+  padding-bottom: clamp(56px, 6.5vw, 88px);
   border-bottom: 1px solid var(--nf-line-dark);
 }
 
 .nf-cta-band p {
-  margin-top: 16px;
+  margin-top: 18px;
   max-width: 48ch;
   font-size: 16.5px;
   color: var(--nf-light-body);
@@ -1847,7 +1912,7 @@ img, video, svg {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 32px 40px;
-  padding-top: 44px;
+  padding-top: 48px;
 }
 
 .nf-footer-brand p {
@@ -1884,52 +1949,224 @@ img, video, svg {
   color: var(--nf-orange);
 }
 
-/* Native Dialogs (Video Fullscreen + Bitrix24 Deal Card) */
+/* Native Dialogs (Video Fullscreen + Bitrix24 Deal Card + Interactive RAG Modal) */
 .film-dialog,
-.deal-dialog {
+.deal-dialog,
+.rag-dialog {
   width: min(920px, calc(100% - 32px));
   max-height: 92dvh;
   margin: auto;
-  padding: 22px 24px;
-  border-radius: 24px 10px 24px 10px;
+  padding: 26px 28px;
+  border-radius: 28px 12px 28px 12px;
   border: 1px solid var(--nf-line-dark-strong);
   background: #121110;
   color: var(--nf-light);
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 36px 84px rgba(0, 0, 0, 0.8);
 }
 
 .deal-dialog {
   width: min(460px, calc(100% - 32px));
 }
 
+.rag-dialog {
+  width: min(980px, calc(100% - 32px));
+  background: var(--nf-ivory);
+  color: var(--nf-ink);
+  border-color: rgba(16, 16, 15, 0.16);
+}
+
 .film-dialog::backdrop,
-.deal-dialog::backdrop {
+.deal-dialog::backdrop,
+.rag-dialog::backdrop {
   background: rgba(5, 5, 5, 0.82);
   backdrop-filter: blur(8px);
 }
 
 .film-dialog-bar,
-.deal-dialog header {
+.deal-dialog header,
+.rag-dialog-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .film-dialog h2,
-.deal-dialog h2 {
+.deal-dialog h2,
+.rag-dialog h2 {
   font-family: var(--nf-display);
-  font-size: 26px;
+  font-size: 28px;
   text-transform: uppercase;
   letter-spacing: -0.015em;
 }
 
-.deal-dialog header p {
+.deal-dialog header p,
+.rag-dialog-head p {
   font-family: var(--nf-mono);
   font-size: 11.5px;
   color: var(--nf-orange);
   margin-bottom: 2px;
+}
+
+.rag-dialog-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px 4px 10px 4px;
+  border: 1px solid rgba(16, 16, 15, 0.2);
+  color: var(--nf-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.rag-dialog-close:hover {
+  background: var(--nf-ink);
+  color: var(--nf-light);
+}
+
+.nf-rag-modal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.nf-rag-questions {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.nf-rag-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 14px 5px 14px 5px;
+  border: 1px solid rgba(16, 16, 15, 0.16);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--nf-ink-body);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.nf-rag-btn:hover,
+.nf-rag-btn[aria-pressed="true"] {
+  background: #ffffff;
+  border-color: var(--nf-orange);
+  color: var(--nf-ink);
+  font-weight: 600;
+}
+
+.nf-rag-answer {
+  padding: 4px 0 4px 16px;
+  border-left: 2.5px solid var(--nf-emerald);
+  transition: opacity 0.2s var(--nf-ease), border-color 0.2s ease;
+}
+
+.nf-rag-answer.is-boundary {
+  border-left-color: var(--nf-orange);
+}
+
+.nf-rag-answer.is-switching {
+  opacity: 0.35;
+}
+
+.nf-rag-status {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #047857;
+}
+
+.nf-rag-status.is-boundary {
+  color: var(--nf-orange-deep);
+}
+
+.nf-rag-text {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.nf-rag-meta {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--nf-ink-muted);
+}
+
+.nf-doc-paper {
+  background: #ffffff;
+  border-radius: 20px 8px 20px 8px;
+  padding: 22px 24px;
+  border: 1px solid rgba(16, 16, 15, 0.08);
+  box-shadow: 0 20px 44px -24px rgba(16, 16, 15, 0.2);
+}
+
+.nf-doc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed rgba(16, 16, 15, 0.2);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.nf-doc-tag {
+  font-family: var(--nf-mono);
+  font-size: 11px;
+  color: var(--nf-orange);
+}
+
+.nf-clause {
+  padding: 10px 12px;
+  margin: 0 -12px 6px;
+  border-radius: 10px 4px 10px 4px;
+  transition: background 0.22s var(--nf-ease);
+}
+
+.nf-clause small {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--nf-mono);
+  font-size: 11px;
+  color: var(--nf-ink-muted);
+}
+
+.nf-clause p {
+  font-size: 14px;
+  line-height: 1.54;
+  color: var(--nf-ink-body);
+}
+
+.nf-clause mark {
+  background: transparent;
+  color: inherit;
+}
+
+.nf-clause.is-cited {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.nf-clause.is-cited mark {
+  color: #065f46;
+  font-weight: 600;
+}
+
+.nf-clause.is-missing {
+  background: rgba(240, 90, 40, 0.12);
+}
+
+.nf-clause.is-missing mark {
+  color: var(--nf-orange-deep);
+  font-weight: 600;
 }
 
 .film-dialog video {
@@ -1970,11 +2207,24 @@ img, video, svg {
    RESPONSIVE BREAKPOINTS
    ========================================================= */
 @media (max-width: 1120px) {
-  .nf-dir-grid {
+  .nf-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nf-bento-card--wide {
+    grid-column: span 2;
   }
   .nf-process {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nf-slab {
+    width: 186px;
+    height: 260px;
+  }
+  .nf-slab--left {
+    transform: translateX(-90px) translateY(12px) rotateZ(-9deg);
+  }
+  .nf-slab--right {
+    transform: translateX(90px) translateY(16px) rotateZ(9deg);
   }
 }
 
@@ -2001,9 +2251,10 @@ img, video, svg {
   }
   .nf-hero-grid,
   .nf-cases-split,
-  .nf-rag-grid,
+  .nf-showcase-grid,
   .nf-about-split,
-  .nf-faq-split {
+  .nf-faq-split,
+  .nf-rag-modal-grid {
     grid-template-columns: 1fr;
   }
   .nf-cases-sticky {
@@ -2012,6 +2263,9 @@ img, video, svg {
   .nf-hero-visual {
     width: min(100%, 320px);
     margin-top: 8px;
+  }
+  .nf-fanned-stage {
+    height: 310px;
   }
   .nf-about-photo {
     grid-row: 1;
@@ -2026,43 +2280,75 @@ img, video, svg {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   :root {
     --nf-header-h: 74px;
   }
   .nf-sheet {
-    border-radius: 26px 26px 0 0;
+    border-radius: 28px 28px 0 0;
   }
   .nf-floating-ivory {
-    border-radius: 26px 12px 26px 12px;
-    padding: 24px 18px;
+    border-radius: 28px 12px 28px 12px;
+    padding: 32px 20px;
   }
-  .nf-dir-grid,
+  .nf-bento,
   .nf-process,
   .nf-footer-cols {
     grid-template-columns: 1fr;
   }
-  .nf-dir-card {
-    min-height: 210px;
+  .nf-bento-card,
+  .nf-bento-card--wide {
+    grid-column: span 1;
+    min-height: 248px;
+    padding: 26px 22px;
+  }
+  .nf-bento-copy,
+  .nf-bento-card--wide .nf-bento-copy {
+    max-width: 72%;
+  }
+  .nf-bento-art,
+  .nf-bento-card--wide .nf-bento-art {
+    width: 120px;
+    height: 120px;
+    right: 8px;
+    bottom: 8px;
+    opacity: 0.88;
   }
   .nf-hero-actions .nf-btn {
     width: 100%;
   }
   .nf-orbit-video-btn {
     left: 0;
-    bottom: 8px;
+    bottom: -10px;
   }
   .nf-orbit-square {
     width: 52px;
     height: 52px;
     font-size: 18px;
     right: 0;
-    bottom: 8px;
+    bottom: 6px;
+  }
+  .nf-fanned-stage {
+    height: 250px;
+  }
+  .nf-slab {
+    width: 146px;
+    height: 204px;
+    padding: 16px 14px;
+  }
+  .nf-slab-title {
+    font-size: 18px;
+  }
+  .nf-slab--left {
+    transform: translateX(-64px) translateY(10px) rotateZ(-9deg);
+  }
+  .nf-slab--right {
+    transform: translateX(64px) translateY(12px) rotateZ(9deg);
   }
   .nf-demo-row {
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 6px 12px;
-    padding: 18px 8px;
+    padding: 20px 8px;
     margin: 0 -8px;
   }
   .nf-demo-cta {
@@ -2071,6 +2357,9 @@ img, video, svg {
   }
   .film-chapters button {
     font-size: 10px;
+  }
+  .nf-mask-track {
+    height: 165svh;
   }
 }
 
@@ -2083,6 +2372,22 @@ img, video, svg {
     transition: none !important;
   }
   .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .nf-mask-track {
+    height: auto;
+  }
+  .nf-mask-sticky {
+    position: relative;
+    min-height: 76svh;
+    padding: 80px 0;
+  }
+  .nf-mask-overlay {
+    display: none;
+  }
+  .nf-mask-content,
+  .nf-mask-scrim {
     opacity: 1 !important;
     transform: none !important;
   }
