@@ -71,7 +71,8 @@
       const headH = header.offsetHeight || 68;
       if (stage) {
         const box = stage.getBoundingClientRect();
-        header.classList.toggle("over-cases", box.top <= headH && box.bottom > headH);
+        const mid = headH * 0.5;
+        header.classList.toggle("over-cases", box.top <= mid && box.bottom > mid);
       }
       const current = sections.filter((s) => s.getBoundingClientRect().top <= Math.min(headH + 160, innerHeight * 0.48)).at(-1);
       const atBottom = document.documentElement.scrollHeight - innerHeight - scrollY < 8;
@@ -105,21 +106,21 @@
         status: "Подтверждено регламентом · § 1",
         boundary: false,
         answer: "В субботу курьерская доставка работает с 9:00 до 14:00.",
-        meta: "Найдено точное совпадение в п. 1.2 без додумывания условий.",
+        meta: "Точный ответ по § 1 без додумывания условий.",
         clause: "clause-1",
       },
       deadline: {
         status: "Подтверждено регламентом · § 2",
         boundary: false,
-        answer: "Чтобы получить заказ в субботу, его нужно подтвердить до пятницы, 16:00.",
-        meta: "Связано условие комплектации на складе из п. 2.1.",
+        answer: "Заказ на субботу нужно подтвердить до пятницы, 16:00.",
+        meta: "Условие комплектации взято из § 2.",
         clause: "clause-2",
       },
       sunday: {
         status: "Ответа нет в файле · Перевод менеджеру",
         boundary: true,
-        answer: "В регламенте нет доставки по воскресеньям — передаю запрос менеджеру для индивидуального согласования.",
-        meta: "Защита от выдумок: модель не обещает несуществующий интервал.",
+        answer: "В регламенте нет доставки в воскресенье — передаю запрос менеджеру.",
+        meta: "Защита от выдумок: ассистент не обещает несуществующий интервал.",
         clause: "clause-3",
       },
     };
@@ -139,6 +140,7 @@
       setTimeout(() => {
         statusPill.textContent = item.status;
         statusPill.classList.toggle("is-boundary", item.boundary);
+        answerBox.classList.toggle("is-boundary", item.boundary);
         answerText.textContent = item.answer;
         answerMeta.textContent = item.meta;
         answerBox.classList.remove("is-switching");

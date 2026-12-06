@@ -18,9 +18,8 @@
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-cyrillic-500.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/portfolio.css?v=20261206" rel="stylesheet"/>
-  <link href="assets/css/knowledge-film.css?v=20261206" rel="stylesheet"/>
-  <link href="assets/css/studio.css?v=20261206" rel="stylesheet"/>
+  <link href="assets/css/portfolio.css?v=20261206b" rel="stylesheet"/>
+  <link href="assets/css/studio.css?v=20261206b" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script type="application/ld+json">
     {
@@ -52,10 +51,9 @@
       ]
     }
   </script>
-  <script src="assets/js/demo-navigation.js?v=20261206"></script>
-  <script defer src="assets/js/knowledge-film.js?v=20261206"></script>
-  <script defer src="assets/js/studio.js?v=20261206"></script>
-  <script defer src="assets/js/portfolio.js?v=20261206"></script>
+  <script src="assets/js/demo-navigation.js?v=20261206b"></script>
+  <script defer src="assets/js/studio.js?v=20261206b"></script>
+  <script defer src="assets/js/portfolio.js?v=20261206b"></script>
 </head>
 <body id="top" class="studio-home">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -263,8 +261,8 @@
       <div class="container">
         <div class="section-heading" data-reveal="">
           <div>
-            <h2 id="projects-title">Попробуйте сами<span class="blue-stop">.</span></h2>
-            <p class="section-sub">Ниже работает упрощённая копия помощника по документам. Остальные демо открываются на отдельных страницах.</p>
+            <h2 id="projects-title">Демо<span class="blue-stop">.</span></h2>
+            <p class="section-sub">Попробуйте помощника по документам прямо здесь или откройте остальные сценарии.</p>
           </div>
           <div class="demo-channels">
             <p>Все боты в одном меню</p>
@@ -284,8 +282,8 @@
         <article class="workbench-window" id="rag-workbench" data-reveal="">
           <div class="workbench-grid">
             <div class="workbench-pane">
-              <h3>Ответы по документам со ссылкой на пункт</h3>
-              <p class="workbench-desc">Выберите вопрос покупателя: ассистент найдёт ответ в регламенте справа или передаст запрос сотруднику, если сведений в документе нет.</p>
+              <h3 class="workbench-kicker">Ответы по документам</h3>
+              <p class="workbench-desc">Выберите вопрос — справа подсветится точный пункт регламента.</p>
               <div class="rag-questions" role="group" aria-label="Примеры вопросов к документу">
                 <button type="button" class="rag-q-btn" data-rag-q="saturday" aria-pressed="true">Во сколько курьер привезёт заказ в субботу?</button>
                 <button type="button" class="rag-q-btn" data-rag-q="deadline" aria-pressed="false">До какого часа пятницы нужно оформить заказ?</button>
@@ -294,7 +292,7 @@
               <div class="rag-answer-box" id="rag-answer-box" aria-live="polite">
                 <span class="rag-status-pill" id="rag-status-pill">Подтверждено регламентом · § 1</span>
                 <p class="rag-answer-text" id="rag-answer-text">В субботу курьерская доставка работает с 9:00 до 14:00.</p>
-                <p class="rag-answer-meta" id="rag-answer-meta">Найдено точное совпадение в п. 1.2 без додумывания условий.</p>
+                <p class="rag-answer-meta" id="rag-answer-meta">Точный ответ по § 1 без додумывания условий.</p>
               </div>
               <p class="workbench-links">
                 <a href="project-knowledge.html">Как устроено <span aria-hidden="true">→</span></a>
@@ -306,70 +304,66 @@
               <div class="doc-sheet" aria-label="Фрагмент загруженного регламента">
                 <p class="doc-sheet-head">Условия доставки и возврата.pdf</p>
                 <div class="doc-clause is-cited" id="clause-1" data-clause="">
-                  <small>§ 1. График курьерской доставки</small>
-                  <p>1.1. В будние дни доставка выполняется с 10:00 до 20:00.<br/>1.2. <mark>В субботу курьерская доставка работает с 9:00 до 14:00</mark> в пределах городской черты.</p>
+                  <small>§ 1 · График доставки</small>
+                  <p>По будням курьер доставляет с 10:00 до 20:00. <mark>В субботу доставка работает с 9:00 до 14:00</mark> в пределах города.</p>
                 </div>
                 <div class="doc-clause" id="clause-2" data-clause="">
-                  <small>§ 2. Сроки подтверждения на складе</small>
-                  <p>2.1. Заявки на субботний маршрут передаются на склад заранее и <mark>подтверждаются до пятницы, 16:00</mark>. Заказы после 16:00 переносятся на понедельник.</p>
+                  <small>§ 2 · Срок подтверждения</small>
+                  <p>Заказы на субботу передаются на склад заранее и <mark>подтверждаются до пятницы, 16:00</mark>. Поздние заявки переносятся на понедельник.</p>
                 </div>
                 <div class="doc-clause" id="clause-3" data-clause="">
-                  <small>§ 3. Выходные дни и нестандартные обращения</small>
-                  <p>3.1. Пункты самовывоза работают по расписанию ТЦ. <mark>Сведений о курьерской доставке в воскресенье в регламенте нет</mark> — нестандартные запросы передаются менеджеру.</p>
+                  <small>§ 3 · Воскресенье и исключения</small>
+                  <p>Пункты выдачи работают по графику ТЦ. <mark>Курьерская доставка в воскресенье в регламенте не указана</mark> — вопрос переходит менеджеру.</p>
                 </div>
               </div>
             </div>
           </div>
         </article>
 
-        <div class="project-grid">
-          <article class="project" data-demo="dashboard" id="dashboard" data-reveal="">
-            <a class="project-link" href="project-dashboard.html">
-              <div class="project-cover">
-                <img alt="Дашборд руководителя: записи бота, записи после передачи, визиты и диалоги без ответа" height="600" loading="lazy" src="assets/img/dashboard-teaser-poster-v1.webp" width="960"/>
-              </div>
-              <span class="demo-card-meta">Макет в браузере · amoCRM, YCLIENTS</span>
-              <h3>Дашборд руководителя сети студий</h3>
-              <p class="project-summary">Раздельный учёт записей бота и администратора, состоявшиеся визиты и список «Нужен ответ».</p>
-              <span class="project-action"><span>Открыть дашборд</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
-            </a>
-          </article>
-
-          <article class="project" data-demo="consultant" id="consultant" data-reveal="" data-delay="60">
-            <a class="project-link" href="project-consultant.html">
-              <div class="project-cover">
-                <img alt="ИИ-консультант по кухне: клиент описывает кухню и бюджет в переписке" height="720" loading="lazy" src="assets/img/consultant-film-poster-landscape.webp" width="1280"/>
-              </div>
-              <span class="demo-card-meta">Telegram · текст и голос</span>
-              <h3>ИИ-консультант со свободным диалогом</h3>
-              <p class="project-summary">Принимает текст и голосовые, пересчитывает варианты при смене бюджета и сохраняет сводку менеджеру.</p>
-              <span class="project-action"><span>Посмотреть диалог</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
-            </a>
-          </article>
-
-          <article class="project" data-demo="quiz" id="quiz" data-reveal="">
-            <a class="project-link" href="project-questionnaire.html">
-              <div class="project-cover">
-                <img alt="Пошаговая анкета для расчёта кухни в Telegram" height="720" loading="lazy" src="assets/img/questionnaire-landscape-poster-v2.webp" width="1280"/>
-              </div>
-              <span class="demo-card-meta">n8n · Telegram</span>
-              <h3>Пошаговая анкета и сбор заявки в n8n</h3>
-              <p class="project-summary">Четыре шага с возвратом назад, приёмом фото и готовой карточкой параметров для расчёта.</p>
-              <span class="project-action"><span>Посмотреть сценарий</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
-            </a>
-          </article>
-
-          <article class="project" data-demo="voice" id="voice" data-reveal="" data-delay="60">
-            <a class="project-link" href="project-voice.html">
-              <div class="project-cover">
-                <img alt="Голосовой администратор клиники: запись на консультацию" height="720" loading="lazy" src="assets/img/voice-landscape-poster-v1.webp" width="1280"/>
-              </div>
-              <span class="demo-card-meta">ElevenLabs · Python</span>
-              <h3>Голосовой администратор клиники</h3>
-              <p class="project-summary">Уточняет услугу и удобное время, оформляет тестовую запись и показывает расшифровку разговора.</p>
-              <span class="project-action"><span>Послушать звонок</span><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#arrow-down"></use></svg></span>
-            </a>
-          </article>
+        <div class="demo-catalog-wrap" data-reveal="">
+          <p class="demo-catalog-label">Другие демонстрации</p>
+          <ol class="demo-catalog">
+            <li id="dashboard">
+              <a class="demo-row" href="project-dashboard.html">
+                <span class="demo-row-num" aria-hidden="true">01</span>
+                <span class="demo-row-main">
+                  <strong>Дашборд руководителя сети студий</strong>
+                  <span>amoCRM, YCLIENTS · учёт записей бота и администратора, визиты и список «Нужен ответ»</span>
+                </span>
+                <span class="demo-row-cta">Открыть <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li id="consultant">
+              <a class="demo-row" href="project-consultant.html">
+                <span class="demo-row-num" aria-hidden="true">02</span>
+                <span class="demo-row-main">
+                  <strong>ИИ-консультант со свободным диалогом</strong>
+                  <span>Telegram, Whisper · текст и голос, пересчёт вариантов при смене бюджета и сводка менеджеру</span>
+                </span>
+                <span class="demo-row-cta">Смотреть <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li id="quiz">
+              <a class="demo-row" href="project-questionnaire.html">
+                <span class="demo-row-num" aria-hidden="true">03</span>
+                <span class="demo-row-main">
+                  <strong>Пошаговая анкета и сбор заявки в n8n</strong>
+                  <span>n8n, Telegram · четыре шага с возвратом назад, приём фото и карточка параметров для расчёта</span>
+                </span>
+                <span class="demo-row-cta">Смотреть <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li id="voice">
+              <a class="demo-row" href="project-voice.html">
+                <span class="demo-row-num" aria-hidden="true">04</span>
+                <span class="demo-row-main">
+                  <strong>Голосовой администратор клиники</strong>
+                  <span>ElevenLabs, Python · запись на приём голосом, подбор свободного окна и расшифровка</span>
+                </span>
+                <span class="demo-row-cta">Послушать <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
