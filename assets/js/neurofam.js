@@ -1,25 +1,35 @@
 (() => {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-  /* 1. Adaptive Fixed Header (desktop hide on scroll down, flip color over ivory layers) */
+  /* 1. Adaptive Fixed Header & Scroll-Driven Transitions */
   const header = document.getElementById("nf-header");
   const navLinks = header ? [...header.querySelectorAll(".nf-nav a[href^='#']")] : [];
   const themedLayers = [...document.querySelectorAll("[data-theme]")];
   const trackedIds = ["directions", "experience", "works", "about", "faq"];
   const trackedSections = trackedIds.map((id) => document.getElementById(id)).filter(Boolean);
 
-  /* 2. Scroll-Driven Silhouette Mask Zoom Transition (Section 04) */
+  const bentoStage = document.getElementById("nf-bento-stage");
+  const recedeLayers = [...document.querySelectorAll(".nf-layer[data-stack-recede]")];
   const maskTrack = document.getElementById("scale-transition");
   const maskSticky = document.getElementById("nf-mask-sticky");
   const maskGroup = document.getElementById("nf-mask-group");
+  const portalRing = document.getElementById("nf-portal-ring");
+  const aboutPhoto = document.querySelector(".nf-about-photo");
+  const aboutImg = aboutPhoto ? aboutPhoto.querySelector("img") : null;
+
+  let lastY = window.scrollY;
+  let portalRevealP = reducedMotion.matches ? 1 : 0;
+  let renderFlowFrame = null;
 
   const updateScrollEffects = () => {
     const y = window.scrollY;
+    const vh = window.innerHeight || 900;
+    const isDesktop = window.innerWidth > 960;
 
     if (header) {
       const h = header.offsetHeight || 88;
       const probeY = h * 0.5;
-      const isDesktop = window.innerWidth > 960;
 
       if (isDesktop && y > 140 && y > lastY + 6) {
         header.classList.add("is-hidden");
@@ -39,7 +49,9 @@
       }
       header.classList.toggle("on-ivory", onIvory);
 
-      const current = trackedSections.filter((s) => s.getBoundingClientRect().top <= Math.min(h + 180, innerHeight * 0.48)).at(-1);
+      const current = trackedSections
+        .filter((s) => s.getBoundingClientRect().top <= Math.min(h + 180, vh * 0.48))
+        .at(-1);
       const id = current ? current.id : "";
       navLinks.forEach((link) => {
         if (link.hash === `#${id}`) link.setAttribute("aria-current", "location");
@@ -47,22 +59,74 @@
       });
     }
 
-    if (maskTrack && maskSticky && maskGroup && !reducedMotion.matches) {
-      const rect = maskTrack.getBoundingClientRect();
-      const travel = Math.max(1, maskTrack.offsetHeight - window.innerHeight);
-      const raw = Math.max(0, Math.min(1, -rect.top / travel));
-      // Smooth silhouette expansion (0 -> 0.62) then editorial typography reveal (0.48 -> 0.85)
-      const zoomP = Math.min(1, raw / 0.64);
-      const scale = 1 + Math.pow(zoomP, 2.15) * 16;
-      maskGroup.style.transform = `scale(${scale.toFixed(3)})`;
+    if (reducedMotion.matches) return;
 
-      const textP = Math.max(0, Math.min(1, (raw - 0.46) / 0.34));
+    /* 2A. Bento 3+2 Smooth Entry Lift */
+    if (bentoStage) {
+      const bRect = bentoStage.getBoundingClientRect();
+      const raw = clamp((vh * 0.96 - bRect.top) / (vh * 0.54), 0, 1);
+      if (raw >= 0.995) {
+        bentoStage.style.transform = "";
+      } else {
+        const eased = 1 - Math.pow(1 - raw, 3);
+        const ty = (1 - eased) * 26;
+        const sc = 0.968 + eased * 0.032;
+        bentoStage.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+      }
+    }
+
+    /* 2B. Physical Sheet Stack Recede Veil (when next rounded sheet glides over) */
+    recedeLayers.forEach((layer) => {
+      const next = layer.nextElementSibling;
+      if (!next || !isDesktop) {
+        layer.style.setProperty("--recede-veil", "0");
+        layer.style.transform = "";
+        return;
+      }
+      const nextRect = next.getBoundingClientRect();
+      const recede = clamp((vh * 0.72 - nextRect.top) / (vh * 0.72), 0, 1);
+      layer.style.setProperty("--recede-veil", (recede * 0.34).toFixed(3));
+      // Keep Layer 2 (#experience) transform-free so sticky video never jitters
+      if (layer.id !== "experience" && recede > 0.015) {
+        const sc = 1 - recede * 0.014;
+        layer.style.transform = `scale(${sc.toFixed(4)})`;
+      } else {
+        layer.style.transform = "";
+      }
+    });
+
+    /* 2C. Concentric Diagonal-Rounded Geometric Portal Zoom (Section 04) */
+    if (maskTrack && maskSticky && maskGroup) {
+      const rect = maskTrack.getBoundingClientRect();
+      const travel = Math.max(1, maskTrack.offsetHeight - vh);
+      const raw = clamp(-rect.top / travel, 0, 1);
+
+      const zoomP = clamp(raw / 0.62, 0, 1);
+      const scale = 1 + Math.pow(zoomP, 2.2) * 14;
+      const scaleTf = `scale(${scale.toFixed(3)})`;
+      maskGroup.style.transform = scaleTf;
+
+      if (portalRing) {
+        portalRing.style.transform = scaleTf;
+        portalRing.style.opacity = clamp(1 - zoomP * 2.1, 0, 1).toFixed(3);
+      }
+
+      const textP = clamp((raw - 0.45) / 0.34, 0, 1);
+      portalRevealP = textP;
       maskSticky.style.setProperty("--mask-text-opacity", textP.toFixed(3));
       maskSticky.style.setProperty("--mask-text-y", `${((1 - textP) * 26).toFixed(1)}px`);
+      if (renderFlowFrame) renderFlowFrame();
+    }
+
+    /* 2D. About Portrait Gentle Scroll Zoom (Section 05) */
+    if (aboutPhoto && aboutImg) {
+      const aRect = aboutPhoto.getBoundingClientRect();
+      const p = clamp((vh - aRect.top) / (vh * 0.75), 0, 1);
+      const zoom = 1.09 - p * 0.09;
+      aboutImg.style.setProperty("--about-zoom", zoom.toFixed(4));
     }
   };
 
-  let lastY = window.scrollY;
   let scrollRaf = null;
   const scheduleScroll = () => {
     if (!scrollRaf) {
@@ -77,7 +141,7 @@
   window.addEventListener("resize", scheduleScroll);
   updateScrollEffects();
 
-  /* 3. Ambient Bioluminescent Ember Sprouts & Sparks Canvas (Inside Silhouette Mask) */
+  /* 3. 3D Perspective Electric-Cobalt Data-Flow Highway Canvas (Section 04) */
   const canvas = document.getElementById("nf-ember-canvas");
   if (canvas) {
     const ctx = canvas.getContext("2d");
@@ -86,26 +150,47 @@
     let visible = false;
     let animId = null;
 
-    const sprouts = [
-      { rx: 0.44, ry: 0.86, len: 0.22, sway: 0.9, phase: 0.2, leaf: 1.0 },
-      { rx: 0.50, ry: 0.88, len: 0.28, sway: 1.1, phase: 1.4, leaf: 1.25 },
-      { rx: 0.55, ry: 0.85, len: 0.21, sway: 0.85, phase: 2.6, leaf: 0.95 },
-      { rx: 0.37, ry: 0.90, len: 0.17, sway: 0.75, phase: 3.8, leaf: 0.85 },
-      { rx: 0.62, ry: 0.90, len: 0.19, sway: 0.95, phase: 4.5, leaf: 0.9 },
-      { rx: 0.48, ry: 0.76, len: 0.15, sway: 1.2, phase: 5.1, leaf: 0.78 },
-      { rx: 0.53, ry: 0.75, len: 0.14, sway: 1.0, phase: 0.9, leaf: 0.72 },
-      { rx: 0.28, ry: 0.92, len: 0.16, sway: 0.7, phase: 2.0, leaf: 0.8 },
-      { rx: 0.72, ry: 0.92, len: 0.18, sway: 0.8, phase: 3.1, leaf: 0.85 },
+    // 7 cubic-bezier data streams converging into the glowing horizon nexus (normalized coordinates)
+    const streamSpecs = [
+      { sx: -0.06, sy: 0.96, c1x: 0.22, c1y: 0.76, c2x: 0.36, c2y: 0.56, width: 2.1, tint: "cobalt" },
+      { sx: 0.14,  sy: 1.04, c1x: 0.30, c1y: 0.80, c2x: 0.42, c2y: 0.58, width: 1.7, tint: "cyan" },
+      { sx: 0.36,  sy: 1.05, c1x: 0.42, c1y: 0.78, c2x: 0.47, c2y: 0.56, width: 1.5, tint: "cobalt" },
+      { sx: 0.66,  sy: 1.05, c1x: 0.61, c1y: 0.78, c2x: 0.56, c2y: 0.56, width: 1.5, tint: "emerald" },
+      { sx: 0.88,  sy: 1.04, c1x: 0.73, c1y: 0.80, c2x: 0.61, c2y: 0.58, width: 1.8, tint: "cyan" },
+      { sx: 1.06,  sy: 0.95, c1x: 0.80, c1y: 0.74, c2x: 0.66, c2y: 0.55, width: 2.1, tint: "cobalt" },
+      { sx: -0.04, sy: 0.22, c1x: 0.20, c1y: 0.30, c2x: 0.36, c2y: 0.40, width: 1.2, tint: "cyan" },
+      { sx: 1.04,  sy: 0.20, c1x: 0.82, c1y: 0.28, c2x: 0.66, c2y: 0.40, width: 1.2, tint: "cobalt" },
     ];
 
-    const sparks = Array.from({ length: 42 }, (_, i) => ({
-      x: (i * 0.6180339) % 1,
-      y: (i * 0.381966 + 0.1) % 1,
-      r: 1.2 + (i % 4) * 0.85,
-      sp: 0.00018 + (i % 5) * 0.00008,
-      drift: (i % 2 ? 1 : -1) * 0.012,
-      ph: i * 1.1,
+    // 28 high-speed luminous data packets cruising continuously along the 8 splines
+    const packets = Array.from({ length: 28 }, (_, i) => ({
+      stream: i % streamSpecs.length,
+      offset: (i * 0.371) % 1,
+      speed: 0.14 + (i % 5) * 0.036,
+      size: 2.0 + (i % 3) * 0.9,
+      tail: 0.09 + (i % 4) * 0.025,
+      emerald: i % 7 === 0,
     }));
+
+    // 38 atmospheric sapphire bokeh dust particles
+    const specks = Array.from({ length: 38 }, (_, i) => ({
+      x: (i * 0.6180339) % 1,
+      y: (i * 0.381966 + 0.06) % 1,
+      r: 0.9 + (i % 4) * 0.75,
+      sp: 0.011 + (i % 5) * 0.005,
+      drift: (i % 2 ? 1 : -1) * 0.012,
+      ph: i * 1.17,
+    }));
+
+    const cubicPt = (t, p0, p1, p2, p3) => {
+      const m = 1 - t;
+      return (
+        m * m * m * p0 +
+        3 * m * m * t * p1 +
+        3 * m * t * t * p2 +
+        t * t * t * p3
+      );
+    };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -116,90 +201,213 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
+    let lastFrameTime = 2400;
+
     const drawFrame = (now) => {
+      lastFrameTime = now;
       const t = now * 0.001;
-      // Deep obsidian forest-charcoal backdrop
+      const panShift = window.innerWidth > 960 ? portalRevealP * 0.24 : 0;
+      const vpX = w * (0.50 + panShift) + Math.sin(t * 0.32) * Math.min(14, w * 0.01);
+      const vpY = h * 0.465 + Math.cos(t * 0.25) * 6;
+
+      // 1. Deep Midnight-Sapphire Atmosphere
       const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, "#0b0908");
-      bg.addColorStop(0.55, "#14100d");
-      bg.addColorStop(1, "#1e1610");
+      bg.addColorStop(0, "#050811");
+      bg.addColorStop(0.46, "#091225");
+      bg.addColorStop(0.72, "#0c1934");
+      bg.addColorStop(1, "#060b16");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Warm central ambient ember haze
-      const aura = ctx.createRadialGradient(w * 0.5, h * 0.68, 20, w * 0.5, h * 0.64, Math.max(w, h) * 0.55);
-      aura.addColorStop(0, "rgba(240, 110, 48, 0.34)");
-      aura.addColorStop(0.45, "rgba(180, 74, 24, 0.14)");
-      aura.addColorStop(1, "rgba(10, 8, 7, 0)");
-      ctx.fillStyle = aura;
+      // 2. Multi-Layered Electric Cobalt Horizon Glow
+      const horizonHalo = ctx.createRadialGradient(vpX, vpY, 8, vpX, vpY, Math.max(w, h) * 0.54);
+      horizonHalo.addColorStop(0, "rgba(147, 197, 253, 0.38)");
+      horizonHalo.addColorStop(0.18, "rgba(59, 130, 246, 0.32)");
+      horizonHalo.addColorStop(0.48, "rgba(37, 99, 235, 0.13)");
+      horizonHalo.addColorStop(1, "rgba(5, 8, 17, 0)");
+      ctx.fillStyle = horizonHalo;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle mossy dark hills at bottom
-      ctx.fillStyle = "rgba(38, 42, 26, 0.42)";
+      // Subtle horizon beam line
+      const beam = ctx.createLinearGradient(0, vpY, w, vpY);
+      beam.addColorStop(0, "rgba(59, 130, 246, 0)");
+      beam.addColorStop(0.32, "rgba(96, 165, 250, 0.26)");
+      beam.addColorStop(0.5, "rgba(224, 242, 254, 0.62)");
+      beam.addColorStop(0.68, "rgba(96, 165, 250, 0.26)");
+      beam.addColorStop(1, "rgba(59, 130, 246, 0)");
+      ctx.fillStyle = beam;
+      ctx.fillRect(0, vpY - 1, w, 2);
+
+      // 3. Infinite 3D Perspective Architectural Floor Grid
+      ctx.save();
       ctx.beginPath();
-      ctx.moveTo(0, h);
-      for (let x = 0; x <= w; x += 60) {
-        const hillY = h * 0.84 + Math.sin(x * 0.006 + 1.2) * 26 + Math.cos(x * 0.015) * 12;
-        ctx.lineTo(x, hillY);
+      ctx.rect(0, vpY, w, h - vpY);
+      ctx.clip();
+
+      // Radiating longitude rails from vanishing point
+      const rayCount = 18;
+      for (let i = -rayCount; i <= rayCount; i++) {
+        const spread = i / rayCount;
+        const bx = vpX + spread * w * 1.45;
+        const grad = ctx.createLinearGradient(vpX, vpY, bx, h);
+        const strength = Math.max(0.04, 0.22 - Math.abs(spread) * 0.14);
+        grad.addColorStop(0, "rgba(96, 165, 250, 0)");
+        grad.addColorStop(0.28, `rgba(96, 165, 250, ${(strength * 0.7).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(59, 130, 246, ${strength.toFixed(3)})`);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = i % 3 === 0 ? 1.15 : 0.7;
+        ctx.beginPath();
+        ctx.moveTo(vpX, vpY);
+        ctx.lineTo(bx, h);
+        ctx.stroke();
       }
-      ctx.lineTo(w, h);
-      ctx.closePath();
-      ctx.fill();
 
-      // Luminous golden-orange bioluminescent sprouts
-      sprouts.forEach((s) => {
-        const bx = w * s.rx;
-        const by = h * s.ry;
-        const swayX = Math.sin(t * s.sway + s.phase) * 10;
-        const tx = bx + swayX;
-        const ty = by - h * s.len;
-
-        // Soft bloom halo at tip
-        const glowR = 54 * s.leaf;
-        const g = ctx.createRadialGradient(tx, ty, 2, tx, ty, glowR);
-        g.addColorStop(0, "rgba(255, 224, 148, 0.85)");
-        g.addColorStop(0.35, "rgba(240, 114, 48, 0.42)");
-        g.addColorStop(1, "rgba(240, 90, 40, 0)");
-        ctx.fillStyle = g;
+      // Advancing depth latitude lines (perspective 1/z velocity)
+      const depthBands = 14;
+      const floorH = h - vpY;
+      for (let i = 0; i < depthBands; i++) {
+        const z = ((i / depthBands + t * 0.11) % 1);
+        const persp = Math.pow(z, 2.35);
+        const ly = vpY + persp * floorH;
+        const alpha = Math.sin(z * Math.PI) * 0.22 * (0.35 + persp * 0.65);
+        ctx.strokeStyle = `rgba(96, 165, 250, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 0.7 + persp * 0.9;
         ctx.beginPath();
-        ctx.arc(tx, ty, glowR, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(0, ly);
+        ctx.lineTo(w, ly);
+        ctx.stroke();
+      }
+      ctx.restore();
 
-        // Stem
-        ctx.strokeStyle = "rgba(255, 162, 92, 0.65)";
-        ctx.lineWidth = 2.2 * s.leaf;
+      // 4. Sweeping 3D Ribbon Data Streams Converging to Horizon Nexus
+      streamSpecs.forEach((s) => {
+        const x0 = s.sx * w;
+        const y0 = s.sy * h;
+        const x1 = s.c1x * w;
+        const y1 = s.c1y * h;
+        const x2 = s.c2x * w;
+        const y2 = s.c2y * h;
+
+        const strokeGrad = ctx.createLinearGradient(x0, y0, vpX, vpY);
+        if (s.tint === "emerald") {
+          strokeGrad.addColorStop(0, "rgba(16, 185, 129, 0.05)");
+          strokeGrad.addColorStop(0.45, "rgba(52, 211, 153, 0.34)");
+          strokeGrad.addColorStop(1, "rgba(147, 197, 253, 0.56)");
+        } else if (s.tint === "cyan") {
+          strokeGrad.addColorStop(0, "rgba(96, 165, 250, 0.04)");
+          strokeGrad.addColorStop(0.48, "rgba(96, 165, 250, 0.36)");
+          strokeGrad.addColorStop(1, "rgba(224, 242, 254, 0.6)");
+        } else {
+          strokeGrad.addColorStop(0, "rgba(37, 99, 235, 0.05)");
+          strokeGrad.addColorStop(0.48, "rgba(59, 130, 246, 0.42)");
+          strokeGrad.addColorStop(1, "rgba(147, 197, 253, 0.58)");
+        }
+
+        // Outer ambient bloom pass
+        ctx.strokeStyle = s.tint === "emerald" ? "rgba(16, 185, 129, 0.1)" : "rgba(37, 99, 235, 0.14)";
+        ctx.lineWidth = s.width * 4.2;
         ctx.beginPath();
-        ctx.moveTo(bx, by);
-        ctx.quadraticCurveTo(bx + swayX * 0.4, (by + ty) * 0.5, tx, ty);
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(x1, y1, x2, y2, vpX, vpY);
         ctx.stroke();
 
-        // Twin glowing petals/leaves
-        const drawLeaf = (dir) => {
-          ctx.save();
-          ctx.translate(tx, ty);
-          ctx.rotate(dir * 0.58 + swayX * 0.015);
-          const lg = ctx.createLinearGradient(0, 0, dir * 24 * s.leaf, -14 * s.leaf);
-          lg.addColorStop(0, "#ffe4a8");
-          lg.addColorStop(0.55, "#ff8e47");
-          lg.addColorStop(1, "#d94a1c");
-          ctx.fillStyle = lg;
-          ctx.beginPath();
-          ctx.ellipse(dir * 13 * s.leaf, -6 * s.leaf, 15 * s.leaf, 7.5 * s.leaf, dir * -0.25, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        };
-        drawLeaf(-1);
-        drawLeaf(1);
+        // Sharp core fiber pass
+        ctx.strokeStyle = strokeGrad;
+        ctx.lineWidth = s.width;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(x1, y1, x2, y2, vpX, vpY);
+        ctx.stroke();
       });
 
-      // Rising warm amber bokeh sparks
-      sparks.forEach((p) => {
-        const py = ((p.y - t * p.sp * 60) % 1 + 1) % 1;
-        const px = p.x + Math.sin(t * 0.8 + p.ph) * p.drift;
-        const alpha = Math.sin(py * Math.PI) * 0.72;
-        ctx.fillStyle = `rgba(255, 198, 128, ${alpha.toFixed(2)})`;
+      // 5. Luminous High-Speed Data Packets & Comet Trails
+      packets.forEach((pk) => {
+        const s = streamSpecs[pk.stream];
+        const x0 = s.sx * w;
+        const y0 = s.sy * h;
+        const x1 = s.c1x * w;
+        const y1 = s.c1y * h;
+        const x2 = s.c2x * w;
+        const y2 = s.c2y * h;
+
+        const u = (t * pk.speed + pk.offset) % 1;
+        const fade = Math.sin(u * Math.PI);
+        if (fade <= 0.02) return;
+
+        // Tapered 6-segment comet trail
+        const segs = 6;
+        let prevX = cubicPt(u, x0, x1, x2, vpX);
+        let prevY = cubicPt(u, y0, y1, y2, vpY);
+        const headX = prevX;
+        const headY = prevY;
+
+        for (let k = 1; k <= segs; k++) {
+          const uk = Math.max(0, u - (pk.tail * k) / segs);
+          const nx = cubicPt(uk, x0, x1, x2, vpX);
+          const ny = cubicPt(uk, y0, y1, y2, vpY);
+          const ratio = 1 - k / (segs + 1);
+          ctx.strokeStyle = pk.emerald
+            ? `rgba(52, 211, 153, ${(fade * ratio * 0.78).toFixed(3)})`
+            : `rgba(147, 197, 253, ${(fade * ratio * 0.85).toFixed(3)})`;
+          ctx.lineWidth = pk.size * (0.35 + ratio * 0.9);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(prevX, prevY);
+          ctx.lineTo(nx, ny);
+          ctx.stroke();
+          prevX = nx;
+          prevY = ny;
+        }
+
+        // Soft packet aura
+        const glowR = pk.size * 7;
+        const pg = ctx.createRadialGradient(headX, headY, 0.5, headX, headY, glowR);
+        pg.addColorStop(0, pk.emerald ? `rgba(167, 243, 208, ${(fade * 0.92).toFixed(2)})` : `rgba(224, 242, 254, ${(fade * 0.95).toFixed(2)})`);
+        pg.addColorStop(0.35, pk.emerald ? `rgba(16, 185, 129, ${(fade * 0.45).toFixed(2)})` : `rgba(59, 130, 246, ${(fade * 0.5).toFixed(2)})`);
+        pg.addColorStop(1, "rgba(37, 99, 235, 0)");
+        ctx.fillStyle = pg;
         ctx.beginPath();
-        ctx.arc(px * w, py * h, p.r, 0, Math.PI * 2);
+        ctx.arc(headX, headY, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp bright core dot
+        ctx.fillStyle = `rgba(255, 255, 255, ${(fade * 0.95).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(headX, headY, pk.size * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 6. Central Horizon Sync Nexus (Pulsing Concentric Cobalt Core)
+      const pulse = (t * 0.38) % 1;
+      for (let ring = 0; ring < 2; ring++) {
+        const rp = (pulse + ring * 0.5) % 1;
+        const rr = 14 + rp * 118;
+        const ra = (1 - rp) * 0.34;
+        ctx.strokeStyle = `rgba(147, 197, 253, ${ra.toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(vpX, vpY, rr, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const coreGlow = ctx.createRadialGradient(vpX, vpY, 1, vpX, vpY, 54);
+      coreGlow.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+      coreGlow.addColorStop(0.22, "rgba(147, 197, 253, 0.72)");
+      coreGlow.addColorStop(0.55, "rgba(37, 99, 235, 0.28)");
+      coreGlow.addColorStop(1, "rgba(37, 99, 235, 0)");
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(vpX, vpY, 54, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 7. Floating Atmospheric Depth-of-Field Bokeh Specks
+      specks.forEach((sp) => {
+        const py = ((sp.y - t * sp.sp) % 1 + 1) % 1;
+        const px = sp.x + Math.sin(t * 0.65 + sp.ph) * sp.drift;
+        const alpha = Math.sin(py * Math.PI) * 0.56;
+        ctx.fillStyle = `rgba(191, 219, 254, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(px * w, py * h, sp.r, 0, Math.PI * 2);
         ctx.fill();
       });
 
@@ -208,9 +416,13 @@
       }
     };
 
+    renderFlowFrame = () => {
+      if (!animId) drawFrame(lastFrameTime);
+    };
+
     resize();
     window.addEventListener("resize", resize);
-    drawFrame(1800);
+    drawFrame(2400);
 
     new IntersectionObserver(
       ([entry]) => {

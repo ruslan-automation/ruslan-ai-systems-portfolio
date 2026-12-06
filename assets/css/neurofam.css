@@ -64,27 +64,31 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Palette A: Deep Obsidian Graphite + Cool Alabaster Stone + Electric Cobalt */
 :root {
-  --nf-dark: #0d0d0d;
-  --nf-dark-alt: #10100f;
-  --nf-ivory: #f4eee4;
+  --nf-dark: #0a0e17;
+  --nf-dark-alt: #0d121d;
+  --nf-ivory: #f2f5f9;
   --nf-ivory-card: #ffffff;
-  --nf-ivory-tint: #ebe3d5;
-  --nf-ink: #10100f;
-  --nf-ink-body: rgba(16, 16, 15, 0.72);
-  --nf-ink-muted: rgba(16, 16, 15, 0.5);
-  --nf-light: #f4eee4;
-  --nf-light-body: rgba(244, 238, 228, 0.78);
-  --nf-light-muted: rgba(244, 238, 228, 0.52);
-  --nf-orange: #f05a28;
-  --nf-orange-hover: #ff6b38;
-  --nf-orange-deep: #c93d12;
+  --nf-ivory-tint: #e5ecf4;
+  --nf-ink: #0a101d;
+  --nf-ink-body: rgba(10, 16, 29, 0.72);
+  --nf-ink-muted: rgba(10, 16, 29, 0.52);
+  --nf-light: #f4f7fb;
+  --nf-light-body: rgba(226, 234, 245, 0.8);
+  --nf-light-muted: rgba(186, 200, 220, 0.58);
+  --nf-accent: #2563eb;
+  --nf-accent-bright: #3b82f6;
+  --nf-accent-soft: #60a5fa;
+  --nf-accent-hover: #1d4ed8;
+  --nf-accent-deep: #1e40af;
+  --nf-amber: #d97706;
   --nf-emerald: #10b981;
-  --nf-line-dark: rgba(244, 238, 228, 0.13);
-  --nf-line-dark-strong: rgba(244, 238, 228, 0.24);
-  --nf-line-light: rgba(16, 16, 15, 0.14);
-  --nf-grid-dark: rgba(244, 238, 228, 0.042);
-  --nf-grid-light: rgba(16, 16, 15, 0.042);
+  --nf-line-dark: rgba(196, 212, 236, 0.13);
+  --nf-line-dark-strong: rgba(196, 212, 236, 0.24);
+  --nf-line-light: rgba(10, 16, 29, 0.12);
+  --nf-grid-dark: rgba(196, 212, 236, 0.042);
+  --nf-grid-light: rgba(10, 16, 29, 0.042);
   --nf-display: "Oswald", "Onest", sans-serif;
   --nf-sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --nf-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -143,12 +147,12 @@ img, video, svg {
 }
 
 ::selection {
-  background: var(--nf-orange);
+  background: var(--nf-accent);
   color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--nf-orange);
+  outline: 2px solid var(--nf-accent-soft);
   outline-offset: 4px;
 }
 
@@ -175,7 +179,7 @@ img, video, svg {
   top: 12px;
   padding: 10px 18px;
   border-radius: 10px 4px 10px 4px;
-  background: var(--nf-orange);
+  background: var(--nf-accent);
   color: #fff;
   font-weight: 600;
   transform: translateY(-160%);
@@ -184,10 +188,11 @@ img, video, svg {
   transform: none;
 }
 
-/* Architectural Grid Layers */
+/* Architectural Grid Layers + Physical Stack Depth */
 .nf-layer {
   position: relative;
   width: 100%;
+  transform-origin: center top;
 }
 
 .nf-layer--dark {
@@ -221,12 +226,23 @@ img, video, svg {
   border-radius: 40px 40px 0 0;
   margin-top: -36px;
   z-index: 2;
-  box-shadow: 0 -28px 72px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 -28px 72px rgba(4, 8, 18, 0.44);
 }
 
 .nf-sheet--z3 { z-index: 3; }
 .nf-sheet--z4 { z-index: 4; }
 .nf-sheet--z5 { z-index: 5; }
+
+/* Subtle depth-recede veil driven by scroll when the next sheet overlaps */
+.nf-layer[data-stack-recede]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #04070e;
+  opacity: var(--recede-veil, 0);
+  pointer-events: none;
+  z-index: 10;
+}
 
 .nf-container {
   width: min(calc(100% - clamp(32px, 8vw, 136px)), 1320px);
@@ -258,7 +274,7 @@ img, video, svg {
 }
 
 .nf-header.is-scrolled {
-  background: rgba(13, 13, 13, 0.72);
+  background: rgba(10, 14, 23, 0.76);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -268,7 +284,7 @@ img, video, svg {
 }
 
 .nf-header.on-ivory.is-scrolled {
-  background: rgba(244, 238, 228, 0.86);
+  background: rgba(242, 245, 249, 0.88);
 }
 
 .nf-brand {
@@ -283,7 +299,7 @@ img, video, svg {
 }
 
 .nf-brand span {
-  color: var(--nf-orange);
+  color: var(--nf-accent-bright);
 }
 
 .nf-nav {
@@ -312,15 +328,19 @@ img, video, svg {
 }
 
 .nf-nav a[aria-current="location"] {
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
+}
+
+.nf-header.on-ivory .nf-nav a[aria-current="location"] {
+  color: var(--nf-accent);
 }
 
 .nf-nav-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--nf-orange);
-  box-shadow: 0 0 8px rgba(240, 90, 40, 0.7);
+  background: var(--nf-accent-bright);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
 }
 
 .nf-header-cta {
@@ -331,7 +351,7 @@ img, video, svg {
   height: 44px;
   padding: 0 20px;
   border-radius: 14px 5px 14px 5px;
-  border: 1px solid rgba(244, 238, 228, 0.28);
+  border: 1px solid rgba(196, 212, 236, 0.28);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -340,12 +360,12 @@ img, video, svg {
 }
 
 .nf-header.on-ivory .nf-header-cta {
-  border-color: rgba(16, 16, 15, 0.28);
+  border-color: rgba(10, 16, 29, 0.26);
 }
 
 .nf-header-cta:hover {
-  border-color: var(--nf-orange);
-  background: var(--nf-orange);
+  border-color: var(--nf-accent);
+  background: var(--nf-accent);
   color: #ffffff;
 }
 
@@ -411,7 +431,7 @@ img, video, svg {
 }
 
 .nf-drawer-links a:hover {
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
 .nf-drawer-foot {
@@ -429,20 +449,20 @@ img, video, svg {
   height: 52px;
   padding: 0 28px;
   border-radius: 14px 5px 14px 5px;
-  background: var(--nf-orange);
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
   color: #ffffff;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  box-shadow: 0 16px 36px -10px rgba(240, 90, 40, 0.56);
-  transition: background 0.18s ease, transform 0.22s var(--nf-ease), box-shadow 0.22s ease;
+  box-shadow: 0 16px 38px -10px rgba(37, 99, 235, 0.62);
+  transition: filter 0.18s ease, transform 0.22s var(--nf-ease), box-shadow 0.22s ease;
 }
 
 .nf-btn:hover {
-  background: var(--nf-orange-hover);
+  filter: brightness(1.08);
   transform: translateY(-2px);
-  box-shadow: 0 20px 44px -10px rgba(240, 90, 40, 0.72);
+  box-shadow: 0 20px 44px -10px rgba(59, 130, 246, 0.78);
 }
 
 .nf-btn--ghost {
@@ -453,8 +473,9 @@ img, video, svg {
 }
 
 .nf-btn--ghost:hover {
-  background: rgba(244, 238, 228, 0.08);
-  border-color: var(--nf-light);
+  filter: none;
+  background: rgba(59, 130, 246, 0.12);
+  border-color: var(--nf-accent-soft);
   box-shadow: none;
 }
 
@@ -482,7 +503,7 @@ img, video, svg {
 }
 
 .nf-rail-num {
-  color: var(--nf-orange);
+  color: var(--nf-accent-bright);
   font-family: var(--nf-mono);
 }
 
@@ -508,7 +529,12 @@ img, video, svg {
 }
 
 .nf-accent {
-  color: var(--nf-orange);
+  color: var(--nf-accent-bright);
+}
+
+.nf-layer--ivory .nf-accent,
+.nf-floating-ivory .nf-accent {
+  color: var(--nf-accent);
 }
 
 /* Reveal Animation */
@@ -524,7 +550,7 @@ img, video, svg {
 }
 
 /* =========================================================
-   SECTION 0: HERO (Dark + 72px Grid + Warm Ember Studio Portrait)
+   SECTION 0: HERO (Deep Obsidian + 72px Grid + Electric Cobalt Glow)
    ========================================================= */
 .nf-hero {
   position: relative;
@@ -540,8 +566,8 @@ img, video, svg {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(720px 540px at 78% 44%, rgba(240, 90, 40, 0.24), transparent 68%),
-    radial-gradient(480px 380px at 14% 82%, rgba(240, 90, 40, 0.08), transparent 72%);
+    radial-gradient(760px 560px at 78% 44%, rgba(37, 99, 235, 0.24), transparent 68%),
+    radial-gradient(500px 380px at 14% 82%, rgba(59, 130, 246, 0.09), transparent 72%);
   pointer-events: none;
 }
 
@@ -561,15 +587,15 @@ img, video, svg {
   padding: 10px 12px 10px 16px;
   margin-bottom: clamp(26px, 3.2vh, 38px);
   border-radius: 16px 6px 16px 6px;
-  background: rgba(244, 238, 228, 0.045);
-  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(196, 212, 236, 0.05);
+  border: 1px solid rgba(196, 212, 236, 0.14);
   max-width: 100%;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .nf-status-pill:hover {
-  border-color: rgba(240, 90, 40, 0.55);
-  background: rgba(240, 90, 40, 0.08);
+  border-color: rgba(59, 130, 246, 0.6);
+  background: rgba(37, 99, 235, 0.1);
 }
 
 .nf-status-meta {
@@ -583,15 +609,15 @@ img, video, svg {
   gap: 7px;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
 .nf-live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--nf-orange);
-  box-shadow: 0 0 0 3px rgba(240, 90, 40, 0.25);
+  background: var(--nf-emerald);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
 }
 
 .nf-status-text {
@@ -604,7 +630,7 @@ img, video, svg {
   height: 34px;
   flex: none;
   border-radius: 50%;
-  background: var(--nf-orange);
+  background: var(--nf-accent);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -665,10 +691,10 @@ img, video, svg {
   content: "";
   width: 32px;
   height: 1px;
-  background: var(--nf-orange);
+  background: var(--nf-accent-bright);
 }
 
-/* Right Hero Portrait Orbital Composition */
+/* Right Hero Portrait Orbital Composition (Cobalt Studio Harmony) */
 .nf-hero-visual {
   position: relative;
   display: flex;
@@ -683,8 +709,8 @@ img, video, svg {
   width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  border: 1.5px solid rgba(240, 90, 40, 0.58);
-  background: radial-gradient(circle at 60% 35%, rgba(240, 90, 40, 0.2), transparent 65%);
+  border: 1.5px solid rgba(59, 130, 246, 0.56);
+  background: radial-gradient(circle at 60% 35%, rgba(37, 99, 235, 0.22), transparent 65%);
 }
 
 .nf-orbit-bars {
@@ -696,7 +722,7 @@ img, video, svg {
 
 .nf-orbit-bars i {
   position: absolute;
-  background: var(--nf-orange);
+  background: var(--nf-accent-bright);
   border-radius: 2px;
   opacity: 0.85;
 }
@@ -711,8 +737,8 @@ img, video, svg {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--nf-orange);
-  box-shadow: 0 0 18px rgba(240, 90, 40, 0.85);
+  background: var(--nf-accent-soft);
+  box-shadow: 0 0 18px rgba(96, 165, 250, 0.9);
 }
 
 .nf-portrait-circle {
@@ -721,8 +747,8 @@ img, video, svg {
   z-index: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: #14100e;
-  border: 1px solid rgba(244, 238, 228, 0.16);
+  background: #0a101d;
+  border: 1px solid rgba(196, 212, 236, 0.16);
 }
 
 .nf-portrait-circle::after {
@@ -730,7 +756,7 @@ img, video, svg {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  box-shadow: inset 0 0 42px rgba(10, 8, 7, 0.42);
+  box-shadow: inset 0 0 42px rgba(6, 10, 20, 0.44);
   pointer-events: none;
 }
 
@@ -751,8 +777,8 @@ img, video, svg {
   width: 66px;
   height: 66px;
   border-radius: 12px 4px 12px 4px;
-  background: linear-gradient(135deg, #ff7a45 0%, #f05a28 55%, #b8370e 100%);
-  box-shadow: 0 16px 36px rgba(240, 90, 40, 0.48);
+  background: linear-gradient(135deg, #60a5fa 0%, #2563eb 55%, #1e40af 100%);
+  box-shadow: 0 16px 36px rgba(37, 99, 235, 0.52);
   display: grid;
   place-items: center;
   color: #ffffff;
@@ -771,18 +797,18 @@ img, video, svg {
   gap: 10px;
   padding: 10px 16px 10px 12px;
   border-radius: 14px 5px 14px 5px;
-  background: rgba(13, 13, 13, 0.92);
-  border: 1px solid rgba(244, 238, 228, 0.22);
+  background: rgba(10, 14, 23, 0.92);
+  border: 1px solid rgba(196, 212, 236, 0.22);
   backdrop-filter: blur(12px);
   color: var(--nf-light);
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58);
   transition: border-color 0.2s ease, transform 0.2s var(--nf-ease);
 }
 
 .nf-orbit-video-btn:hover {
-  border-color: var(--nf-orange);
+  border-color: var(--nf-accent-soft);
   transform: translateY(-2px);
 }
 
@@ -790,7 +816,7 @@ img, video, svg {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--nf-orange);
+  background: var(--nf-accent);
   color: #fff;
   display: inline-flex;
   align-items: center;
@@ -806,10 +832,14 @@ img, video, svg {
 }
 
 /* =========================================================
-   SECTION 01: ASYMMETRIC BENTO 3 + 2 (Matching Neurofam Screenshot 1)
+   SECTION 01: ASYMMETRIC BENTO 3 + 2 (Scroll-Linked Lift + Cobalt Palette)
    ========================================================= */
 .nf-directions {
   padding: clamp(88px, 9vw, 136px) 0 clamp(128px, 13vw, 184px);
+}
+
+.nf-bento-stage {
+  will-change: transform, opacity;
 }
 
 .nf-section-top {
@@ -829,17 +859,16 @@ img, video, svg {
   font-size: 14.5px;
   font-weight: 500;
   color: var(--nf-light-body);
-  border-bottom: 1px solid rgba(244, 238, 228, 0.28);
+  border-bottom: 1px solid rgba(196, 212, 236, 0.28);
   padding-bottom: 4px;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .nf-anchor-link:hover {
-  color: var(--nf-orange);
-  border-color: var(--nf-orange);
+  color: var(--nf-accent-soft);
+  border-color: var(--nf-accent-soft);
 }
 
-/* Exact Neurofam 3 + 2 Bento Layout (Card 05 spans 2 columns!) */
 .nf-bento {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -856,27 +885,27 @@ img, video, svg {
   padding: 34px 32px 36px;
   border-radius: 30px 12px 30px 12px;
   background:
-    radial-gradient(circle at 100% 100%, rgba(240, 90, 40, 0.36), transparent 54%),
-    linear-gradient(142deg, #24120c 0%, #16110f 52%, #0e0d0d 100%);
+    radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.34), transparent 54%),
+    linear-gradient(142deg, #121d33 0%, #0d1424 52%, #090d16 100%);
   border: 1px solid var(--nf-line-dark);
   transition: transform 0.3s var(--nf-ease), border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
 .nf-bento-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(240, 90, 40, 0.55);
-  box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.7);
+  border-color: rgba(96, 165, 250, 0.52);
+  box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.72);
 }
 
-.nf-bento-card--orange {
+.nf-bento-card--cobalt {
   background:
-    radial-gradient(circle at 100% 0%, rgba(255, 198, 160, 0.34), transparent 56%),
-    linear-gradient(142deg, #f05a28 0%, #c93d12 100%);
-  border-color: rgba(255, 210, 185, 0.35);
+    radial-gradient(circle at 100% 0%, rgba(147, 197, 253, 0.34), transparent 56%),
+    linear-gradient(142deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: rgba(191, 219, 254, 0.35);
   color: #ffffff;
 }
 
-.nf-bento-card--orange:hover {
+.nf-bento-card--cobalt:hover {
   border-color: rgba(255, 255, 255, 0.72);
 }
 
@@ -902,12 +931,12 @@ img, video, svg {
   font-size: 32px;
   font-weight: 700;
   line-height: 1;
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
   margin-bottom: 18px;
 }
 
-.nf-bento-card--orange .nf-bento-num {
-  color: rgba(255, 255, 255, 0.82);
+.nf-bento-card--cobalt .nf-bento-num {
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .nf-bento-card h3 {
@@ -920,7 +949,7 @@ img, video, svg {
   color: var(--nf-light);
 }
 
-.nf-bento-card--orange h3 {
+.nf-bento-card--cobalt h3 {
   color: #ffffff;
 }
 
@@ -931,11 +960,10 @@ img, video, svg {
   color: var(--nf-light-body);
 }
 
-.nf-bento-card--orange p {
+.nf-bento-card--cobalt p {
   color: rgba(255, 255, 255, 0.92);
 }
 
-/* Sculptural 3D-lit Editorial Illustrations Inside Bento Corners */
 .nf-bento-art {
   position: absolute;
   right: 12px;
@@ -959,7 +987,7 @@ img, video, svg {
 }
 
 /* =========================================================
-   LAYER 2: IVORY OVERLAPPING SHEET — SECTION 02 AIRY CASES
+   LAYER 2: COOL STONE OVERLAPPING SHEET — SECTION 02 AIRY CASES
    ========================================================= */
 .nf-cases {
   padding: clamp(104px, 11vw, 156px) 0 clamp(120px, 12vw, 176px);
@@ -967,12 +995,12 @@ img, video, svg {
 
 .nf-cases .nf-anchor-link {
   color: var(--nf-ink);
-  border-color: rgba(16, 16, 15, 0.3);
+  border-color: rgba(10, 16, 29, 0.28);
 }
 
 .nf-cases .nf-anchor-link:hover {
-  color: var(--nf-orange);
-  border-color: var(--nf-orange);
+  color: var(--nf-accent);
+  border-color: var(--nf-accent);
 }
 
 .nf-cases-split {
@@ -982,7 +1010,6 @@ img, video, svg {
   align-items: start;
 }
 
-/* Calm Sticky Left Video Frame */
 .nf-cases-sticky {
   position: sticky;
   top: 112px;
@@ -995,13 +1022,13 @@ img, video, svg {
   color: var(--nf-light);
   border-radius: 28px 12px 28px 12px;
   padding: 14px 14px 18px;
-  box-shadow: 0 32px 68px -32px rgba(16, 16, 15, 0.36);
+  box-shadow: 0 32px 68px -32px rgba(10, 16, 29, 0.36);
 }
 
 .nf-video-screen {
   border-radius: 16px 6px 16px 6px;
   overflow: hidden;
-  background: #141414;
+  background: #0f1624;
 }
 
 .nf-video-screen .story-video {
@@ -1051,12 +1078,12 @@ img, video, svg {
   align-items: center;
   justify-content: center;
   color: var(--nf-light-body);
-  background: rgba(244, 238, 228, 0.08);
+  background: rgba(196, 212, 236, 0.08);
   transition: background 0.16s ease, color 0.16s ease;
 }
 
 .nf-icon-btn:hover {
-  background: var(--nf-orange);
+  background: var(--nf-accent);
   color: #ffffff;
 }
 
@@ -1064,7 +1091,7 @@ img, video, svg {
   height: 34px;
   padding: 0 10px;
   border-radius: 9px 4px 9px 4px;
-  background: rgba(244, 238, 228, 0.1);
+  background: rgba(196, 212, 236, 0.1);
   color: var(--nf-light);
   display: inline-flex;
   align-items: center;
@@ -1072,7 +1099,7 @@ img, video, svg {
 }
 
 .nf-video-expand:hover {
-  background: var(--nf-orange);
+  background: var(--nf-accent);
 }
 
 .film-chapters {
@@ -1099,11 +1126,11 @@ img, video, svg {
   inset: 2px 0 auto;
   height: 2.5px;
   border-radius: 2px;
-  background: rgba(244, 238, 228, 0.18);
+  background: rgba(196, 212, 236, 0.18);
 }
 
 .film-chapters button::after {
-  background: var(--nf-orange);
+  background: var(--nf-accent-bright);
   transform: scaleX(var(--chapter-progress, 0));
   transform-origin: left;
 }
@@ -1130,17 +1157,16 @@ img, video, svg {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--nf-ink);
-  border-bottom: 1px solid rgba(16, 16, 15, 0.28);
+  border-bottom: 1px solid rgba(10, 16, 29, 0.28);
   padding-bottom: 3px;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .deal-open:hover {
-  color: var(--nf-orange);
-  border-color: var(--nf-orange);
+  color: var(--nf-accent);
+  border-color: var(--nf-accent);
 }
 
-/* Right Stacked Ultra-Airy Dark Case Cards */
 .nf-case-stack {
   display: grid;
   gap: 26px;
@@ -1152,10 +1178,10 @@ img, video, svg {
   padding: clamp(32px, 3.6vw, 46px);
   border-radius: 30px 12px 30px 12px;
   background:
-    radial-gradient(circle at 100% 100%, rgba(240, 90, 40, 0.34), transparent 46%),
-    linear-gradient(138deg, #22120d 0%, #151210 54%, #0d0d0d 100%);
+    radial-gradient(circle at 100% 100%, rgba(37, 99, 235, 0.32), transparent 46%),
+    linear-gradient(138deg, #111c33 0%, #0d1424 54%, #090d16 100%);
   color: var(--nf-light);
-  box-shadow: 0 28px 56px -30px rgba(16, 16, 15, 0.42);
+  box-shadow: 0 28px 56px -30px rgba(10, 16, 29, 0.42);
   transition: transform 0.28s var(--nf-ease);
 }
 
@@ -1171,7 +1197,7 @@ img, video, svg {
   font-size: 124px;
   font-weight: 700;
   line-height: 1;
-  color: rgba(244, 238, 228, 0.05);
+  color: rgba(196, 212, 236, 0.055);
   pointer-events: none;
   user-select: none;
 }
@@ -1190,15 +1216,15 @@ img, video, svg {
 .nf-case-step {
   font-family: var(--nf-mono);
   font-size: 12px;
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
   letter-spacing: 0.08em;
 }
 
 .nf-case-pill {
   padding: 5px 12px;
   border-radius: 99px;
-  background: rgba(244, 238, 228, 0.07);
-  border: 1px solid rgba(244, 238, 228, 0.14);
+  background: rgba(196, 212, 236, 0.08);
+  border: 1px solid rgba(196, 212, 236, 0.16);
   font-size: 12px;
   font-weight: 500;
   color: var(--nf-light-body);
@@ -1218,7 +1244,7 @@ img, video, svg {
 }
 
 .nf-case-card h3 span {
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
 .nf-case-body {
@@ -1248,22 +1274,22 @@ img, video, svg {
   font-size: 14px;
   font-weight: 600;
   color: var(--nf-light);
-  border-bottom: 1px solid rgba(244, 238, 228, 0.3);
+  border-bottom: 1px solid rgba(196, 212, 236, 0.3);
   padding-bottom: 3px;
   transition: color 0.18s ease, border-color 0.18s ease;
 }
 
 .nf-case-link:hover {
-  color: var(--nf-orange);
-  border-color: var(--nf-orange);
+  color: var(--nf-accent-soft);
+  border-color: var(--nf-accent-soft);
 }
 
-.nf-case-link--orange {
-  color: var(--nf-orange);
-  border-color: rgba(240, 90, 40, 0.45);
+.nf-case-link--accent {
+  color: var(--nf-accent-soft);
+  border-color: rgba(96, 165, 250, 0.45);
 }
 
-.nf-case-link--orange:hover {
+.nf-case-link--accent:hover {
   color: #ffffff;
   border-color: #ffffff;
 }
@@ -1297,8 +1323,7 @@ img, video, svg {
 }
 
 /* =========================================================
-   LAYER 3: DARK SHEET — SECTION 03 AIRY IVORY SHOWCASE (REBUILT!)
-   Matching Neurofam #guides: 3-word H2 + 2 lines + 3 Fanned 3D Slabs
+   LAYER 3: DARK SHEET — SECTION 03 FLOATING COOL-STONE SHOWCASE
    ========================================================= */
 .nf-demos {
   padding: clamp(104px, 11vw, 152px) 0 clamp(112px, 12vw, 160px);
@@ -1326,7 +1351,7 @@ img, video, svg {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--nf-orange);
+  color: var(--nf-accent);
   margin-bottom: 18px;
 }
 
@@ -1363,17 +1388,17 @@ img, video, svg {
   font-size: 14.5px;
   font-weight: 600;
   color: var(--nf-ink);
-  border-bottom: 1px solid rgba(16, 16, 15, 0.34);
+  border-bottom: 1px solid rgba(10, 16, 29, 0.34);
   padding-bottom: 3px;
   transition: color 0.16s ease, border-color 0.16s ease;
 }
 
 .nf-ivory-link:hover {
-  color: var(--nf-orange);
-  border-color: var(--nf-orange);
+  color: var(--nf-accent);
+  border-color: var(--nf-accent);
 }
 
-/* 3 Fanned 3D Sculptural Product Slabs (Echoing Neurofam 3 Fanned Guide Books) */
+/* 3 Fanned 3D Sculptural Product Slabs (Sapphire / Obsidian / Electric Cobalt) */
 .nf-fanned-stage {
   position: relative;
   height: 390px;
@@ -1389,7 +1414,7 @@ img, video, svg {
   width: 78%;
   height: 36px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(16, 16, 15, 0.24), transparent 72%);
+  background: radial-gradient(ellipse, rgba(10, 16, 29, 0.22), transparent 72%);
   filter: blur(8px);
 }
 
@@ -1403,34 +1428,34 @@ img, video, svg {
   flex-direction: column;
   justify-content: space-between;
   color: var(--nf-light);
-  box-shadow: 0 28px 54px -18px rgba(16, 16, 15, 0.45);
+  box-shadow: 0 28px 54px -18px rgba(10, 16, 29, 0.44);
   transition: transform 0.55s var(--nf-ease), box-shadow 0.4s ease;
   cursor: pointer;
 }
 
 .nf-slab--left {
   background:
-    radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.26), transparent 55%),
-    linear-gradient(155deg, #22201e 0%, #11100f 100%);
-  border: 1px solid rgba(244, 238, 228, 0.12);
+    radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.28), transparent 56%),
+    linear-gradient(155deg, #131d2b 0%, #0a101b 100%);
+  border: 1px solid rgba(196, 212, 236, 0.14);
   transform: translateX(-142px) translateY(16px) rotateZ(-10deg) rotateY(12deg);
   z-index: 1;
 }
 
 .nf-slab--center {
   background:
-    radial-gradient(circle at 100% 0%, rgba(240, 90, 40, 0.42), transparent 58%),
-    linear-gradient(155deg, #24140e 0%, #0f0e0d 100%);
-  border: 1px solid rgba(240, 90, 40, 0.45);
+    radial-gradient(circle at 100% 0%, rgba(59, 130, 246, 0.4), transparent 58%),
+    linear-gradient(155deg, #132240 0%, #090f1d 100%);
+  border: 1px solid rgba(96, 165, 250, 0.48);
   transform: translateY(-6px) rotateZ(-1deg);
   z-index: 3;
 }
 
 .nf-slab--right {
   background:
-    radial-gradient(circle at 100% 0%, rgba(255, 200, 160, 0.35), transparent 55%),
-    linear-gradient(155deg, #f05a28 0%, #c63b10 100%);
-  border: 1px solid rgba(255, 220, 195, 0.35);
+    radial-gradient(circle at 100% 0%, rgba(147, 197, 253, 0.36), transparent 55%),
+    linear-gradient(155deg, #2563eb 0%, #1d4ed8 100%);
+  border: 1px solid rgba(191, 219, 254, 0.38);
   transform: translateX(142px) translateY(18px) rotateZ(10deg) rotateY(-12deg);
   text-align: right;
   z-index: 2;
@@ -1442,7 +1467,7 @@ img, video, svg {
 
 .nf-fanned-stage:hover .nf-slab--center {
   transform: translateY(-16px) scale(1.03);
-  box-shadow: 0 36px 70px -18px rgba(16, 16, 15, 0.52);
+  box-shadow: 0 36px 70px -18px rgba(10, 16, 29, 0.54);
 }
 
 .nf-fanned-stage:hover .nf-slab--right {
@@ -1475,12 +1500,12 @@ img, video, svg {
 .nf-slab-bar {
   height: 7px;
   border-radius: 99px;
-  background: rgba(244, 238, 228, 0.16);
+  background: rgba(196, 212, 236, 0.16);
 }
 
 .nf-slab-bar--glow {
-  background: var(--nf-orange);
-  box-shadow: 0 0 14px rgba(240, 90, 40, 0.7);
+  background: var(--nf-accent-bright);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.78);
 }
 
 .nf-slab-bar--green {
@@ -1493,7 +1518,7 @@ img, video, svg {
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   padding-top: 12px;
-  border-top: 1px solid rgba(244, 238, 228, 0.14);
+  border-top: 1px solid rgba(196, 212, 236, 0.14);
 }
 
 .nf-slab-kpis strong {
@@ -1518,7 +1543,7 @@ img, video, svg {
 .nf-slab-wave i {
   flex: 1;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
 }
 
 /* Editorial 4-Row Demo Catalog Below */
@@ -1562,7 +1587,7 @@ img, video, svg {
 }
 
 .nf-bot-channels a:hover {
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
 .nf-catalog {
@@ -1587,13 +1612,13 @@ img, video, svg {
 }
 
 .nf-demo-row:hover {
-  background: rgba(244, 238, 228, 0.04);
+  background: rgba(59, 130, 246, 0.06);
 }
 
 .nf-demo-num {
   font-family: var(--nf-mono);
   font-size: 13px;
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
 .nf-demo-main {
@@ -1616,21 +1641,20 @@ img, video, svg {
 .nf-demo-cta {
   font-size: 14px;
   font-weight: 600;
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
   white-space: nowrap;
 }
 
 .nf-demo-row:hover .nf-demo-main strong {
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
 /* =========================================================
-   SECTION 04: CINEMATIC SCROLL-DRIVEN SILHOUETTE MASK TRANSITION
-   (Exact Neurofam Screenshot 3 Signature Scroll Transition!)
+   SECTION 04: CONCENTRIC GEOMETRIC PORTAL OVER 3D COBALT DATA FLOWS
    ========================================================= */
 .nf-mask-track {
   position: relative;
-  height: 210svh;
+  height: 215svh;
   background: var(--nf-dark);
   z-index: 4;
 }
@@ -1654,7 +1678,6 @@ img, video, svg {
   display: block;
 }
 
-/* Pure black overlay with cutout silhouette portal that zooms from 1x to 18x on scroll */
 .nf-mask-overlay {
   position: absolute;
   inset: 0;
@@ -1685,13 +1708,13 @@ img, video, svg {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(13, 13, 13, 0.78) 0%, rgba(13, 13, 13, 0.35) 55%, rgba(13, 13, 13, 0.25) 100%);
+  background: linear-gradient(90deg, rgba(7, 11, 20, 0.84) 0%, rgba(7, 11, 20, 0.42) 55%, rgba(7, 11, 20, 0.2) 100%);
   opacity: var(--mask-text-opacity, 0);
   pointer-events: none;
 }
 
 /* =========================================================
-   LAYER 5: ABOUT + PROCESS + FAQ + FOOTER
+   LAYER 5: ABOUT (Scroll Portrait Reveal) + PROCESS + FAQ + FOOTER
    ========================================================= */
 .nf-about {
   padding: clamp(104px, 11vw, 152px) 0 clamp(88px, 9vw, 128px);
@@ -1735,6 +1758,10 @@ img, video, svg {
   position: relative;
   justify-self: end;
   width: min(100%, 400px);
+  overflow: hidden;
+  border-radius: 36px 14px 36px 14px;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  box-shadow: 0 32px 68px -24px rgba(0, 0, 0, 0.72);
 }
 
 .nf-about-photo img {
@@ -1742,9 +1769,9 @@ img, video, svg {
   height: clamp(360px, 36vw, 468px);
   object-fit: cover;
   object-position: center 26%;
-  border-radius: 36px 14px 36px 14px;
-  border: 1px solid rgba(244, 238, 228, 0.16);
-  box-shadow: 0 32px 68px -24px rgba(0, 0, 0, 0.72);
+  transform: scale(var(--about-zoom, 1));
+  transition: transform 0.14s linear;
+  will-change: transform;
 }
 
 .nf-process {
@@ -1767,7 +1794,7 @@ img, video, svg {
 .nf-process span {
   font-family: var(--nf-mono);
   font-size: 12.5px;
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
 .nf-process strong {
@@ -1820,7 +1847,7 @@ img, video, svg {
 
 .nf-faq-trigger:hover,
 .nf-faq-item.is-open .nf-faq-trigger {
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
 .nf-faq-plus {
@@ -1848,7 +1875,7 @@ img, video, svg {
 }
 
 .nf-faq-panel a {
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -1860,7 +1887,7 @@ img, video, svg {
   padding: clamp(92px, 10vw, 136px) 0 44px;
   border-top: 1px solid var(--nf-line-dark);
   background:
-    radial-gradient(680px 380px at 80% 0%, rgba(240, 90, 40, 0.22), transparent 68%),
+    radial-gradient(680px 380px at 80% 0%, rgba(37, 99, 235, 0.24), transparent 68%),
     var(--nf-dark);
 }
 
@@ -1894,7 +1921,7 @@ img, video, svg {
   font-size: 14px;
   font-weight: 500;
   color: var(--nf-light-muted);
-  border-bottom: 1px dashed rgba(244, 238, 228, 0.34);
+  border-bottom: 1px dashed rgba(196, 212, 236, 0.34);
   transition: color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -1946,10 +1973,10 @@ img, video, svg {
 }
 
 .nf-footer-col a:hover {
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
 }
 
-/* Native Dialogs (Video Fullscreen + Bitrix24 Deal Card + Interactive RAG Modal) */
+/* Native Dialogs */
 .film-dialog,
 .deal-dialog,
 .rag-dialog {
@@ -1959,7 +1986,7 @@ img, video, svg {
   padding: 26px 28px;
   border-radius: 28px 12px 28px 12px;
   border: 1px solid var(--nf-line-dark-strong);
-  background: #121110;
+  background: #0d1322;
   color: var(--nf-light);
   box-shadow: 0 36px 84px rgba(0, 0, 0, 0.8);
 }
@@ -1972,13 +1999,13 @@ img, video, svg {
   width: min(980px, calc(100% - 32px));
   background: var(--nf-ivory);
   color: var(--nf-ink);
-  border-color: rgba(16, 16, 15, 0.16);
+  border-color: rgba(10, 16, 29, 0.16);
 }
 
 .film-dialog::backdrop,
 .deal-dialog::backdrop,
 .rag-dialog::backdrop {
-  background: rgba(5, 5, 5, 0.82);
+  background: rgba(4, 7, 14, 0.84);
   backdrop-filter: blur(8px);
 }
 
@@ -2005,15 +2032,19 @@ img, video, svg {
 .rag-dialog-head p {
   font-family: var(--nf-mono);
   font-size: 11.5px;
-  color: var(--nf-orange);
+  color: var(--nf-accent);
   margin-bottom: 2px;
+}
+
+.deal-dialog header p {
+  color: var(--nf-accent-soft);
 }
 
 .rag-dialog-close {
   width: 38px;
   height: 38px;
   border-radius: 10px 4px 10px 4px;
-  border: 1px solid rgba(16, 16, 15, 0.2);
+  border: 1px solid rgba(10, 16, 29, 0.18);
   color: var(--nf-ink);
   display: inline-flex;
   align-items: center;
@@ -2044,7 +2075,7 @@ img, video, svg {
   min-height: 46px;
   padding: 10px 16px;
   border-radius: 14px 5px 14px 5px;
-  border: 1px solid rgba(16, 16, 15, 0.16);
+  border: 1px solid rgba(10, 16, 29, 0.14);
   background: rgba(255, 255, 255, 0.72);
   color: var(--nf-ink-body);
   font-size: 14.5px;
@@ -2056,7 +2087,7 @@ img, video, svg {
 .nf-rag-btn:hover,
 .nf-rag-btn[aria-pressed="true"] {
   background: #ffffff;
-  border-color: var(--nf-orange);
+  border-color: var(--nf-accent);
   color: var(--nf-ink);
   font-weight: 600;
 }
@@ -2068,7 +2099,7 @@ img, video, svg {
 }
 
 .nf-rag-answer.is-boundary {
-  border-left-color: var(--nf-orange);
+  border-left-color: var(--nf-amber);
 }
 
 .nf-rag-answer.is-switching {
@@ -2083,7 +2114,7 @@ img, video, svg {
 }
 
 .nf-rag-status.is-boundary {
-  color: var(--nf-orange-deep);
+  color: #b45309;
 }
 
 .nf-rag-text {
@@ -2103,8 +2134,8 @@ img, video, svg {
   background: #ffffff;
   border-radius: 20px 8px 20px 8px;
   padding: 22px 24px;
-  border: 1px solid rgba(16, 16, 15, 0.08);
-  box-shadow: 0 20px 44px -24px rgba(16, 16, 15, 0.2);
+  border: 1px solid rgba(10, 16, 29, 0.08);
+  box-shadow: 0 20px 44px -24px rgba(10, 16, 29, 0.18);
 }
 
 .nf-doc-head {
@@ -2114,7 +2145,7 @@ img, video, svg {
   gap: 10px;
   padding-bottom: 12px;
   margin-bottom: 12px;
-  border-bottom: 1px dashed rgba(16, 16, 15, 0.2);
+  border-bottom: 1px dashed rgba(10, 16, 29, 0.18);
   font-size: 13.5px;
   font-weight: 700;
 }
@@ -2122,7 +2153,7 @@ img, video, svg {
 .nf-doc-tag {
   font-family: var(--nf-mono);
   font-size: 11px;
-  color: var(--nf-orange);
+  color: var(--nf-accent);
 }
 
 .nf-clause {
@@ -2152,20 +2183,20 @@ img, video, svg {
 }
 
 .nf-clause.is-cited {
-  background: rgba(16, 185, 129, 0.12);
+  background: rgba(37, 99, 235, 0.1);
 }
 
 .nf-clause.is-cited mark {
-  color: #065f46;
+  color: #1e40af;
   font-weight: 600;
 }
 
 .nf-clause.is-missing {
-  background: rgba(240, 90, 40, 0.12);
+  background: rgba(217, 119, 6, 0.12);
 }
 
 .nf-clause.is-missing mark {
-  color: var(--nf-orange-deep);
+  color: #92400e;
   font-weight: 600;
 }
 
@@ -2189,7 +2220,7 @@ img, video, svg {
 
 .film-transcript summary {
   cursor: pointer;
-  color: var(--nf-orange);
+  color: var(--nf-accent-soft);
   font-weight: 600;
 }
 
@@ -2221,10 +2252,10 @@ img, video, svg {
     height: 260px;
   }
   .nf-slab--left {
-    transform: translateX(-90px) translateY(12px) rotateZ(-9deg);
+    transform: translateX(-110px) translateY(12px) rotateZ(-9deg);
   }
   .nf-slab--right {
-    transform: translateX(90px) translateY(16px) rotateZ(9deg);
+    transform: translateX(110px) translateY(16px) rotateZ(9deg);
   }
 }
 
@@ -2329,21 +2360,24 @@ img, video, svg {
     bottom: 6px;
   }
   .nf-fanned-stage {
-    height: 250px;
+    height: 244px;
   }
   .nf-slab {
-    width: 146px;
-    height: 204px;
-    padding: 16px 14px;
+    width: 132px;
+    height: 192px;
+    padding: 15px 12px;
+  }
+  .nf-slab-tag {
+    font-size: 9px;
   }
   .nf-slab-title {
-    font-size: 18px;
+    font-size: 16.5px;
   }
   .nf-slab--left {
-    transform: translateX(-64px) translateY(10px) rotateZ(-9deg);
+    transform: translateX(-82px) translateY(10px) rotateZ(-10deg) scale(0.92);
   }
   .nf-slab--right {
-    transform: translateX(64px) translateY(12px) rotateZ(9deg);
+    transform: translateX(82px) translateY(12px) rotateZ(10deg) scale(0.92);
   }
   .nf-demo-row {
     grid-template-columns: 32px minmax(0, 1fr);
