@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://ruslanzaynullin.ru/sitemap.xml
+# Structured summary for AI assistants: https://ruslanzaynullin.ru/llms.txt

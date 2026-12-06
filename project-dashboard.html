@@ -8,17 +8,18 @@
   <link href="https://ruslanzaynullin.ru/project-dashboard.html" rel="canonical"/>
   <meta content="Дашборд руководителя сети студий | Руслан Зайнуллин" property="og:title"/>
   <meta content="Веб-инструмент поверх amoCRM и YCLIENTS: записи ассистента, записи после передачи администратору, визиты и контроль диалогов без ответа." property="og:description"/>
-  <meta content="https://ruslanzaynullin.ru/assets/img/portfolio-share.png?v=20261202" property="og:image"/>
+  <meta content="https://ruslanzaynullin.ru/assets/img/portfolio-share.png?v=20261206" property="og:image"/>
   <meta content="website" property="og:type"/>
   <meta content="https://ruslanzaynullin.ru/project-dashboard.html" property="og:url"/>
-  <link href="assets/img/asterisk.svg" rel="icon" type="image/svg+xml"/>
+  <link href="assets/img/favicon-rz.svg" rel="icon" type="image/svg+xml"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/portfolio.css?v=20261202" rel="stylesheet"/>
-  <link href="assets/css/project.css?v=20261202" rel="stylesheet"/>
-  <link href="assets/css/studio.css?v=20261202" rel="stylesheet"/>
+  <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-cyrillic-500.woff2" rel="preload" type="font/woff2"/>
+  <link href="assets/css/portfolio.css?v=20261206" rel="stylesheet"/>
+  <link href="assets/css/project.css?v=20261206" rel="stylesheet"/>
+  <link href="assets/css/studio.css?v=20261206" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-  <script src="assets/js/demo-navigation.js"></script>
+  <script src="assets/js/demo-navigation.js?v=20261206"></script>
   <style>
     .dash-main { max-width: 1180px; padding-block: 36px 56px; }
     .dash-badge {
@@ -116,9 +117,11 @@
 </head>
 <body class="studio-detail">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
-  <header class="detail-header container">
-    <a href="index.html">Руслан Зайнуллин</a>
-    <a class="text-link" href="index.html#dashboard">← Все демо</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="mobile-brand" href="index.html"><span class="monogram">RZ<span>.</span></span><span class="header-role-tag">Руслан Зайнуллин</span></a>
+      <a class="text-link" href="index.html#dashboard">← Все стенды и демо</a>
+    </div>
   </header>
   <main class="detail-main dash-main container" id="main">
     <span class="dash-badge">Живой веб-макет в браузере · Без регистрации и микрофона</span>
@@ -342,7 +345,7 @@
           <div class="dash-ins-head">
             <div>
               <h2>${current.service}</h2>
-              <p class="dash-ins-meta">${current.branchName} · ${current.client}</p>
+              <p class="dash-ins-meta">${current.branchName} · <span class="nowrap">${current.client}</span></p>
             </div>
             <span class="dash-pill ${current.pillClass}">${current.pill}</span>
           </div>

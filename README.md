@@ -1,6 +1,6 @@
 # Портфолио — Руслан Зайнуллин
 
-Сайт-портфолио разработчика ИИ-автоматизации и CRM-интеграций: **https://ruslanzaynullin.ru/**
+Сайт-портфолио специалиста по ИИ-автоматизации и CRM-интеграциям: **https://ruslanzaynullin.ru/**
 
 *Static portfolio website showcasing commercial CRM integrations, internal operator/analytics web tools, and interactive AI assistant demos.*
 
