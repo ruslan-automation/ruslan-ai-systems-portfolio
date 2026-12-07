@@ -2,26 +2,114 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-  /* 1. Adaptive Fixed Header & Scroll-Driven Transitions */
+  /* 1. Core Elements & Sticky Curtain Stack Metrics */
+  const mainEl = document.getElementById("main");
+  const footerEl = document.getElementById("contact");
   const header = document.getElementById("nf-header");
   const navLinks = header ? [...header.querySelectorAll(".nf-nav a[href^='#']")] : [];
   const themedLayers = [...document.querySelectorAll("[data-theme]")];
+  const curtains = [...document.querySelectorAll(".nf-curtain[data-curtain]")];
+  const recedeLayers = [...document.querySelectorAll(".nf-layer[data-stack-recede]")];
+  const expandCards = [...document.querySelectorAll("[data-expand-card]")];
+
   const trackedIds = ["directions", "experience", "works", "about", "faq"];
   const trackedSections = trackedIds.map((id) => document.getElementById(id)).filter(Boolean);
 
   const bentoStage = document.getElementById("nf-bento-stage");
-  const recedeLayers = [...document.querySelectorAll(".nf-layer[data-stack-recede]")];
+  const fannedStage = document.getElementById("nf-fanned-stage");
   const maskTrack = document.getElementById("scale-transition");
   const maskSticky = document.getElementById("nf-mask-sticky");
   const maskGroup = document.getElementById("nf-mask-group");
   const portalRing = document.getElementById("nf-portal-ring");
-  const aboutPhoto = document.querySelector(".nf-about-photo");
-  const aboutImg = aboutPhoto ? aboutPhoto.querySelector("img") : null;
+  const aboutCinema = document.getElementById("nf-about-cinema");
+  const aboutImg = aboutCinema ? aboutCinema.querySelector(".nf-about-cinema-media img") : null;
 
   let lastY = window.scrollY;
   let portalRevealP = reducedMotion.matches ? 1 : 0;
   let renderFlowFrame = null;
 
+  /* True unstuck document flow coordinates (immune to position:sticky & CSS scale) */
+  const layerFlowTop = new Map();
+
+  const getTopLayers = () => {
+    const list = mainEl ? [...mainEl.children] : [];
+    if (footerEl) list.push(footerEl);
+    return list;
+  };
+
+  const computeCurtainLayout = () => {
+    const vh = window.innerHeight || 900;
+    const isDesktop = window.innerWidth > 960;
+
+    curtains.forEach((el) => {
+      if (isDesktop && !reducedMotion.matches) {
+        const stickyTop = Math.min(0, Math.round(vh - el.offsetHeight));
+        el.style.setProperty("--curtain-top", `${stickyTop}px`);
+      } else {
+        el.style.removeProperty("--curtain-top");
+      }
+    });
+
+    layerFlowTop.clear();
+    let cursor = 0;
+    getTopLayers().forEach((layer) => {
+      const mt = parseFloat(getComputedStyle(layer).marginTop) || 0;
+      cursor += mt;
+      layerFlowTop.set(layer, cursor);
+      cursor += layer.offsetHeight;
+    });
+  };
+
+  const offsetWithin = (el, ancestor) => {
+    let y = 0;
+    let cur = el;
+    while (cur && cur !== ancestor) {
+      y += cur.offsetTop;
+      cur = cur.offsetParent;
+    }
+    return y;
+  };
+
+  const getTrueDocTop = (el) => {
+    if (!el) return 0;
+    if (el.id === "top") return 0;
+    if (layerFlowTop.has(el)) return layerFlowTop.get(el);
+    const parentLayer = getTopLayers().find((layer) => layer.contains(el));
+    if (!parentLayer) return el.getBoundingClientRect().top + window.scrollY;
+    return (layerFlowTop.get(parentLayer) || 0) + offsetWithin(el, parentLayer);
+  };
+
+  /* Expose flow offset helper for testing & deep-anchor consistency */
+  window.__nfFlowTop = (id) => {
+    const el = document.getElementById(id);
+    return el ? getTrueDocTop(el) : 0;
+  };
+
+  /* Reliable anchor scrolling across sticky curtain layers */
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute("href");
+    if (!hash || hash === "#") return;
+    const id = hash.slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    event.preventDefault();
+    computeCurtainLayout();
+    const isTopSheet = layerFlowTop.has(target) || id === "top";
+    const pad = isTopSheet ? 0 : 88;
+    const dest = Math.max(0, Math.round(getTrueDocTop(target) - pad));
+    const useSmooth =
+      !reducedMotion.matches &&
+      getComputedStyle(document.documentElement).scrollBehavior !== "auto";
+    window.scrollTo({ top: dest, behavior: useSmooth ? "smooth" : "auto" });
+    if (history.pushState) {
+      history.pushState(null, "", hash);
+    }
+  });
+
+  /* 2. Scroll-Driven Transitions: Overlap (Наложение) + Expansion (Раскрытие) */
   const updateScrollEffects = () => {
     const y = window.scrollY;
     const vh = window.innerHeight || 900;
@@ -39,8 +127,10 @@
       header.classList.toggle("is-scrolled", y > 24);
       lastY = y;
 
+      // Check from TOPMOST (highest z-index) layer downward so rising sheets flip header accurately
       let onIvory = false;
-      for (const layer of themedLayers) {
+      for (let i = themedLayers.length - 1; i >= 0; i--) {
+        const layer = themedLayers[i];
         const rect = layer.getBoundingClientRect();
         if (rect.top <= probeY && rect.bottom > probeY) {
           onIvory = layer.dataset.theme === "ivory";
@@ -49,22 +139,24 @@
       }
       header.classList.toggle("on-ivory", onIvory);
 
-      const current = trackedSections
-        .filter((s) => s.getBoundingClientRect().top <= Math.min(h + 180, vh * 0.48))
-        .at(-1);
-      const id = current ? current.id : "";
+      // Active navigation tracking using true unstuck document flow coordinates
+      const probeDocY = y + Math.min(h + 220, vh * 0.45);
+      let activeId = "";
+      for (const sec of trackedSections) {
+        if (getTrueDocTop(sec) <= probeDocY) activeId = sec.id;
+      }
       navLinks.forEach((link) => {
-        if (link.hash === `#${id}`) link.setAttribute("aria-current", "location");
+        if (link.hash === `#${activeId}`) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
     }
 
     if (reducedMotion.matches) return;
 
-    /* 2A. Bento 3+2 Smooth Entry Lift */
+    /* 2A. Bento 3+2 Entry Lift */
     if (bentoStage) {
       const bRect = bentoStage.getBoundingClientRect();
-      const raw = clamp((vh * 0.96 - bRect.top) / (vh * 0.54), 0, 1);
+      const raw = clamp((vh * 0.96 - bRect.top) / (vh * 0.52), 0, 1);
       if (raw >= 0.995) {
         bentoStage.style.transform = "";
       } else {
@@ -75,33 +167,57 @@
       }
     }
 
-    /* 2B. Physical Sheet Stack Recede Veil (when next rounded sheet glides over) */
+    /* 2B. Sticky Curtain Overlap Recede (Наложение: pinned layer darkens & inner content recedes without exposing corners) */
     recedeLayers.forEach((layer) => {
       const next = layer.nextElementSibling;
+      const inner = layer.querySelector(".nf-container");
       if (!next || !isDesktop) {
         layer.style.setProperty("--recede-veil", "0");
-        layer.style.transform = "";
+        if (inner && layer.id !== "experience") inner.style.transform = "";
         return;
       }
-      const nextRect = next.getBoundingClientRect();
-      const recede = clamp((vh * 0.72 - nextRect.top) / (vh * 0.72), 0, 1);
-      layer.style.setProperty("--recede-veil", (recede * 0.34).toFixed(3));
-      // Keep Layer 2 (#experience) transform-free so sticky video never jitters
-      if (layer.id !== "experience" && recede > 0.015) {
-        const sc = 1 - recede * 0.014;
-        layer.style.transform = `scale(${sc.toFixed(4)})`;
-      } else {
-        layer.style.transform = "";
+      const nextTop = next.getBoundingClientRect().top;
+      const overlap = clamp((vh - nextTop) / vh, 0, 1);
+      layer.style.setProperty("--recede-veil", (overlap * 0.48).toFixed(3));
+      // Recede inner container so full-width outer sheet stays edge-to-edge (and skip #experience to preserve sticky video)
+      if (inner && layer.id !== "experience" && overlap > 0.01) {
+        const sc = 1 - overlap * 0.045;
+        const ty = -overlap * 24;
+        inner.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+      } else if (inner && layer.id !== "experience") {
+        inner.style.transform = "";
       }
     });
 
-    /* 2C. Concentric Diagonal-Rounded Geometric Portal Zoom (Section 04) */
+    /* 2C. Expanding Showcase & About Cards (Раскрытие + Веер 3D-карточек) */
+    expandCards.forEach((card) => {
+      if (!isDesktop) {
+        card.style.setProperty("--expand-scale", "1");
+        return;
+      }
+      const cRect = card.getBoundingClientRect();
+      const raw = clamp((vh * 0.98 - cRect.top) / (vh * 0.66), 0, 1);
+      const eased = 1 - Math.pow(1 - raw, 3);
+      const sc = 0.91 + eased * 0.09;
+      card.style.setProperty("--expand-scale", sc.toFixed(4));
+
+      if (card.id === "rag-workbench" && fannedStage) {
+        const fan = 0.48 + eased * 0.52;
+        fannedStage.style.setProperty("--slab-fan", fan.toFixed(4));
+      }
+      if (card.id === "nf-about-cinema" && aboutImg) {
+        const zoom = 1.1 - eased * 0.08;
+        aboutImg.style.setProperty("--about-zoom", zoom.toFixed(4));
+      }
+    });
+
+    /* 2D. Concentric Diagonal-Rounded Geometric Portal Zoom (Раскрытие сквозь портал) */
     if (maskTrack && maskSticky && maskGroup) {
       const rect = maskTrack.getBoundingClientRect();
       const travel = Math.max(1, maskTrack.offsetHeight - vh);
       const raw = clamp(-rect.top / travel, 0, 1);
 
-      const zoomP = clamp(raw / 0.62, 0, 1);
+      const zoomP = clamp(raw / 0.6, 0, 1);
       const scale = 1 + Math.pow(zoomP, 2.2) * 14;
       const scaleTf = `scale(${scale.toFixed(3)})`;
       maskGroup.style.transform = scaleTf;
@@ -111,19 +227,11 @@
         portalRing.style.opacity = clamp(1 - zoomP * 2.1, 0, 1).toFixed(3);
       }
 
-      const textP = clamp((raw - 0.45) / 0.34, 0, 1);
+      const textP = clamp((raw - 0.44) / 0.34, 0, 1);
       portalRevealP = textP;
       maskSticky.style.setProperty("--mask-text-opacity", textP.toFixed(3));
       maskSticky.style.setProperty("--mask-text-y", `${((1 - textP) * 26).toFixed(1)}px`);
       if (renderFlowFrame) renderFlowFrame();
-    }
-
-    /* 2D. About Portrait Gentle Scroll Zoom (Section 05) */
-    if (aboutPhoto && aboutImg) {
-      const aRect = aboutPhoto.getBoundingClientRect();
-      const p = clamp((vh - aRect.top) / (vh * 0.75), 0, 1);
-      const zoom = 1.09 - p * 0.09;
-      aboutImg.style.setProperty("--about-zoom", zoom.toFixed(4));
     }
   };
 
@@ -137,11 +245,23 @@
     }
   };
 
-  window.addEventListener("scroll", scheduleScroll, { passive: true });
-  window.addEventListener("resize", scheduleScroll);
-  updateScrollEffects();
+  const refreshLayout = () => {
+    computeCurtainLayout();
+    updateScrollEffects();
+  };
 
-  /* 3. 3D Perspective Electric-Cobalt Data-Flow Highway Canvas (Section 04) */
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+  window.addEventListener("resize", refreshLayout);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(refreshLayout);
+  }
+  if (typeof ResizeObserver === "function" && mainEl) {
+    const ro = new ResizeObserver(refreshLayout);
+    ro.observe(mainEl);
+  }
+  refreshLayout();
+
+  /* 3. 3D Perspective Electric-Cobalt Data-Flow Highway Canvas (Section 05) */
   const canvas = document.getElementById("nf-ember-canvas");
   if (canvas) {
     const ctx = canvas.getContext("2d");
@@ -150,7 +270,6 @@
     let visible = false;
     let animId = null;
 
-    // 7 cubic-bezier data streams converging into the glowing horizon nexus (normalized coordinates)
     const streamSpecs = [
       { sx: -0.06, sy: 0.96, c1x: 0.22, c1y: 0.76, c2x: 0.36, c2y: 0.56, width: 2.1, tint: "cobalt" },
       { sx: 0.14,  sy: 1.04, c1x: 0.30, c1y: 0.80, c2x: 0.42, c2y: 0.58, width: 1.7, tint: "cyan" },
@@ -162,7 +281,6 @@
       { sx: 1.04,  sy: 0.20, c1x: 0.82, c1y: 0.28, c2x: 0.66, c2y: 0.40, width: 1.2, tint: "cobalt" },
     ];
 
-    // 28 high-speed luminous data packets cruising continuously along the 8 splines
     const packets = Array.from({ length: 28 }, (_, i) => ({
       stream: i % streamSpecs.length,
       offset: (i * 0.371) % 1,
@@ -172,7 +290,6 @@
       emerald: i % 7 === 0,
     }));
 
-    // 38 atmospheric sapphire bokeh dust particles
     const specks = Array.from({ length: 38 }, (_, i) => ({
       x: (i * 0.6180339) % 1,
       y: (i * 0.381966 + 0.06) % 1,
@@ -228,7 +345,6 @@
       ctx.fillStyle = horizonHalo;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle horizon beam line
       const beam = ctx.createLinearGradient(0, vpY, w, vpY);
       beam.addColorStop(0, "rgba(59, 130, 246, 0)");
       beam.addColorStop(0.32, "rgba(96, 165, 250, 0.26)");
@@ -244,7 +360,6 @@
       ctx.rect(0, vpY, w, h - vpY);
       ctx.clip();
 
-      // Radiating longitude rails from vanishing point
       const rayCount = 18;
       for (let i = -rayCount; i <= rayCount; i++) {
         const spread = i / rayCount;
@@ -262,7 +377,6 @@
         ctx.stroke();
       }
 
-      // Advancing depth latitude lines (perspective 1/z velocity)
       const depthBands = 14;
       const floorH = h - vpY;
       for (let i = 0; i < depthBands; i++) {
@@ -279,7 +393,7 @@
       }
       ctx.restore();
 
-      // 4. Sweeping 3D Ribbon Data Streams Converging to Horizon Nexus
+      // 4. Sweeping 3D Ribbon Data Streams
       streamSpecs.forEach((s) => {
         const x0 = s.sx * w;
         const y0 = s.sy * h;
@@ -303,7 +417,6 @@
           strokeGrad.addColorStop(1, "rgba(147, 197, 253, 0.58)");
         }
 
-        // Outer ambient bloom pass
         ctx.strokeStyle = s.tint === "emerald" ? "rgba(16, 185, 129, 0.1)" : "rgba(37, 99, 235, 0.14)";
         ctx.lineWidth = s.width * 4.2;
         ctx.beginPath();
@@ -311,7 +424,6 @@
         ctx.bezierCurveTo(x1, y1, x2, y2, vpX, vpY);
         ctx.stroke();
 
-        // Sharp core fiber pass
         ctx.strokeStyle = strokeGrad;
         ctx.lineWidth = s.width;
         ctx.beginPath();
@@ -334,7 +446,6 @@
         const fade = Math.sin(u * Math.PI);
         if (fade <= 0.02) return;
 
-        // Tapered 6-segment comet trail
         const segs = 6;
         let prevX = cubicPt(u, x0, x1, x2, vpX);
         let prevY = cubicPt(u, y0, y1, y2, vpY);
@@ -359,7 +470,6 @@
           prevY = ny;
         }
 
-        // Soft packet aura
         const glowR = pk.size * 7;
         const pg = ctx.createRadialGradient(headX, headY, 0.5, headX, headY, glowR);
         pg.addColorStop(0, pk.emerald ? `rgba(167, 243, 208, ${(fade * 0.92).toFixed(2)})` : `rgba(224, 242, 254, ${(fade * 0.95).toFixed(2)})`);
@@ -370,14 +480,13 @@
         ctx.arc(headX, headY, glowR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp bright core dot
         ctx.fillStyle = `rgba(255, 255, 255, ${(fade * 0.95).toFixed(2)})`;
         ctx.beginPath();
         ctx.arc(headX, headY, pk.size * 0.72, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // 6. Central Horizon Sync Nexus (Pulsing Concentric Cobalt Core)
+      // 6. Central Horizon Sync Nexus
       const pulse = (t * 0.38) % 1;
       for (let ring = 0; ring < 2; ring++) {
         const rp = (pulse + ring * 0.5) % 1;
@@ -400,7 +509,7 @@
       ctx.arc(vpX, vpY, 54, 0, Math.PI * 2);
       ctx.fill();
 
-      // 7. Floating Atmospheric Depth-of-Field Bokeh Specks
+      // 7. Floating Bokeh Specks
       specks.forEach((sp) => {
         const py = ((sp.y - t * sp.sp) % 1 + 1) % 1;
         const px = sp.x + Math.sin(t * 0.65 + sp.ph) * sp.drift;

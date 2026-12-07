@@ -14,11 +14,11 @@
   <meta content="https://ruslanzaynullin.ru/" property="og:url"/>
   <meta content="ru_RU" property="og:locale"/>
   <meta content="summary_large_image" name="twitter:card"/>
-  <link href="assets/img/favicon-rz.svg?v=20261206c" rel="icon" type="image/svg+xml"/>
+  <link href="assets/img/favicon-rz.svg?v=20261206c2" rel="icon" type="image/svg+xml"/>
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261206c" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261206c2" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script type="application/ld+json">
     {
@@ -50,9 +50,9 @@
       ]
     }
   </script>
-  <script src="assets/js/demo-navigation.js?v=20261206c"></script>
-  <script defer src="assets/js/portfolio.js?v=20261206c"></script>
-  <script defer src="assets/js/neurofam.js?v=20261206c"></script>
+  <script src="assets/js/demo-navigation.js?v=20261206c2"></script>
+  <script defer src="assets/js/portfolio.js?v=20261206c2"></script>
+  <script defer src="assets/js/neurofam.js?v=20261206c2"></script>
 </head>
 <body id="top" class="nf-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -96,9 +96,9 @@
     </div>
   </div>
 
-  <main id="main">
-    <!-- LAYER 1: DEEP OBSIDIAN GRID — HERO + 01 ASYMMETRIC BENTO 3+2 -->
-    <div class="nf-layer nf-layer--dark" data-theme="dark" data-stack-recede="">
+  <main id="main" class="nf-stack">
+    <!-- LAYER 1: STICKY CURTAIN — HERO + 01 ASYMMETRIC BENTO 3+2 -->
+    <div class="nf-layer nf-layer--dark nf-curtain nf-curtain--z1" id="layer-hero" data-theme="dark" data-curtain="" data-stack-recede="">
       <section class="nf-hero" id="hero" aria-labelledby="hero-title">
         <div class="nf-container nf-hero-grid">
           <div data-reveal="">
@@ -274,8 +274,8 @@
       </section>
     </div>
 
-    <!-- LAYER 2: COOL STONE OVERLAPPING SHEET — SECTION 02 AIRY CASES -->
-    <section class="nf-layer nf-layer--ivory nf-sheet nf-cases" id="experience" data-theme="ivory" data-stack-recede="" aria-labelledby="experience-title">
+    <!-- LAYER 2: COOL STONE OVERLAPPING CURTAIN — SECTION 02 AIRY CASES -->
+    <section class="nf-layer nf-layer--ivory nf-sheet nf-curtain nf-curtain--z2 nf-cases" id="experience" data-theme="ivory" data-curtain="" data-stack-recede="" aria-labelledby="experience-title">
       <div class="nf-container nf-grid-with-rail">
         <div class="nf-rail" aria-hidden="true">
           <span class="nf-rail-num">02</span>
@@ -398,8 +398,8 @@
       </div>
     </section>
 
-    <!-- LAYER 3: DARK SHEET — SECTION 03 AIRY COOL-STONE SHOWCASE + 4-ROW CATALOG -->
-    <section class="nf-layer nf-layer--dark nf-sheet nf-sheet--z3 nf-demos" id="works" data-theme="dark" data-stack-recede="" aria-labelledby="rag-title">
+    <!-- LAYER 3A: STICKY DARK STAGE — FLOATING COOL-STONE SHOWCASE (Pins while Layer 3B overlaps it!) -->
+    <section class="nf-layer nf-layer--dark nf-sheet nf-curtain nf-curtain--z3 nf-demos-stage" id="works" data-theme="dark" data-curtain="" data-stack-recede="" aria-labelledby="rag-title">
       <div class="nf-container nf-grid-with-rail">
         <div class="nf-rail" aria-hidden="true">
           <span class="nf-rail-num">03</span>
@@ -408,8 +408,8 @@
         </div>
 
         <div>
-          <!-- Airy Floating Ivory Showcase (Echoing Neurofam #guides — ZERO cramped form!) -->
-          <article class="nf-floating-ivory" id="rag-workbench" data-reveal="">
+          <!-- Airy Floating Cool-Stone Showcase with Scroll Expansion + Fanned 3D Slabs -->
+          <article class="nf-floating-ivory" id="rag-workbench" data-expand-card="">
             <div class="nf-showcase-grid">
               <div class="nf-showcase-left">
                 <span class="nf-showcase-kicker">Живые стенды · Без регистрации</span>
@@ -424,7 +424,7 @@
               </div>
 
               <!-- 3 Fanned 3D Sculptural Product Slabs -->
-              <div class="nf-fanned-stage" aria-hidden="true">
+              <div class="nf-fanned-stage" id="nf-fanned-stage" aria-hidden="true">
                 <span class="nf-fanned-shadow"></span>
 
                 <div class="nf-slab nf-slab--left" data-open-rag="">
@@ -468,60 +468,71 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
 
-          <div class="nf-catalog-wrap" data-reveal="">
-            <div class="nf-catalog-head">
-              <p class="nf-catalog-label">Все демонстрации</p>
-              <div class="nf-bot-channels">
-                <span>Меню ботов:</span>
-                <a href="https://t.me/RZAutomationBot" rel="noopener noreferrer" target="_blank">Telegram ↗</a>
-                <a href="https://max.ru/se13981254_1_bot" rel="noopener noreferrer" target="_blank">MAX ↗</a>
-              </div>
+    <!-- LAYER 3B: OVERLAPPING DARK CATALOG SHEET (Slides physically OVER the pinned floating card!) -->
+    <section class="nf-layer nf-layer--dark-alt nf-sheet nf-curtain nf-curtain--z4 nf-catalog-sheet" id="demos-catalog" data-theme="dark" data-curtain="" data-stack-recede="" aria-labelledby="catalog-title">
+      <div class="nf-container nf-grid-with-rail">
+        <div class="nf-rail" aria-hidden="true">
+          <span class="nf-rail-num">04</span>
+          <span class="nf-rail-line"></span>
+          <span class="nf-rail-text">Стенды</span>
+        </div>
+
+        <div>
+          <div class="nf-section-top" data-reveal="">
+            <h2 class="nf-display-h2" id="catalog-title">Все стенды<br/><span class="nf-accent">в браузере</span></h2>
+            <div class="nf-bot-channels">
+              <span>Единое меню ботов:</span>
+              <a href="https://t.me/RZAutomationBot" rel="noopener noreferrer" target="_blank">Telegram ↗</a>
+              <a href="https://max.ru/se13981254_1_bot" rel="noopener noreferrer" target="_blank">MAX ↗</a>
             </div>
-
-            <ol class="nf-catalog">
-              <li id="dashboard">
-                <a class="nf-demo-row" href="project-dashboard.html">
-                  <span class="nf-demo-num" aria-hidden="true">01</span>
-                  <span class="nf-demo-main">
-                    <strong>Дашборд руководителя сети студий</strong>
-                    <span>amoCRM, YCLIENTS · учёт записей бота и администратора, визиты и список «Нужен ответ»</span>
-                  </span>
-                  <span class="nf-demo-cta">Открыть →</span>
-                </a>
-              </li>
-              <li id="consultant">
-                <a class="nf-demo-row" href="project-consultant.html">
-                  <span class="nf-demo-num" aria-hidden="true">02</span>
-                  <span class="nf-demo-main">
-                    <strong>ИИ-консультант со свободным диалогом</strong>
-                    <span>Telegram, Whisper · текст и голос, пересчёт вариантов при смене бюджета и сводка менеджеру</span>
-                  </span>
-                  <span class="nf-demo-cta">Смотреть →</span>
-                </a>
-              </li>
-              <li id="quiz">
-                <a class="nf-demo-row" href="project-questionnaire.html">
-                  <span class="nf-demo-num" aria-hidden="true">03</span>
-                  <span class="nf-demo-main">
-                    <strong>Пошаговая анкета и сбор заявки в n8n</strong>
-                    <span>n8n, Telegram · четыре шага с возвратом назад, приём фото и карточка параметров для расчёта</span>
-                  </span>
-                  <span class="nf-demo-cta">Смотреть →</span>
-                </a>
-              </li>
-              <li id="voice">
-                <a class="nf-demo-row" href="project-voice.html">
-                  <span class="nf-demo-num" aria-hidden="true">04</span>
-                  <span class="nf-demo-main">
-                    <strong>Голосовой администратор клиники</strong>
-                    <span>ElevenLabs, Python · запись на приём голосом, подбор свободного окна и расшифровка</span>
-                  </span>
-                  <span class="nf-demo-cta">Послушать →</span>
-                </a>
-              </li>
-            </ol>
           </div>
+
+          <ol class="nf-catalog" data-reveal="">
+            <li id="dashboard">
+              <a class="nf-demo-row" href="project-dashboard.html">
+                <span class="nf-demo-num" aria-hidden="true">01</span>
+                <span class="nf-demo-main">
+                  <strong>Дашборд руководителя сети студий</strong>
+                  <span>amoCRM, YCLIENTS · учёт записей бота и администратора, визиты и список «Нужен ответ»</span>
+                </span>
+                <span class="nf-demo-cta">Открыть →</span>
+              </a>
+            </li>
+            <li id="consultant">
+              <a class="nf-demo-row" href="project-consultant.html">
+                <span class="nf-demo-num" aria-hidden="true">02</span>
+                <span class="nf-demo-main">
+                  <strong>ИИ-консультант со свободным диалогом</strong>
+                  <span>Telegram, Whisper · текст и голос, пересчёт вариантов при смене бюджета и сводка менеджеру</span>
+                </span>
+                <span class="nf-demo-cta">Смотреть →</span>
+              </a>
+            </li>
+            <li id="quiz">
+              <a class="nf-demo-row" href="project-questionnaire.html">
+                <span class="nf-demo-num" aria-hidden="true">03</span>
+                <span class="nf-demo-main">
+                  <strong>Пошаговая анкета и сбор заявки в n8n</strong>
+                  <span>n8n, Telegram · четыре шага с возвратом назад, приём фото и карточка параметров для расчёта</span>
+                </span>
+                <span class="nf-demo-cta">Смотреть →</span>
+              </a>
+            </li>
+            <li id="voice">
+              <a class="nf-demo-row" href="project-voice.html">
+                <span class="nf-demo-num" aria-hidden="true">04</span>
+                <span class="nf-demo-main">
+                  <strong>Голосовой администратор клиники</strong>
+                  <span>ElevenLabs, Python · запись на приём голосом, подбор свободного окна и расшифровка</span>
+                </span>
+                <span class="nf-demo-cta">Послушать →</span>
+              </a>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -561,7 +572,7 @@
         <div class="nf-mask-content">
           <div class="nf-container nf-grid-with-rail">
             <div class="nf-rail" aria-hidden="true">
-              <span class="nf-rail-num">04</span>
+              <span class="nf-rail-num">05</span>
               <span class="nf-rail-line"></span>
               <span class="nf-rail-text">Масштаб</span>
             </div>
@@ -574,32 +585,35 @@
       </div>
     </section>
 
-    <!-- LAYER 5: DARK ALT — 05 ABOUT & PROCESS + 06 FAQ -->
-    <div class="nf-layer nf-layer--dark-alt nf-sheet nf-sheet--z5" data-theme="dark">
+    <!-- LAYER 5: DARK ALT OVERLAPPING SHEET — 06 CINEMATIC EXPANDING ABOUT + PROCESS + 07 FAQ -->
+    <div class="nf-layer nf-layer--dark-alt nf-sheet nf-curtain--z6" id="layer-about" data-theme="dark">
       <section class="nf-about" id="about" aria-labelledby="about-title">
-        <div class="nf-container nf-grid-with-rail">
-          <div class="nf-rail" aria-hidden="true">
-            <span class="nf-rail-num">05</span>
-            <span class="nf-rail-line"></span>
-            <span class="nf-rail-text">Обо мне</span>
-          </div>
+        <div class="nf-container">
+          <!-- Wide Cinematic Expanding Studio Card (Matching Neurofam About Reveal!) -->
+          <article class="nf-about-cinema" id="nf-about-cinema" data-expand-card="">
+            <div class="nf-about-cinema-media" aria-hidden="true">
+              <img src="assets/img/ruslan-hero-cobalt.webp" width="1200" height="2150" loading="lazy" alt=""/>
+            </div>
 
-          <div>
-            <div class="nf-about-split">
-              <div class="nf-about-copy" data-reveal="">
-                <h2 class="nf-display-h2" id="about-title">За этими системами<br/><span class="nf-accent">стою я</span></h2>
-                <p>До автоматизации я работал в продажах и с маркетплейсами, поэтому проверяю обе стороны процесса: удобно ли клиенту решить вопрос в переписке и получает ли менеджер в CRM все данные без ручного переноса.</p>
-                <p>После запуска сопровождаю решения: разбираю реальные диалоги, ответы API и журналы действий, воспроизвожу ошибки на тестовом контуре и переношу в рабочую версию только проверенные правки.</p>
-                <p class="nf-about-stack"><strong>Стек:</strong> Битрикс24, amoCRM, RetailCRM, YCLIENTS, «Мой Класс», AlfaCRM, Wazzup, REST API и вебхуки, n8n, Python, FastAPI, RAG и Qdrant, Claude Code, Codex, Docker, Linux VPS.</p>
-                <div class="nf-about-links">
-                  <a class="nf-anchor-link" href="resume.html">Полное резюме и опыт →</a>
-                  <a class="nf-anchor-link" href="https://github.com/ruslan-automation" rel="noopener noreferrer" target="_blank">Проекты на GitHub ↗</a>
-                </div>
+            <div class="nf-about-cinema-body">
+              <span class="nf-about-eyebrow">06 · Обо мне</span>
+              <h2 class="nf-display-h2" id="about-title">За этими системами<br/><span class="nf-accent">стою я</span></h2>
+              <p class="nf-about-name">Руслан Зайнуллин</p>
+              <p class="nf-about-text">До автоматизации я работал в продажах и с маркетплейсами, поэтому проверяю обе стороны процесса: удобно ли клиенту решить вопрос в переписке и получает ли менеджер в CRM все данные без ручного переноса.</p>
+              <p class="nf-about-text">После запуска сопровождаю решения: разбираю реальные диалоги, ответы API и журналы действий, воспроизвожу ошибки на тестовом контуре и переношу в рабочую версию только проверенные правки.</p>
+              <p class="nf-about-stack"><strong>Стек:</strong> Битрикс24, amoCRM, RetailCRM, YCLIENTS, «Мой Класс», AlfaCRM, Wazzup, REST API и вебхуки, n8n, Python, FastAPI, RAG и Qdrant, Claude Code, Codex, Docker, Linux VPS.</p>
+              <div class="nf-about-links">
+                <a class="nf-anchor-link" href="resume.html">Полное резюме и опыт →</a>
+                <a class="nf-anchor-link" href="https://github.com/ruslan-automation" rel="noopener noreferrer" target="_blank">Проекты на GitHub ↗</a>
               </div>
+            </div>
+          </article>
 
-              <figure class="nf-about-photo" data-reveal="" data-delay="90">
-                <img src="assets/img/ruslan-hero-cobalt.webp" width="1200" height="2150" loading="lazy" alt="Руслан Зайнуллин"/>
-              </figure>
+          <div class="nf-grid-with-rail nf-process-wrap">
+            <div class="nf-rail" aria-hidden="true">
+              <span class="nf-rail-num">06</span>
+              <span class="nf-rail-line"></span>
+              <span class="nf-rail-text">Процесс</span>
             </div>
 
             <ol class="nf-process" id="process" data-reveal="">
@@ -631,7 +645,7 @@
       <section class="nf-faq" id="faq" aria-labelledby="faq-title">
         <div class="nf-container nf-grid-with-rail">
           <div class="nf-rail" aria-hidden="true">
-            <span class="nf-rail-num">06</span>
+            <span class="nf-rail-num">07</span>
             <span class="nf-rail-line"></span>
             <span class="nf-rail-text">Вопросы</span>
           </div>

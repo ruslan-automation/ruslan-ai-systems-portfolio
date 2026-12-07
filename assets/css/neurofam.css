@@ -188,11 +188,29 @@ img, video, svg {
   transform: none;
 }
 
-/* Architectural Grid Layers + Physical Stack Depth */
+/* Architectural Grid Layers + Real Sticky Curtain Overlap Stack */
+.nf-stack {
+  position: relative;
+}
+
 .nf-layer {
   position: relative;
   width: 100%;
-  transform-origin: center top;
+  transform-origin: center bottom;
+}
+
+.nf-curtain--z1 { z-index: 1; }
+.nf-curtain--z2 { z-index: 2; }
+.nf-curtain--z3 { z-index: 3; }
+.nf-curtain--z4 { z-index: 4; }
+.nf-curtain--z5 { z-index: 5; }
+.nf-curtain--z6 { z-index: 6; }
+
+@media (min-width: 961px) {
+  .nf-curtain[data-curtain] {
+    position: sticky;
+    top: var(--curtain-top, 0px);
+  }
 }
 
 .nf-layer--dark {
@@ -223,25 +241,30 @@ img, video, svg {
 }
 
 .nf-sheet {
-  border-radius: 40px 40px 0 0;
+  border-radius: 44px 44px 0 0;
   margin-top: -36px;
-  z-index: 2;
-  box-shadow: 0 -28px 72px rgba(4, 8, 18, 0.44);
+  box-shadow: 0 -32px 84px rgba(3, 6, 14, 0.56);
 }
 
-.nf-sheet--z3 { z-index: 3; }
-.nf-sheet--z4 { z-index: 4; }
-.nf-sheet--z5 { z-index: 5; }
+.nf-layer--dark.nf-sheet,
+.nf-layer--dark-alt.nf-sheet {
+  border-top: 1px solid rgba(196, 212, 236, 0.14);
+}
+
+.nf-layer--ivory.nf-sheet {
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+}
 
 /* Subtle depth-recede veil driven by scroll when the next sheet overlaps */
 .nf-layer[data-stack-recede]::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: #04070e;
+  border-radius: inherit;
+  background: #03060d;
   opacity: var(--recede-veil, 0);
   pointer-events: none;
-  z-index: 10;
+  z-index: 12;
 }
 
 .nf-container {
@@ -1323,10 +1346,17 @@ img, video, svg {
 }
 
 /* =========================================================
-   LAYER 3: DARK SHEET — SECTION 03 FLOATING COOL-STONE SHOWCASE
+   LAYER 3A: STICKY DARK STAGE — FLOATING COOL-STONE SHOWCASE
    ========================================================= */
-.nf-demos {
-  padding: clamp(104px, 11vw, 152px) 0 clamp(112px, 12vw, 160px);
+.nf-demos-stage {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(92px, 10vh, 132px) 0 clamp(104px, 11vh, 148px);
+}
+
+.nf-catalog-sheet {
+  padding: clamp(96px, 10vw, 144px) 0 clamp(128px, 13vw, 176px);
 }
 
 .nf-floating-ivory {
@@ -1336,6 +1366,8 @@ img, video, svg {
   padding: clamp(44px, 5.5vw, 80px) clamp(32px, 5vw, 76px);
   box-shadow: 0 36px 84px -28px rgba(0, 0, 0, 0.72);
   overflow: hidden;
+  transform: scale(var(--expand-scale, 1));
+  transform-origin: center center;
 }
 
 .nf-showcase-grid {
@@ -1438,7 +1470,7 @@ img, video, svg {
     radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.28), transparent 56%),
     linear-gradient(155deg, #131d2b 0%, #0a101b 100%);
   border: 1px solid rgba(196, 212, 236, 0.14);
-  transform: translateX(-142px) translateY(16px) rotateZ(-10deg) rotateY(12deg);
+  transform: translateX(calc(-142px * var(--slab-fan, 1))) translateY(16px) rotateZ(calc(-10deg * var(--slab-fan, 1))) rotateY(12deg);
   z-index: 1;
 }
 
@@ -1456,7 +1488,7 @@ img, video, svg {
     radial-gradient(circle at 100% 0%, rgba(147, 197, 253, 0.36), transparent 55%),
     linear-gradient(155deg, #2563eb 0%, #1d4ed8 100%);
   border: 1px solid rgba(191, 219, 254, 0.38);
-  transform: translateX(142px) translateY(18px) rotateZ(10deg) rotateY(-12deg);
+  transform: translateX(calc(142px * var(--slab-fan, 1))) translateY(18px) rotateZ(calc(10deg * var(--slab-fan, 1))) rotateY(-12deg);
   text-align: right;
   z-index: 2;
 }
@@ -1650,13 +1682,14 @@ img, video, svg {
 }
 
 /* =========================================================
-   SECTION 04: CONCENTRIC GEOMETRIC PORTAL OVER 3D COBALT DATA FLOWS
+   SECTION 05: CONCENTRIC GEOMETRIC PORTAL OVER 3D COBALT DATA FLOWS
    ========================================================= */
 .nf-mask-track {
   position: relative;
-  height: 215svh;
+  height: 230svh;
+  margin-top: -36px;
   background: var(--nf-dark);
-  z-index: 4;
+  z-index: 5;
 }
 
 .nf-mask-sticky {
@@ -1714,31 +1747,100 @@ img, video, svg {
 }
 
 /* =========================================================
-   LAYER 5: ABOUT (Scroll Portrait Reveal) + PROCESS + FAQ + FOOTER
+   LAYER 5: CINEMATIC EXPANDING ABOUT CARD + PROCESS + FAQ + FOOTER
    ========================================================= */
 .nf-about {
-  padding: clamp(104px, 11vw, 152px) 0 clamp(88px, 9vw, 128px);
+  padding: clamp(88px, 9vw, 136px) 0 clamp(88px, 9vw, 128px);
 }
 
-.nf-about-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: clamp(44px, 6vw, 96px);
+.nf-about-cinema {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(480px, 44vw, 576px);
+  display: flex;
   align-items: center;
+  padding: clamp(38px, 4.2vw, 62px) clamp(32px, 4.6vw, 72px);
+  border-radius: 38px 14px 38px 14px;
+  background:
+    radial-gradient(560px 520px at 78% 48%, rgba(37, 99, 235, 0.32), transparent 68%),
+    linear-gradient(110deg, #070b15 0%, #091224 55%, #0c1d3e 100%);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  box-shadow: 0 38px 88px -28px rgba(0, 0, 0, 0.78);
+  transform: scale(var(--expand-scale, 1));
+  transform-origin: center center;
 }
 
-.nf-about-copy p {
-  margin-top: 20px;
-  max-width: 50ch;
-  font-size: 17px;
-  line-height: 1.64;
+.nf-about-cinema-media {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: clamp(16px, 4vw, 56px);
+  width: min(44%, 440px);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 82%, transparent 100%);
+}
+
+.nf-about-cinema-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(7, 11, 21, 0.72) 0%, transparent 26%);
+}
+
+.nf-about-cinema-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  transform: scale(var(--about-zoom, 1.02));
+  transform-origin: center 44%;
+  transition: transform 0.14s linear;
+}
+
+.nf-about-cinema-body {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+
+.nf-about-eyebrow {
+  display: inline-block;
+  font-family: var(--nf-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nf-accent-soft);
+  margin-bottom: 18px;
+}
+
+.nf-about-name {
+  margin-top: 22px;
+  font-family: var(--nf-display);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--nf-light);
+}
+
+.nf-about-text {
+  margin-top: 16px;
+  max-width: 48ch;
+  font-size: 16.5px;
+  line-height: 1.62;
   color: var(--nf-light-body);
 }
 
 .nf-about-stack {
-  margin-top: 26px !important;
-  font-size: 15px !important;
-  color: var(--nf-light-muted) !important;
+  margin-top: 22px;
+  max-width: 50ch;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: var(--nf-light-muted);
 }
 
 .nf-about-stack strong {
@@ -1754,30 +1856,13 @@ img, video, svg {
   margin-top: 28px;
 }
 
-.nf-about-photo {
-  position: relative;
-  justify-self: end;
-  width: min(100%, 400px);
-  overflow: hidden;
-  border-radius: 36px 14px 36px 14px;
-  border: 1px solid rgba(96, 165, 250, 0.22);
-  box-shadow: 0 32px 68px -24px rgba(0, 0, 0, 0.72);
-}
-
-.nf-about-photo img {
-  width: 100%;
-  height: clamp(360px, 36vw, 468px);
-  object-fit: cover;
-  object-position: center 26%;
-  transform: scale(var(--about-zoom, 1));
-  transition: transform 0.14s linear;
-  will-change: transform;
+.nf-process-wrap {
+  margin-top: clamp(68px, 7.5vw, 100px);
+  padding-top: clamp(44px, 5vw, 60px);
+  border-top: 1px solid var(--nf-line-dark);
 }
 
 .nf-process {
-  margin-top: clamp(72px, 8vw, 108px);
-  padding-top: clamp(44px, 5vw, 60px);
-  border-top: 1px solid var(--nf-line-dark);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 28px 34px;
@@ -1883,6 +1968,7 @@ img, video, svg {
 /* Footer */
 .nf-footer {
   position: relative;
+  z-index: 7;
   overflow: hidden;
   padding: clamp(92px, 10vw, 136px) 0 44px;
   border-top: 1px solid var(--nf-line-dark);
@@ -2283,10 +2369,39 @@ img, video, svg {
   .nf-hero-grid,
   .nf-cases-split,
   .nf-showcase-grid,
-  .nf-about-split,
   .nf-faq-split,
   .nf-rag-modal-grid {
     grid-template-columns: 1fr;
+  }
+  .nf-demos-stage {
+    min-height: auto;
+    padding: 84px 0 96px;
+  }
+  .nf-about-cinema {
+    min-height: auto;
+    display: grid;
+    padding: 0 0 36px;
+    border-radius: 28px 12px 28px 12px;
+  }
+  .nf-about-cinema-media {
+    position: relative;
+    top: auto;
+    bottom: auto;
+    right: auto;
+    width: 100%;
+    height: 360px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  }
+  .nf-about-cinema-media::after {
+    background: none;
+  }
+  .nf-about-cinema-media img {
+    object-position: center 40%;
+  }
+  .nf-about-cinema-body {
+    padding: 8px 26px 0;
+    max-width: 100%;
   }
   .nf-cases-sticky {
     position: static;
@@ -2297,14 +2412,6 @@ img, video, svg {
   }
   .nf-fanned-stage {
     height: 310px;
-  }
-  .nf-about-photo {
-    grid-row: 1;
-    justify-self: start;
-    width: min(100%, 300px);
-  }
-  .nf-about-photo img {
-    height: 330px;
   }
   .nf-footer-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2407,6 +2514,14 @@ img, video, svg {
   }
   .reveal-pending {
     opacity: 1 !important;
+    transform: none !important;
+  }
+  .nf-curtain[data-curtain] {
+    position: relative !important;
+    top: auto !important;
+  }
+  .nf-floating-ivory,
+  .nf-about-cinema {
     transform: none !important;
   }
   .nf-mask-track {
