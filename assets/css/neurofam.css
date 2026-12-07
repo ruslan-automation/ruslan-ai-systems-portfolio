@@ -75,8 +75,8 @@
   --nf-ink-body: rgba(10, 16, 29, 0.72);
   --nf-ink-muted: rgba(10, 16, 29, 0.52);
   --nf-light: #f4f7fb;
-  --nf-light-body: rgba(226, 234, 245, 0.8);
-  --nf-light-muted: rgba(186, 200, 220, 0.58);
+  --nf-light-body: rgba(235, 241, 250, 0.9);
+  --nf-light-muted: rgba(208, 220, 238, 0.76);
   --nf-accent: #2563eb;
   --nf-accent-bright: #3b82f6;
   --nf-accent-soft: #60a5fa;
@@ -546,7 +546,7 @@ img, video, svg {
   font-family: var(--nf-display);
   font-size: clamp(46px, 5.6vw, 86px);
   font-weight: 700;
-  line-height: 1.02;
+  line-height: 1.06;
   letter-spacing: -0.018em;
   text-transform: uppercase;
 }
@@ -869,11 +869,11 @@ img, video, svg {
   font-family: var(--nf-mono);
   font-size: 11px;
   letter-spacing: 0.04em;
-  color: var(--nf-light-muted);
+  color: rgba(226, 236, 250, 0.86);
   padding: 5px 11px;
   border-radius: 99px;
-  border: 1px solid rgba(196, 212, 236, 0.14);
-  background: rgba(196, 212, 236, 0.04);
+  border: 1px solid rgba(196, 212, 236, 0.24);
+  background: rgba(196, 212, 236, 0.06);
 }
 
 .nf-bento-card--cobalt .nf-bento-chip {
@@ -994,8 +994,9 @@ img, video, svg {
 
 .nf-pipe-arrow {
   font-style: normal;
-  color: var(--nf-light-muted);
-  font-size: 14px;
+  color: var(--nf-accent-soft);
+  font-size: 16px;
+  font-weight: 600;
 }
 
 /* =========================================================
@@ -2076,8 +2077,7 @@ img, video, svg {
 
 /* Native Dialogs */
 .film-dialog,
-.deal-dialog,
-.rag-dialog {
+.deal-dialog {
   width: min(920px, calc(100% - 32px));
   max-height: 92dvh;
   margin: auto;
@@ -2093,23 +2093,14 @@ img, video, svg {
   width: min(460px, calc(100% - 32px));
 }
 
-.rag-dialog {
-  width: min(980px, calc(100% - 32px));
-  background: var(--nf-ivory);
-  color: var(--nf-ink);
-  border-color: rgba(10, 16, 29, 0.16);
-}
-
 .film-dialog::backdrop,
-.deal-dialog::backdrop,
-.rag-dialog::backdrop {
+.deal-dialog::backdrop {
   background: rgba(4, 7, 14, 0.84);
   backdrop-filter: blur(8px);
 }
 
 .film-dialog-bar,
-.deal-dialog header,
-.rag-dialog-head {
+.deal-dialog header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2118,184 +2109,18 @@ img, video, svg {
 }
 
 .film-dialog h2,
-.deal-dialog h2,
-.rag-dialog h2 {
+.deal-dialog h2 {
   font-family: var(--nf-display);
   font-size: 28px;
   text-transform: uppercase;
   letter-spacing: -0.015em;
 }
 
-.deal-dialog header p,
-.rag-dialog-head p {
+.deal-dialog header p {
   font-family: var(--nf-mono);
   font-size: 11.5px;
-  color: var(--nf-accent);
-  margin-bottom: 2px;
-}
-
-.deal-dialog header p {
   color: var(--nf-accent-soft);
-}
-
-.rag-dialog-close {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px 4px 10px 4px;
-  border: 1px solid rgba(10, 16, 29, 0.18);
-  color: var(--nf-ink);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-}
-
-.rag-dialog-close:hover {
-  background: var(--nf-ink);
-  color: var(--nf-light);
-}
-
-.nf-rag-modal-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-}
-
-.nf-rag-questions {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.nf-rag-btn {
-  width: 100%;
-  min-height: 46px;
-  padding: 10px 16px;
-  border-radius: 14px 5px 14px 5px;
-  border: 1px solid rgba(10, 16, 29, 0.14);
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--nf-ink-body);
-  font-size: 14.5px;
-  font-weight: 500;
-  text-align: left;
-  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
-}
-
-.nf-rag-btn:hover,
-.nf-rag-btn[aria-pressed="true"] {
-  background: #ffffff;
-  border-color: var(--nf-accent);
-  color: var(--nf-ink);
-  font-weight: 600;
-}
-
-.nf-rag-answer {
-  padding: 4px 0 4px 16px;
-  border-left: 2.5px solid var(--nf-emerald);
-  transition: opacity 0.2s var(--nf-ease), border-color 0.2s ease;
-}
-
-.nf-rag-answer.is-boundary {
-  border-left-color: var(--nf-amber);
-}
-
-.nf-rag-answer.is-switching {
-  opacity: 0.35;
-}
-
-.nf-rag-status {
-  display: inline-block;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #047857;
-}
-
-.nf-rag-status.is-boundary {
-  color: #b45309;
-}
-
-.nf-rag-text {
-  margin-top: 5px;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.42;
-}
-
-.nf-rag-meta {
-  margin-top: 4px;
-  font-size: 13.5px;
-  color: var(--nf-ink-muted);
-}
-
-.nf-doc-paper {
-  background: #ffffff;
-  border-radius: 20px 8px 20px 8px;
-  padding: 22px 24px;
-  border: 1px solid rgba(10, 16, 29, 0.08);
-  box-shadow: 0 20px 44px -24px rgba(10, 16, 29, 0.18);
-}
-
-.nf-doc-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px dashed rgba(10, 16, 29, 0.18);
-  font-size: 13.5px;
-  font-weight: 700;
-}
-
-.nf-doc-tag {
-  font-family: var(--nf-mono);
-  font-size: 11px;
-  color: var(--nf-accent);
-}
-
-.nf-clause {
-  padding: 10px 12px;
-  margin: 0 -12px 6px;
-  border-radius: 10px 4px 10px 4px;
-  transition: background 0.22s var(--nf-ease);
-}
-
-.nf-clause small {
-  display: block;
-  margin-bottom: 3px;
-  font-family: var(--nf-mono);
-  font-size: 11px;
-  color: var(--nf-ink-muted);
-}
-
-.nf-clause p {
-  font-size: 14px;
-  line-height: 1.54;
-  color: var(--nf-ink-body);
-}
-
-.nf-clause mark {
-  background: transparent;
-  color: inherit;
-}
-
-.nf-clause.is-cited {
-  background: rgba(37, 99, 235, 0.1);
-}
-
-.nf-clause.is-cited mark {
-  color: #1e40af;
-  font-weight: 600;
-}
-
-.nf-clause.is-missing {
-  background: rgba(217, 119, 6, 0.12);
-}
-
-.nf-clause.is-missing mark {
-  color: #92400e;
-  font-weight: 600;
+  margin-bottom: 2px;
 }
 
 .film-dialog video {
