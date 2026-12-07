@@ -18,7 +18,7 @@
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261207e" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261207f" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script type="application/ld+json">
     {
@@ -350,7 +350,13 @@
                     <track kind="captions" label="Русские титры" src="media/hero-bitrix-ru-v10.vtt" srclang="ru"/>
                   </video>
                 </div>
-                <figcaption>
+                <figcaption class="nf-video-foot">
+                  <div class="film-chapters" role="group" aria-label="Этапы ролика" hidden="">
+                    <button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="story-video" aria-label="Этап 1: Запрос" title="01 · Запрос"></button>
+                    <button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="story-video" aria-label="Этап 2: Каталог" title="02 · Каталог"></button>
+                    <button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="story-video" aria-label="Этап 3: Сделка" title="03 · Сделка"></button>
+                    <button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="story-video" aria-label="Этап 4: Менеджер" title="04 · Менеджер"></button>
+                  </div>
                   <div class="nf-video-bar">
                     <div class="nf-video-title">
                       <strong>Из Telegram в Битрикс24</strong>
@@ -363,20 +369,11 @@
                       <button aria-label="Включить звук" aria-pressed="false" class="nf-icon-btn" id="film-sound" title="Включить звук" type="button">
                         <svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#volume-x"></use></svg>
                       </button>
-                      <button class="nf-video-expand film-open" type="button" aria-haspopup="dialog" aria-controls="film-dialog" aria-label="Развернуть видео" title="Развернуть видео">
+                      <button class="nf-icon-btn film-open" type="button" aria-haspopup="dialog" aria-controls="film-dialog" aria-label="Развернуть видео" title="Развернуть видео">
                         <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
                       </button>
                     </div>
                   </div>
-                  <div class="film-chapters" role="group" aria-label="Главы ролика" hidden="">
-                    <button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="story-video">01 Запрос</button>
-                    <button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="story-video">02 Каталог</button>
-                    <button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="story-video">03 Сделка</button>
-                    <button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="story-video">04 Менеджер</button>
-                  </div>
-                  <p class="film-chapter-note" id="film-chapter-note" aria-live="polite">
-                    Клиент пишет модель и память в Telegram — ассистент уточняет только город.
-                  </p>
                 </figcaption>
               </figure>
               <a class="deal-open" href="assets/img/deal-fields.webp" aria-controls="deal-dialog">
