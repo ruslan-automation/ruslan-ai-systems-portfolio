@@ -204,7 +204,7 @@
   });
 
   const reconcilePlayback = () => {
-    if (document.hidden || !inView || covered || dialog.open || dealDialog.open) video.pause();
+    if (document.hidden || !inView || covered || dialog?.open || dealDialog?.open) video.pause();
     else if (!userPaused && (explicitPlayback || (!motion.matches && !navigator.connection?.saveData))) {
       playInline();
     }
@@ -231,7 +231,7 @@
     } else reconcilePlayback();
   });
 
-  if (typeof dealDialog?.showModal === "function") {
+  if (dealOpen && typeof dealDialog?.showModal === "function") {
     dealOpen.setAttribute("aria-haspopup", "dialog");
     dealOpen.addEventListener("click", (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
