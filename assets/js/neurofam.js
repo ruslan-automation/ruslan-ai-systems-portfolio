@@ -96,6 +96,8 @@
     if (!target) return;
 
     event.preventDefault();
+    if (target.hasAttribute("data-reveal")) target.classList.add("is-visible");
+    target.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
     computeCurtainLayout();
     const isTopSheet = layerFlowTop.has(target) || id === "top";
     const pad = isTopSheet ? 0 : 88;

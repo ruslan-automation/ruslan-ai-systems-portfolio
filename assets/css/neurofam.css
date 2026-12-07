@@ -346,15 +346,18 @@ img, video, svg {
 }
 
 .nf-nav a:hover,
-.nf-nav a[aria-current="location"] {
+.nf-nav a[aria-current="location"],
+.nf-nav a[aria-current="page"] {
   opacity: 1;
 }
 
-.nf-nav a[aria-current="location"] {
+.nf-nav a[aria-current="location"],
+.nf-nav a[aria-current="page"] {
   color: var(--nf-accent-soft);
 }
 
-.nf-header.on-ivory .nf-nav a[aria-current="location"] {
+.nf-header.on-ivory .nf-nav a[aria-current="location"],
+.nf-header.on-ivory .nf-nav a[aria-current="page"] {
   color: var(--nf-accent);
 }
 

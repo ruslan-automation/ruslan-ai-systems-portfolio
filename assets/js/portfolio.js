@@ -34,6 +34,29 @@
     });
   });
 
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const revealTargets = [...document.querySelectorAll("[data-reveal]")];
+  if (!motion.matches && revealTargets.length) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.02, rootMargin: "0px 0px 56px 0px" },
+    );
+    revealTargets.forEach((element) => {
+      element.style.setProperty("--reveal-delay", `${element.dataset.delay || 0}ms`);
+      element.classList.add("reveal-pending");
+    });
+    requestAnimationFrame(() => {
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    });
+  }
+
   const video = document.querySelector("#story-video");
   if (!video) return;
 
@@ -60,7 +83,6 @@
     still: Number(button.dataset.still),
   }));
 
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const narrowFilm = matchMedia("(max-width: 640px)");
   const filmUrl = "media/hero-bitrix-16x9-v11.mp4";
   let userPaused = false;
@@ -308,28 +330,6 @@
     });
     matchMedia("(min-width:641px)").addEventListener("change", (event) => {
       if (event.matches) closeMenu();
-    });
-  }
-
-  const revealTargets = [...document.querySelectorAll("[data-reveal]")];
-  if (!motion.matches && revealTargets.length) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
-    );
-    revealTargets.forEach((element) => {
-      element.style.setProperty("--reveal-delay", `${element.dataset.delay || 0}ms`);
-      element.classList.add("reveal-pending");
-    });
-    requestAnimationFrame(() => {
-      revealTargets.forEach((element) => revealObserver.observe(element));
     });
   }
 
