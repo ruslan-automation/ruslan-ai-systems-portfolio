@@ -9,20 +9,19 @@
   <link href="https://ruslanzaynullin.ru/project-dashboard.html" rel="canonical"/>
   <meta content="Дашборд руководителя сети студий | Руслан Зайнуллин" property="og:title"/>
   <meta content="Веб-инструмент поверх amoCRM и YCLIENTS: записи ассистента, записи после передачи администратору, визиты и контроль диалогов без ответа." property="og:description"/>
-  <meta content="https://ruslanzaynullin.ru/assets/img/portfolio-share.png?v=20261207d" property="og:image"/>
+  <meta content="https://ruslanzaynullin.ru/assets/img/portfolio-share.png?v=20261207e" property="og:image"/>
   <meta content="website" property="og:type"/>
   <meta content="https://ruslanzaynullin.ru/project-dashboard.html" property="og:url"/>
-  <link href="assets/img/favicon-rz.svg?v=20261207d" rel="icon" type="image/svg+xml"/>
+  <link href="assets/img/favicon-rz.svg?v=20261207e" rel="icon" type="image/svg+xml"/>
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-cyrillic-500.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261207d" rel="stylesheet"/>
-  <link href="assets/css/neurofam-inner.css?v=20261207d" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261207e" rel="stylesheet"/>
+  <link href="assets/css/neurofam-inner.css?v=20261207e" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-  <script src="assets/js/demo-navigation.js?v=20261207d"></script>
-  <script defer src="assets/js/portfolio.js?v=20261207d"></script>
-  <script defer src="assets/js/neurofam.js?v=20261207d"></script>
+  <script src="assets/js/demo-navigation.js?v=20261207e"></script>
+  <script defer src="assets/js/portfolio.js?v=20261207e"></script>
+  <script defer src="assets/js/neurofam.js?v=20261207e"></script>
 </head>
 <body id="top" class="nf-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -75,7 +74,7 @@
       </div>
     </section>
 
-    <div class="nf-layer nf-layer--ivory nf-sheet nf-inner-sheet" data-theme="ivory">
+    <div class="nf-layer nf-layer--dark-alt nf-sheet nf-inner-sheet" data-theme="dark">
       <div class="nf-container nf-project-stack">
 
         <section class="dash-workspace knowledge-film" aria-label="Интерактивный макет дашборда">
@@ -165,7 +164,7 @@
         </div>
 
         <a class="nf-next-demo" href="project-consultant.html">
-          <img alt="" loading="lazy" src="assets/img/consultant-teaser-poster-v3.webp"/>
+          <img alt="" loading="lazy" src="assets/img/consultant-film-poster-landscape.webp"/>
           <span>
             <small>Следующий стенд · 03</small>
             <strong>ИИ-консультант по кухне</strong>
@@ -182,7 +181,7 @@
       <div class="nf-cta-band" data-reveal="">
         <div>
           <h2 class="nf-display-h2">Обсудим<br/><span class="nf-accent">вашу задачу</span></h2>
-          <p>Нужна прозрачная сводка реальных записей и потерянных диалогов поверх CRM? На связи по будням с 10:00 до 20:00 (ЕКТ, МСК+2).</p>
+          <p>Нужна прозрачная сводка реальных записей и потерянных диалогов поверх CRM? Напишите в Telegram — разберём задачу.</p>
         </div>
         <div class="nf-cta-actions">
           <a class="nf-btn" href="https://t.me/RuslanFZ?text=%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD%2C%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%BC%D0%B0%D0%BA%D0%B5%D1%82%20%C2%AB%D0%94%D0%B0%D1%88%D0%B1%D0%BE%D1%80%D0%B4%20%D1%80%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8F%C2%BB.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D1%85%D0%BE%D0%B6%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." rel="noopener noreferrer" target="_blank">Обсудить задачу в Telegram ↗</a>
@@ -312,6 +311,12 @@
         }
       ];
 
+      const SHORT_PILL = {
+        bot: "Записал бот",
+        admin: "После передачи",
+        wait: "Нужен ответ"
+      };
+
       let state = { branch: "all", period: "30", tab: "all", selectedId: "d1" };
       const rowsEl = document.getElementById("dash-rows");
       const insEl = document.getElementById("dash-inspector");
@@ -336,11 +341,13 @@
 
         rowsEl.innerHTML = filtered.length ? filtered.map(item => `
           <li><button type="button" class="dash-row" data-id="${item.id}" aria-current="${item.id === current.id}">
-            <span class="dash-row-title">${item.service}</span>
-            <span class="dash-pill ${item.pillClass}">${item.pill}</span>
-            <span class="dash-row-sub">${item.branchName} · ${item.client} — ${item.summary}</span>
+            <span class="dash-row-main">
+              <span class="dash-row-title">${item.service}</span>
+              <span class="dash-row-branch">${item.branchName}</span>
+            </span>
+            <span class="dash-pill ${item.pillClass}">${SHORT_PILL[item.kind]}</span>
           </button></li>
-        `).join("") : `<li style="padding:24px 18px;color:#51627a;font-size:14px;">За выбранные 7 дней в этом филиале нет зависших обращений без ответа. Переключите период на «30 дней» или вкладку «Все примеры».</li>`;
+        `).join("") : `<li style="padding:26px 22px;color:#c7daf8;font-size:14.5px;line-height:1.55;">За выбранные 7 дней в этом филиале нет зависших обращений без ответа. Переключите период на «30 дней» или вкладку «Все примеры».</li>`;
 
         insEl.innerHTML = `
           <div class="dash-ins-head">
