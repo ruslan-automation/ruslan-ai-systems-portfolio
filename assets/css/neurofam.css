@@ -546,7 +546,7 @@ img, video, svg {
   font-family: var(--nf-display);
   font-size: clamp(46px, 5.6vw, 86px);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.018em;
   text-transform: uppercase;
 }
@@ -1790,6 +1790,10 @@ img, video, svg {
   position: relative;
   z-index: 2;
   max-width: 560px;
+}
+
+.nf-about-cinema-body .nf-display-h2 {
+  line-height: 1.18;
 }
 
 .nf-about-eyebrow {
