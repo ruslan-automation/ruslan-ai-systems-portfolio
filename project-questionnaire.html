@@ -7,18 +7,19 @@
   <meta content="Кнопочный сценарий в Telegram на n8n: четыре вопроса, итог обращения, фотографии и видеокружок. Задача, реализация и доступное демо." name="description"/>
   <meta content="#0a0e17" name="theme-color"/>
   <link href="https://ruslanzaynullin.ru/project-questionnaire.html" rel="canonical"/>
-  <link href="assets/img/favicon-rz.svg?v=20261207c" rel="icon" type="image/svg+xml"/>
+  <meta content="https://ruslanzaynullin.ru/assets/img/portfolio-share.png?v=20261207d" property="og:image"/>
+  <link href="assets/img/favicon-rz.svg?v=20261207d" rel="icon" type="image/svg+xml"/>
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-cyrillic-500.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261207c" rel="stylesheet"/>
-  <link href="assets/css/neurofam-inner.css?v=20261207c" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261207d" rel="stylesheet"/>
+  <link href="assets/css/neurofam-inner.css?v=20261207d" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-  <script src="assets/js/demo-navigation.js?v=20261207c"></script>
-  <script defer src="assets/js/knowledge-film.js?v=20261207c"></script>
-  <script defer src="assets/js/portfolio.js?v=20261207c"></script>
-  <script defer src="assets/js/neurofam.js?v=20261207c"></script>
+  <script src="assets/js/demo-navigation.js?v=20261207d"></script>
+  <script defer src="assets/js/knowledge-film.js?v=20261207d"></script>
+  <script defer src="assets/js/portfolio.js?v=20261207d"></script>
+  <script defer src="assets/js/neurofam.js?v=20261207d"></script>
 </head>
 <body id="top" class="nf-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -67,7 +68,7 @@
         <a class="nf-back-pill" href="index.html#quiz">← Все стенды и демо</a>
         <span class="nf-inner-eyebrow">Стенд 04 · Кнопочный сценарий · n8n</span>
         <h1 id="project-title">Анкета <span class="nf-accent">для заказа кухни</span></h1>
-        <p class="nf-inner-lead">Четыре быстрых шага с готовыми кнопками, возможностью вернуться назад и аккуратно собранной сводкой пожеланий для менеджера.</p>
+        <p class="nf-inner-lead">Четыре быстрых шага по кнопкам с возвратом назад — за 40 секунд собирает одинаково чистую карточку параметров для расчёта.</p>
       </div>
     </section>
 
@@ -85,53 +86,101 @@
         </div>
 
         <div class="nf-project-cta-bar">
-          <a class="nf-btn" href="https://t.me/Kitchendemobot?start=quiz" rel="noopener noreferrer" target="_blank">Попробовать в Telegram ↗</a>
+          <a class="nf-btn" href="https://t.me/Kitchendemobot?start=quiz" rel="noopener noreferrer" target="_blank">Пройти анкету в Telegram ↗</a>
         </div>
 
-        <dl class="nf-facts-strip" data-reveal="">
-          <div class="nf-fact-card"><dt>Формат</dt><dd>Кнопочная анкета</dd></div>
-          <div class="nf-fact-card"><dt>Технологии</dt><dd>n8n · Telegram Bot API</dd></div>
-          <div class="nf-fact-card"><dt>Моя работа</dt><dd>Логика шагов и итог обращения</dd></div>
+        <dl class="nf-spec-bar" data-reveal="">
+          <div class="nf-spec-item"><dt>Формат</dt><dd>Кнопочный квиз в Telegram</dd></div>
+          <div class="nf-spec-item"><dt>Технологии</dt><dd>n8n · Telegram Bot API</dd></div>
+          <div class="nf-spec-item"><dt>Моя работа</dt><dd>Логика шагов, возврат и сборка заявки</dd></div>
         </dl>
 
-        <div class="nf-detail-grid" data-reveal="">
-          <section class="nf-detail-card">
+        <!-- Live Interactive 4-Button Kitchen Quiz -->
+        <section class="nf-sandbox" aria-label="Интерактивный мини-квиз в браузере" data-reveal="">
+          <div class="nf-sandbox-head">
+            <div class="nf-sandbox-title">
+              <span class="dash-dot" aria-hidden="true"></span>
+              <strong>Соберите заявку в 4 клика</strong>
+            </div>
+            <span class="nf-sandbox-hint">Выбирайте варианты — карточка менеджера справа пересчитывается мгновенно</span>
+          </div>
+          <div class="nf-sandbox-body">
+            <div>
+              <div class="nf-quiz-group">
+                <span class="nf-quiz-label">01 · Планировка</span>
+                <div class="nf-quiz-chips">
+                  <button type="button" class="nf-quiz-chip" data-q-field="layout" data-q-val="Угловая" aria-pressed="true">Угловая</button>
+                  <button type="button" class="nf-quiz-chip" data-q-field="layout" data-q-val="Прямая" aria-pressed="false">Прямая</button>
+                  <button type="button" class="nf-quiz-chip" data-q-field="layout" data-q-val="П-образная" aria-pressed="false">П-образная</button>
+                </div>
+              </div>
+              <div class="nf-quiz-group">
+                <span class="nf-quiz-label">02 · Размер</span>
+                <div class="nf-quiz-chips">
+                  <button type="button" class="nf-quiz-chip" data-q-field="size" data-q-val="До 3 м" aria-pressed="false">До 3 м</button>
+                  <button type="button" class="nf-quiz-chip" data-q-field="size" data-q-val="3–5 м" aria-pressed="true">3–5 м</button>
+                  <button type="button" class="nf-quiz-chip" data-q-field="size" data-q-val="Более 5 м" aria-pressed="false">Более 5 м</button>
+                </div>
+              </div>
+              <div class="nf-quiz-group">
+                <span class="nf-quiz-label">03 · Бюджет</span>
+                <div class="nf-quiz-chips">
+                  <button type="button" class="nf-quiz-chip" data-q-field="budget" data-q-val="До 150 тыс. ₽" aria-pressed="false">До 150 тыс. ₽</button>
+                  <button type="button" class="nf-quiz-chip" data-q-field="budget" data-q-val="150–300 тыс. ₽" aria-pressed="true">150–300 тыс. ₽</button>
+                  <button type="button" class="nf-quiz-chip" data-q-field="budget" data-q-val="От 300 тыс. ₽" aria-pressed="false">От 300 тыс. ₽</button>
+                </div>
+              </div>
+              <div class="nf-quiz-group">
+                <span class="nf-quiz-label">04 · Готовность</span>
+                <div class="nf-quiz-chips">
+                  <button type="button" class="nf-quiz-chip" data-q-field="stage" data-q-val="Идёт ремонт" aria-pressed="true">Идёт ремонт</button>
+                  <button type="button" class="nf-quiz-chip" data-q-field="stage" data-q-val="Ремонт готов" aria-pressed="false">Ремонт готов</button>
+                  <button type="button" class="nf-quiz-chip" data-q-field="stage" data-q-val="Ждём ключи" aria-pressed="false">Ждём ключи</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="nf-result-card" aria-live="polite">
+              <h3>Готовая заявка из n8n</h3>
+              <dl class="nf-result-dl">
+                <div id="q-row-layout"><dt>Планировка</dt><dd id="q-val-layout">Угловая</dd></div>
+                <div id="q-row-size"><dt>Размер</dt><dd id="q-val-size">3–5 м</dd></div>
+                <div id="q-row-budget"><dt>Бюджет</dt><dd id="q-val-budget">150–300 тыс. ₽</dd></div>
+                <div id="q-row-stage"><dt>Готовность</dt><dd id="q-val-stage">Идёт ремонт</dd></div>
+              </dl>
+              <div class="nf-result-status" id="q-status">4 из 4 полей собраны · Готово к отправке в CRM</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="nf-editorial-split" data-reveal="">
+          <section class="nf-editorial-col">
             <h2>Задача</h2>
-            <p>Собрать одинаковый структурированный набор вводных у каждого обратившегося за 40 секунд. Сценарий подходит для рекламы и первичной квалификации, когда важны предсказуемый путь и чистая заявка.</p>
+            <p>Собирать одинаковый набор параметров у каждой рекламной заявки за 40 секунд — предсказуемый маршрут без ручной переписки и потерянных вопросов.</p>
           </section>
-          <section class="nf-detail-card">
+          <section class="nf-editorial-col">
             <h2>Что сделал</h2>
             <ul class="nf-case-bullets">
-              <li>Собрал последовательность вопросов и обработку инлайн-кнопок в n8n.</li>
-              <li>Добавил возврат к предыдущим шагам и финальную сводку по выбранным ответам.</li>
-              <li>Подключил примеры работ и видеокружок; вынес демонстрацию в изолированный сценарий.</li>
+              <li><strong>Маршрут в n8n:</strong> инлайн-кнопки, хранение состояния и возврат к прошлому шагу.</li>
+              <li><strong>Медиа внутри квиза:</strong> выдача примеров работ и видеокружка в нужный момент.</li>
+              <li><strong>Итоговая карточка:</strong> все ответы уходят менеджеру одним структурированным блоком.</li>
             </ul>
           </section>
         </div>
 
-        <section class="nf-detail-card" data-reveal="">
+        <section class="nf-timeline-wrap" data-reveal="">
           <h2>Как устроено</h2>
-          <ol class="nf-flow-grid">
-            <li><span class="nf-flow-num">01</span><strong>Запуск</strong><span>Пользователь открывает Telegram-бота по рекламной ссылке.</span></li>
-            <li><span class="nf-flow-num">02</span><strong>Вопросы</strong><span>Выбирает параметры в один тап по кнопкам.</span></li>
-            <li><span class="nf-flow-num">03</span><strong>Состояние</strong><span>n8n хранит шаг и позволяет исправить предыдущий ответ.</span></li>
-            <li><span class="nf-flow-num">04</span><strong>Итог</strong><span>Бот формирует готовую карточку заявки одним сообщением.</span></li>
+          <ol class="nf-timeline">
+            <li><span class="nf-timeline-num">01</span><strong>Запуск</strong><span>Переход с рекламы в бота.</span></li>
+            <li><span class="nf-timeline-num">02</span><strong>Выбор</strong><span>4 шага в один тап кнопкой.</span></li>
+            <li><span class="nf-timeline-num">03</span><strong>Контроль</strong><span>n8n сохраняет и правит шаг.</span></li>
+            <li><span class="nf-timeline-num">04</span><strong>Заявка</strong><span>Готовая карточка для расчёта.</span></li>
           </ol>
-        </section>
-
-        <section class="nf-detail-card" data-reveal="">
-          <h2>Пример собранной карточки</h2>
-          <dl class="nf-example-strip">
-            <div><dt>Планировка</dt><dd>Угловая</dd></div>
-            <div><dt>Размер</dt><dd>3–5 м</dd></div>
-            <div><dt>Бюджет</dt><dd>150–300 тыс. ₽</dd></div>
-            <div><dt>Готовность</dt><dd>Идёт ремонт</dd></div>
-          </dl>
         </section>
 
         <div class="nf-demo-note">
           <strong>О демо</strong>
-          <p>Демо проходит в тестовом режиме и завершается сводкой анкеты. Упомянутые в видеокружке 15 минут относятся к исходному коммерческому сценарию.</p>
+          <p>Сценарий проходит в тестовом режиме и завершается сводкой анкеты. Указанные в видеокружке 15 минут относятся к исходному коммерческому запуску.</p>
         </div>
 
         <a class="nf-next-demo" href="project-voice.html">
@@ -197,5 +246,24 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      document.querySelectorAll("[data-q-field]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const field = btn.dataset.qField;
+          const val = btn.dataset.qVal;
+          document.querySelectorAll(`[data-q-field="${field}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          const dd = document.getElementById(`q-val-${field}`);
+          const row = document.getElementById(`q-row-${field}`);
+          if (dd) dd.textContent = val;
+          if (row) {
+            document.querySelectorAll(".nf-result-dl div").forEach((r) => r.classList.remove("is-updated"));
+            row.classList.add("is-updated");
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -7,18 +7,19 @@
   <meta content="Голосовой сценарий на ElevenLabs: разговор в браузере, уточнение запроса и результат тестовой записи. Задача, реализация и доступное демо." name="description"/>
   <meta content="#0a0e17" name="theme-color"/>
   <link href="https://ruslanzaynullin.ru/project-voice.html" rel="canonical"/>
-  <link href="assets/img/favicon-rz.svg?v=20261207c" rel="icon" type="image/svg+xml"/>
+  <meta content="https://ruslanzaynullin.ru/assets/img/portfolio-share.png?v=20261207d" property="og:image"/>
+  <link href="assets/img/favicon-rz.svg?v=20261207d" rel="icon" type="image/svg+xml"/>
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-cyrillic-500.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261207c" rel="stylesheet"/>
-  <link href="assets/css/neurofam-inner.css?v=20261207c" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261207d" rel="stylesheet"/>
+  <link href="assets/css/neurofam-inner.css?v=20261207d" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-  <script src="assets/js/demo-navigation.js?v=20261207c"></script>
-  <script defer src="assets/js/knowledge-film.js?v=20261207c"></script>
-  <script defer src="assets/js/portfolio.js?v=20261207c"></script>
-  <script defer src="assets/js/neurofam.js?v=20261207c"></script>
+  <script src="assets/js/demo-navigation.js?v=20261207d"></script>
+  <script defer src="assets/js/knowledge-film.js?v=20261207d"></script>
+  <script defer src="assets/js/portfolio.js?v=20261207d"></script>
+  <script defer src="assets/js/neurofam.js?v=20261207d"></script>
 </head>
 <body id="top" class="nf-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -67,7 +68,7 @@
         <a class="nf-back-pill" href="index.html#voice">← Все стенды и демо</a>
         <span class="nf-inner-eyebrow">Стенд 05 · Разговор в браузере · ElevenLabs</span>
         <h1 id="project-title">Голосовой <span class="nf-accent">администратор</span></h1>
-        <p class="nf-inner-lead">Отвечает голосом прямо в браузере, проверяет свободные окна клиники и сразу показывает созданную тестовую запись в интерфейсе стенда.</p>
+        <p class="nf-inner-lead">Отвечает голосом прямо в браузере, проверяет свободные окна клиники по API и сразу показывает созданную запись в интерфейсе стенда.</p>
       </div>
     </section>
 
@@ -89,61 +90,78 @@
           <a class="nf-btn nf-btn--ink-ghost" href="https://t.me/RZAutomationBot" rel="noopener noreferrer" target="_blank">Меню ботов в Telegram ↗</a>
         </div>
 
-        <dl class="nf-facts-strip" data-reveal="">
-          <div class="nf-fact-card"><dt>Формат</dt><dd>Разговор в браузере</dd></div>
-          <div class="nf-fact-card"><dt>Технологии</dt><dd>ElevenLabs · OpenAI API · Python</dd></div>
-          <div class="nf-fact-card"><dt>Моя работа</dt><dd>Сценарий и серверная запись</dd></div>
+        <dl class="nf-spec-bar" data-reveal="">
+          <div class="nf-spec-item"><dt>Формат</dt><dd>Разговор в браузере</dd></div>
+          <div class="nf-spec-item"><dt>Технологии</dt><dd>ElevenLabs · OpenAI API · Python</dd></div>
+          <div class="nf-spec-item"><dt>Моя работа</dt><dd>Голосовой сценарий и серверная запись</dd></div>
         </dl>
 
-        <div class="nf-detail-grid" data-reveal="">
-          <section class="nf-detail-card">
-            <h2>Задача</h2>
-            <p>Показать полный путь голосового обращения пациента: от естественного вопроса о свободных окнах до подтверждённой записи на приём.</p>
-          </section>
-          <section class="nf-detail-card">
-            <h2>Что сделал</h2>
-            <ul class="nf-case-bullets">
-              <li>Настроил голосовой сценарий администратора клиники на ElevenLabs.</li>
-              <li>Связал вызов инструментов ассистента с серверной проверкой слотов и созданием записи.</li>
-              <li>Собрал веб-стенд с живой расшифровкой реплик, статусом звонка и карточкой визита.</li>
-            </ul>
-          </section>
-        </div>
-
-        <section class="nf-detail-card" data-reveal="">
-          <h2>Как устроено</h2>
-          <ol class="nf-flow-grid">
-            <li><span class="nf-flow-num">01</span><strong>Голос</strong><span>Посетитель запускает звонок прямо в вкладке браузера.</span></li>
-            <li><span class="nf-flow-num">02</span><strong>Уточнение</strong><span>Ассистент предлагает свободные часы и уточняет имя.</span></li>
-            <li><span class="nf-flow-num">03</span><strong>Действие</strong><span>Сервер фиксирует бронь выбранного слота.</span></li>
-            <li><span class="nf-flow-num">04</span><strong>Результат</strong><span>Карточка созданного визита сразу появляется на экране.</span></li>
-          </ol>
-        </section>
-
-        <section class="nf-detail-card" data-reveal="">
-          <h2>Пример диалога и итога записи (просмотр без микрофона)</h2>
-          <div class="nf-walkthrough-grid">
-            <div class="nf-chat-list">
-              <div class="nf-turn"><small>Пациент</small>Здравствуйте, можно записаться на завтра после обеда на профгигиену?</div>
-              <div class="nf-turn nf-turn--bot"><small>Голосовой администратор</small>Добрый день! На завтра по расписанию свободны окна в 14:30 и 16:00. Какое время вам удобнее?</div>
-              <div class="nf-turn"><small>Пациент</small>Давайте на 14:30, меня зовут Алексей.</div>
-              <div class="nf-turn nf-turn--bot"><small>Голосовой администратор</small>Записала вас на завтра в 14:30 на комплексную гигиену. Подтверждение уже отображается в карточке визита.</div>
+        <!-- Live Interactive Call Timeline -->
+        <section class="nf-sandbox" aria-label="Интерактивный разбор голосового звонка" data-reveal="">
+          <div class="nf-sandbox-head">
+            <div class="nf-sandbox-title">
+              <span class="dash-dot" aria-hidden="true"></span>
+              <strong>Пройдите звонок без микрофона</strong>
             </div>
-            <div class="nf-result-card">
-              <h3>Созданная тестовая запись</h3>
+            <span class="nf-sandbox-hint">Переключайте реплики — справа пошагово создаётся запись в клинике</span>
+          </div>
+          <div class="nf-sandbox-body">
+            <div>
+              <div class="nf-step-pills" role="group" aria-label="Этапы звонка">
+                <button type="button" class="nf-step-pill" data-v-step="1" aria-pressed="true">01 · Запрос</button>
+                <button type="button" class="nf-step-pill" data-v-step="2" aria-pressed="false">02 · Слоты</button>
+                <button type="button" class="nf-step-pill" data-v-step="3" aria-pressed="false">03 · Выбор 14:30</button>
+                <button type="button" class="nf-step-pill" data-v-step="4" aria-pressed="false">04 · Бронь</button>
+              </div>
+              <div class="nf-chat-list">
+                <div class="nf-turn is-active" data-v-turn="1"><small>Пациент · 0:02</small>Здравствуйте, можно записаться на завтра после обеда на профгигиену?</div>
+                <div class="nf-turn nf-turn--bot is-dim" data-v-turn="2"><small>Администратор · 0:06</small>Добрый день! На завтра свободны окна в 14:30 и 16:00. Какое время вам удобнее?</div>
+                <div class="nf-turn is-dim" data-v-turn="3"><small>Пациент · 0:11</small>Давайте на 14:30, меня зовут Алексей.</div>
+                <div class="nf-turn nf-turn--bot is-dim" data-v-turn="4"><small>Администратор · 0:16</small>Записала вас на завтра в 14:30 на комплексную гигиену. Подтверждение уже в карточке визита.</div>
+              </div>
+            </div>
+
+            <div class="nf-result-card" aria-live="polite">
+              <h3>Создаваемая запись клиники</h3>
               <dl class="nf-result-dl">
-                <div><dt>Услуга</dt><dd>Профессиональная гигиена</dd></div>
-                <div><dt>Дата и время</dt><dd>Завтра · 14:30</dd></div>
-                <div><dt>Пациент</dt><dd>Алексей (тестовая запись)</dd></div>
-                <div><dt>Статус</dt><dd>Подтверждено на сервере</dd></div>
+                <div id="v-row-service" class="is-updated"><dt>Услуга</dt><dd id="v-val-service">Профессиональная гигиена</dd></div>
+                <div id="v-row-slot"><dt>Дата и время</dt><dd id="v-val-slot">Запрос слотов…</dd></div>
+                <div id="v-row-client"><dt>Пациент</dt><dd id="v-val-client">—</dd></div>
+                <div id="v-row-status"><dt>Статус</dt><dd id="v-val-status">Идёт диалог</dd></div>
               </dl>
+              <div class="nf-result-status" id="v-log">Этап 1/4 · Определена услуга и желаемый день</div>
             </div>
           </div>
         </section>
 
+        <div class="nf-editorial-split" data-reveal="">
+          <section class="nf-editorial-col">
+            <h2>Задача</h2>
+            <p>Показать сквозной путь голосового обращения: от вопроса о свободных окнах до фактического создания записи на сервере.</p>
+          </section>
+          <section class="nf-editorial-col">
+            <h2>Что сделал</h2>
+            <ul class="nf-case-bullets">
+              <li><strong>Голосовой агент:</strong> естественный сценарий администратора клиники на ElevenLabs.</li>
+              <li><strong>Вызов инструментов:</strong> проверка расписания и фиксация брони через Python API.</li>
+              <li><strong>Веб-стенд:</strong> живая расшифровка реплик и карточка визита на одном экране.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="nf-timeline-wrap" data-reveal="">
+          <h2>Как устроено</h2>
+          <ol class="nf-timeline">
+            <li><span class="nf-timeline-num">01</span><strong>Звонок</strong><span>Разговор прямо во вкладке.</span></li>
+            <li><span class="nf-timeline-num">02</span><strong>Слоты</strong><span>Проверка свободных часов.</span></li>
+            <li><span class="nf-timeline-num">03</span><strong>Бронь</strong><span>Сервер фиксирует визит.</span></li>
+            <li><span class="nf-timeline-num">04</span><strong>Итог</strong><span>Карточка записи на экране.</span></li>
+          </ol>
+        </section>
+
         <div class="nf-demo-note">
           <strong>О демо</strong>
-          <p>Запись создаётся в демонстрационной клинике. Доступен один звонок до двух минут; для живого разговора понадобится микрофон.</p>
+          <p>Запись создаётся в тестовой клинике. Доступен один живой звонок до 2 минут (нужен микрофон).</p>
         </div>
 
         <a class="nf-next-demo" href="project-knowledge.html">
@@ -209,5 +227,41 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const DATA = {
+        "1": { slot: "Запрос слотов…", client: "—", status: "Идёт диалог", updated: ["service"], log: "Этап 1/4 · Определена услуга и желаемый день" },
+        "2": { slot: "Доступны: 14:30 и 16:00", client: "—", status: "Ожидает выбора", updated: ["slot"], log: "Этап 2/4 · Сервер вернул 2 свободных окна" },
+        "3": { slot: "Завтра · 14:30", client: "Алексей (тестовая запись)", status: "Создание брони…", updated: ["slot", "client"], log: "Этап 3/4 · Зафиксированы слот 14:30 и имя пациента" },
+        "4": { slot: "Завтра · 14:30", client: "Алексей (тестовая запись)", status: "Подтверждено на сервере", updated: ["status"], log: "Этап 4/4 · Бронь сохранена и показана в карточке визита" }
+      };
+      const pills = document.querySelectorAll("[data-v-step]");
+      const turns = document.querySelectorAll("[data-v-turn]");
+      const rows = {
+        service: document.getElementById("v-row-service"),
+        slot: document.getElementById("v-row-slot"),
+        client: document.getElementById("v-row-client"),
+        status: document.getElementById("v-row-status")
+      };
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const n = Number(btn.dataset.vStep);
+          const s = DATA[btn.dataset.vStep];
+          pills.forEach((p) => p.setAttribute("aria-pressed", String(p === btn)));
+          turns.forEach((t) => {
+            const tn = Number(t.dataset.vTurn);
+            t.classList.toggle("is-dim", tn > n);
+            t.classList.toggle("is-active", tn === n);
+          });
+          document.getElementById("v-val-slot").textContent = s.slot;
+          document.getElementById("v-val-client").textContent = s.client;
+          document.getElementById("v-val-status").textContent = s.status;
+          document.getElementById("v-log").textContent = s.log;
+          Object.entries(rows).forEach(([k, el]) => el.classList.toggle("is-updated", s.updated.includes(k)));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

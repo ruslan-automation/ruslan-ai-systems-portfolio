@@ -615,4 +615,120 @@
       }
     });
   });
+
+  /* 7. Catalog 5-Stand Live Hover/Focus Preview (Homepage Section 04) */
+  const previewImg = document.getElementById("nf-cat-preview-img");
+  const previewTag = document.getElementById("nf-cat-preview-tag");
+  const previewTitle = document.getElementById("nf-cat-preview-title");
+  const previewDesc = document.getElementById("nf-cat-preview-desc");
+  const catalogRows = [...document.querySelectorAll("#nf-catalog-list .nf-demo-row[data-preview-img]")];
+  if (previewImg && catalogRows.length) {
+    const setPreview = (row) => {
+      catalogRows.forEach((r) => r.classList.toggle("is-preview-active", r === row));
+      if (previewImg.getAttribute("src") !== row.dataset.previewImg) {
+        previewImg.style.opacity = "0.35";
+        previewImg.src = row.dataset.previewImg;
+        requestAnimationFrame(() => { previewImg.style.opacity = "1"; });
+      }
+      if (previewTag) previewTag.textContent = row.dataset.previewTag || "";
+      if (previewTitle) previewTitle.textContent = row.dataset.previewTitle || "";
+      if (previewDesc) previewDesc.textContent = row.dataset.previewDesc || "";
+    };
+    catalogRows.forEach((row) => {
+      row.addEventListener("mouseenter", () => setPreview(row));
+      row.addEventListener("focus", () => setPreview(row));
+    });
+  }
+
+  /* 8. Collapsible 3-Click Task Matcher (Homepage Footer) */
+  const matcherToggle = document.getElementById("nf-matcher-toggle");
+  const matcherEl = document.getElementById("nf-matcher");
+  if (matcherToggle && matcherEl) {
+    const mState = {
+      channel: "Telegram / мессенджеры",
+      crm: "Битрикс24",
+      goal: "Заказы и чистые поля CRM",
+    };
+    const mTitle = document.getElementById("nf-match-title");
+    const mDesc = document.getElementById("nf-match-desc");
+    const mCase = document.getElementById("nf-match-case");
+    const mTg = document.getElementById("nf-match-tg");
+
+    const updateMatcher = () => {
+      let rec = {
+        title: "Точная цена и защита стадий в Битрикс24",
+        desc: "Связка мессенджера с каталогом и Битрикс24: проверка наличия, заполнение обязательных полей и защита активных сделок.",
+        href: "cases.html#experience-retail",
+        linkText: "Открыть похожий кейс →",
+      };
+      if (mState.channel === "Голосовые звонки") {
+        rec = {
+          title: "Голосовой администратор + запись",
+          desc: "Голосовой ассистент проверяет свободные окна по API, фиксирует визит и передаёт расшифровку звонка.",
+          href: "project-voice.html",
+          linkText: "Послушать голосовой стенд →",
+        };
+      } else if (mState.goal === "Ответы по документам без выдумок" || mState.crm === "База документов (PDF)") {
+        rec = {
+          title: "База знаний по документам со ссылками",
+          desc: "Поиск по регламентам и прайсам с дословной цитатой и честной передачей менеджеру, если данных нет в файле.",
+          href: "project-knowledge.html",
+          linkText: "Смотреть стенд по PDF →",
+        };
+      } else if (mState.goal === "Онлайн-запись и контроль визитов" || mState.crm === "amoCRM / YCLIENTS") {
+        rec = {
+          title: "Запись по филиалам и дашборд визитов",
+          desc: "Подбор свободных окон в YCLIENTS и веб-дашборд руководителя с учётом реальных визитов и списка «Нужен ответ».",
+          href: "project-dashboard.html",
+          linkText: "Открыть макет дашборда →",
+        };
+      } else if (mState.goal === "Рабочее окно для менеджеров" || mState.channel === "Чат на сайте") {
+        rec = {
+          title: "Веб-панель менеджеров для чата сайта",
+          desc: "Очереди обращений, сводка от бота, разграничение прав и мгновенная пауза автоответов при входе сотрудника.",
+          href: "cases.html#experience-panel",
+          linkText: "Смотреть кейс веб-панели →",
+        };
+      } else if (mState.crm === "RetailCRM / каталог") {
+        rec = {
+          title: "Оформление заказа без дублей в RetailCRM",
+          desc: "Пересчёт корзины по API сайта на ходу, ссылка на оплату и возврат уже созданного заказа при повторе.",
+          href: "cases.html#experience-ecommerce",
+          linkText: "Смотреть кейс RetailCRM →",
+        };
+      }
+
+      if (mTitle) mTitle.textContent = rec.title;
+      if (mDesc) mDesc.textContent = rec.desc;
+      if (mCase) {
+        mCase.href = rec.href;
+        mCase.textContent = rec.linkText;
+      }
+      if (mTg) {
+        const msg = `Руслан, добрый день! Подобрал вводную на сайте: канал — ${mState.channel}, система — ${mState.crm}, задача — ${mState.goal}. Хочу обсудить внедрение.`;
+        mTg.href = `https://t.me/RuslanFZ?text=${encodeURIComponent(msg)}`;
+      }
+    };
+
+    matcherToggle.addEventListener("click", () => {
+      const opening = matcherEl.hidden;
+      matcherEl.hidden = !opening;
+      matcherToggle.setAttribute("aria-expanded", String(opening));
+      matcherToggle.textContent = opening ? "Свернуть подборщик ↑" : "Подобрать решение за 3 клика ↓";
+      computeCurtainLayout();
+    });
+
+    matcherEl.querySelectorAll("[data-match-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.dataset.matchGroup;
+        mState[group] = btn.dataset.val;
+        matcherEl.querySelectorAll(`[data-match-group="${group}"]`).forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        updateMatcher();
+      });
+    });
+
+    updateMatcher();
+  }
 })();

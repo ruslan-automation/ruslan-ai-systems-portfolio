@@ -7,18 +7,19 @@
   <meta content="RAG в Telegram Mini App: загрузка своего документа, поиск по содержимому и ответы с источниками. Задача, реализация и доступное демо." name="description"/>
   <meta content="#0a0e17" name="theme-color"/>
   <link href="https://ruslanzaynullin.ru/project-knowledge.html" rel="canonical"/>
-  <link href="assets/img/favicon-rz.svg?v=20261207c" rel="icon" type="image/svg+xml"/>
+  <meta content="https://ruslanzaynullin.ru/assets/img/portfolio-share.png?v=20261207d" property="og:image"/>
+  <link href="assets/img/favicon-rz.svg?v=20261207d" rel="icon" type="image/svg+xml"/>
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/ibm-plex-mono-cyrillic-500.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261207c" rel="stylesheet"/>
-  <link href="assets/css/neurofam-inner.css?v=20261207c" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261207d" rel="stylesheet"/>
+  <link href="assets/css/neurofam-inner.css?v=20261207d" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-  <script src="assets/js/demo-navigation.js?v=20261207c"></script>
-  <script defer src="assets/js/knowledge-film.js?v=20261207c"></script>
-  <script defer src="assets/js/portfolio.js?v=20261207c"></script>
-  <script defer src="assets/js/neurofam.js?v=20261207c"></script>
+  <script src="assets/js/demo-navigation.js?v=20261207d"></script>
+  <script defer src="assets/js/knowledge-film.js?v=20261207d"></script>
+  <script defer src="assets/js/portfolio.js?v=20261207d"></script>
+  <script defer src="assets/js/neurofam.js?v=20261207d"></script>
 </head>
 <body id="top" class="nf-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -67,7 +68,7 @@
         <a class="nf-back-pill" href="index.html#rag-workbench">← Все стенды и демо</a>
         <span class="nf-inner-eyebrow">Стенд 01 · Telegram Mini App · RAG</span>
         <h1 id="project-title">Ответы <span class="nf-accent">по документам</span></h1>
-        <p class="nf-inner-lead">Ассистент находит точную информацию в загруженном PDF-документе или регламенте и показывает дословные фрагменты источника для проверки.</p>
+        <p class="nf-inner-lead">Находит точную информацию в загруженном PDF и прикладывает дословную цитату из регламента. Если ответа в файле нет — честно передаёт вопрос менеджеру.</p>
       </div>
     </section>
 
@@ -85,48 +86,98 @@
         </div>
 
         <div class="nf-project-cta-bar">
-          <a class="nf-btn" href="https://t.me/Ragdemonstrationbot" rel="noopener noreferrer" target="_blank">Попробовать в Telegram ↗</a>
+          <a class="nf-btn" href="https://t.me/Ragdemonstrationbot" rel="noopener noreferrer" target="_blank">Загрузить свой PDF в Telegram ↗</a>
         </div>
 
-        <dl class="nf-facts-strip" data-reveal="">
-          <div class="nf-fact-card"><dt>Формат</dt><dd>Telegram Mini App</dd></div>
-          <div class="nf-fact-card"><dt>Технологии</dt><dd>Python · FastAPI · Qdrant · OpenAI API</dd></div>
-          <div class="nf-fact-card"><dt>Моя работа</dt><dd>Приложение и обработка документов</dd></div>
+        <!-- Open Hairline Spec Strip -->
+        <dl class="nf-spec-bar" data-reveal="">
+          <div class="nf-spec-item"><dt>Формат</dt><dd>Telegram Mini App</dd></div>
+          <div class="nf-spec-item"><dt>Технологии</dt><dd>Python · FastAPI · Qdrant · OpenAI API</dd></div>
+          <div class="nf-spec-item"><dt>Моя работа</dt><dd>Mini App, разбор PDF и сверка цитат</dd></div>
         </dl>
 
-        <div class="nf-detail-grid" data-reveal="">
-          <section class="nf-detail-card">
+        <!-- Live Interactive PDF Citation Sandbox -->
+        <section class="nf-sandbox" aria-label="Интерактивная проверка поиска по документу" data-reveal="">
+          <div class="nf-sandbox-head">
+            <div class="nf-sandbox-title">
+              <span class="dash-dot" aria-hidden="true"></span>
+              <strong>Проверьте механику в 1 клик</strong>
+            </div>
+            <span class="nf-sandbox-hint">Нажмите вопрос — справа подсветится точный пункт документа</span>
+          </div>
+          <div class="nf-sandbox-body">
+            <div class="nf-sb-controls">
+              <button type="button" class="nf-sb-choice" data-rag-q="sat" aria-pressed="true">
+                <span>Во сколько курьер привезёт заказ в субботу?</span>
+                <small>§ 1</small>
+              </button>
+              <button type="button" class="nf-sb-choice" data-rag-q="fri" aria-pressed="false">
+                <span>До какого часа пятницы нужно подтвердить?</span>
+                <small>§ 2</small>
+              </button>
+              <button type="button" class="nf-sb-choice" data-rag-q="sun" aria-pressed="false">
+                <span>А в воскресенье сможете доставить?</span>
+                <small>Нет в файле</small>
+              </button>
+
+              <div class="nf-sb-answer" id="rag-sb-answer" data-state="hit" aria-live="polite">
+                <span class="nf-sb-answer-tag" id="rag-sb-tag">Подтверждено регламентом · § 1</span>
+                <p id="rag-sb-text">В субботу курьерская доставка работает с 9:00 до 14:00 в пределах города.</p>
+                <span id="rag-sb-note">Точный ответ с дословной проверкой по тексту документа.</span>
+              </div>
+            </div>
+
+            <div class="nf-sb-doc">
+              <div class="nf-sb-doc-top">
+                <strong>Условия доставки и возврата.pdf</strong>
+                <span>3 пункта · Qdrant</span>
+              </div>
+              <div class="nf-sb-clause is-hit" data-rag-clause="sat">
+                <strong>§ 1 · График доставки</strong>
+                По будням курьер доставляет с 10:00 до 20:00. В субботу курьерская доставка работает с 9:00 до 14:00 в пределах города.
+              </div>
+              <div class="nf-sb-clause" data-rag-clause="fri">
+                <strong>§ 2 · Срок подтверждения</strong>
+                Заказы на субботу передаются на склад заранее и подтверждаются до пятницы, 16:00. Поздние заявки переносятся на понедельник.
+              </div>
+              <div class="nf-sb-clause" data-rag-clause="sun">
+                <strong>§ 3 · Воскресенье и исключения</strong>
+                Пункты выдачи работают по графику ТЦ. Курьерская доставка в воскресенье в регламенте не указана — вопрос переходит менеджеру.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Open Editorial Split (Zero heavy double boxes) -->
+        <div class="nf-editorial-split" data-reveal="">
+          <section class="nf-editorial-col">
             <h2>Задача</h2>
-            <p>Дать сотруднику или клиенту быстрый доступ к сведениям из инструкции или регламента. Он задаёт вопрос обычным языком и получает ответ со ссылками на конкретные пункты документа без додумывания условий.</p>
+            <p>Дать сотруднику или клиенту мгновенный ответ по внутреннему регламенту с дословной ссылкой на источник — без галлюцинаций и додумывания условий.</p>
           </section>
-          <section class="nf-detail-card">
+          <section class="nf-editorial-col">
             <h2>Что сделал</h2>
             <ul class="nf-case-bullets">
-              <li>Собрал Mini App с загрузкой своего документа и диалоговым окном.</li>
-              <li>Связал разбор файла, поиск подходящих блоков и строгую сверку цитат с исходным текстом.</li>
-              <li>Добавил вывод источников, изоляцию пользовательских файлов и ограничения демодоступа.</li>
+              <li><strong>Telegram Mini App:</strong> загрузка своего PDF до 5 МБ и диалог в одном окне.</li>
+              <li><strong>Проверка цитат:</strong> каждый фрагмент сверяется с исходным блоком документа до отправки.</li>
+              <li><strong>Изоляция данных:</strong> файлы каждого пользователя разделены, действуют лимиты демо.</li>
             </ul>
           </section>
         </div>
 
-        <section class="nf-detail-card" data-reveal="">
+        <!-- Open Horizontal Architectural Timeline -->
+        <section class="nf-timeline-wrap" data-reveal="">
           <h2>Как устроено</h2>
-          <ol class="nf-flow-grid">
-            <li><span class="nf-flow-num">01</span><strong>Документ</strong><span>Пользователь загружает свой файл в Mini App.</span></li>
-            <li><span class="nf-flow-num">02</span><strong>Индекс</strong><span>Текст разбивается на пронумерованные смысловые блоки.</span></li>
-            <li><span class="nf-flow-num">03</span><strong>Вопрос</strong><span>Система сопоставляет вопрос с полным контекстом и разделами.</span></li>
-            <li><span class="nf-flow-num">04</span><strong>Ответ</strong><span>Модель формирует ответ и прикладывает точные цитаты из текста.</span></li>
+          <ol class="nf-timeline">
+            <li><span class="nf-timeline-num">01</span><strong>Загрузка</strong><span>Файл попадает в Mini App.</span></li>
+            <li><span class="nf-timeline-num">02</span><strong>Разметка</strong><span>Текст делится на блоки-адреса.</span></li>
+            <li><span class="nf-timeline-num">03</span><strong>Поиск</strong><span>Вопрос сопоставляется с документом.</span></li>
+            <li><span class="nf-timeline-num">04</span><strong>Ответ + цитата</strong><span>Возвращается ответ и точный пункт.</span></li>
           </ol>
-        </section>
-
-        <section class="nf-detail-card" data-reveal="">
-          <h2>Что можно проверить</h2>
-          <p>Загрузить тестовую инструкцию или открытый регламент (до 5 МБ), задать как вопрос по содержанию, так и вопрос вне документа — и убедиться, что бот приводит точный пункт либо честно сообщает об отсутствии данных.</p>
         </section>
 
         <div class="nf-demo-note">
           <strong>О демо</strong>
-          <p>Доступен один документ до 5 МБ и 10 вопросов на посетителя. Приложение открывается напрямую в Telegram.</p>
+          <p>В Telegram-боте доступен 1 документ до 5 МБ и 10 вопросов — можно проверить как на своих регламентах, так и вопросами вне файла.</p>
         </div>
 
         <a class="nf-next-demo" href="project-dashboard.html">
@@ -192,5 +243,37 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const DATA = {
+        sat: { state: "hit", tag: "Подтверждено регламентом · § 1", text: "В субботу курьерская доставка работает с 9:00 до 14:00 в пределах города.", note: "Точный ответ с дословной проверкой по тексту документа.", clause: "sat", cls: "is-hit" },
+        fri: { state: "hit", tag: "Подтверждено регламентом · § 2", text: "Заказы на субботу нужно подтвердить до пятницы, 16:00 — более поздние переносятся на понедельник.", note: "Фрагмент из § 2 приложен для мгновенной проверки.", clause: "fri", cls: "is-hit" },
+        sun: { state: "miss", tag: "Нет в документе · Передача менеджеру", text: "Курьерская доставка в воскресенье в регламенте не указана — передаю вопрос менеджеру.", note: "Защита от выдумок: бот не придумывает несуществующий интервал.", clause: "sun", cls: "is-warn" }
+      };
+      const btns = document.querySelectorAll("[data-rag-q]");
+      const clauses = document.querySelectorAll("[data-rag-clause]");
+      const box = document.getElementById("rag-sb-answer");
+      const tag = document.getElementById("rag-sb-tag");
+      const text = document.getElementById("rag-sb-text");
+      const note = document.getElementById("rag-sb-note");
+
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = DATA[btn.dataset.ragQ];
+          if (!item) return;
+          btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          box.dataset.state = item.state;
+          tag.textContent = item.tag;
+          text.textContent = item.text;
+          note.textContent = item.note;
+          clauses.forEach((c) => {
+            c.classList.remove("is-hit", "is-warn");
+            if (c.dataset.ragClause === item.clause) c.classList.add(item.cls);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
