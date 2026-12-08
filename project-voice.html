@@ -12,8 +12,8 @@
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261207e" rel="stylesheet"/>
-  <link href="assets/css/neurofam-inner.css?v=20261207e" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261208a" rel="stylesheet"/>
+  <link href="assets/css/neurofam-inner.css?v=20261208a" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script src="assets/js/demo-navigation.js?v=20261207e"></script>
   <script defer src="assets/js/knowledge-film.js?v=20261207e"></script>
@@ -109,21 +109,21 @@
               <div class="nf-step-pills" role="group" aria-label="Этапы звонка">
                 <button type="button" class="nf-step-pill" data-v-step="1" aria-pressed="true">01 · Запрос</button>
                 <button type="button" class="nf-step-pill" data-v-step="2" aria-pressed="false">02 · Слоты</button>
-                <button type="button" class="nf-step-pill" data-v-step="3" aria-pressed="false">03 · Выбор 14:30</button>
+                <button type="button" class="nf-step-pill" data-v-step="3" aria-pressed="false">03 · Выбор 15:00</button>
                 <button type="button" class="nf-step-pill" data-v-step="4" aria-pressed="false">04 · Бронь</button>
               </div>
               <div class="nf-chat-list">
-                <div class="nf-turn is-active" data-v-turn="1"><small>Пациент · 0:02</small>Здравствуйте, можно записаться на завтра после обеда на профгигиену?</div>
-                <div class="nf-turn nf-turn--bot is-dim" data-v-turn="2"><small>Администратор · 0:06</small>Добрый день! На завтра свободны окна в 14:30 и 16:00. Какое время вам удобнее?</div>
-                <div class="nf-turn is-dim" data-v-turn="3"><small>Пациент · 0:11</small>Давайте на 14:30, меня зовут Алексей.</div>
-                <div class="nf-turn nf-turn--bot is-dim" data-v-turn="4"><small>Администратор · 0:16</small>Записала вас на завтра в 14:30 на комплексную гигиену. Подтверждение уже в карточке визита.</div>
+                <div class="nf-turn is-active" data-v-turn="1"><small>Пациент · 0:02</small>Здравствуйте, хочу записаться на первичную консультацию завтра после обеда.</div>
+                <div class="nf-turn nf-turn--bot is-dim" data-v-turn="2"><small>Администратор · 0:06</small>Добрый день! На завтра свободны окна в 14:30 и 15:00. Какое время вам удобнее?</div>
+                <div class="nf-turn is-dim" data-v-turn="3"><small>Пациент · 0:11</small>Давайте на 15:00, меня зовут Алексей.</div>
+                <div class="nf-turn nf-turn--bot is-dim" data-v-turn="4"><small>Администратор · 0:16</small>Записала вас на завтра в 15:00 на первичную консультацию. Подтверждение уже в карточке визита.</div>
               </div>
             </div>
 
             <div class="nf-result-card" aria-live="polite">
               <h3>Создаваемая запись клиники</h3>
               <dl class="nf-result-dl">
-                <div id="v-row-service" class="is-updated"><dt>Услуга</dt><dd id="v-val-service">Профессиональная гигиена</dd></div>
+                <div id="v-row-service" class="is-updated"><dt>Услуга</dt><dd id="v-val-service">Первичная консультация</dd></div>
                 <div id="v-row-slot"><dt>Дата и время</dt><dd id="v-val-slot">Запрос слотов…</dd></div>
                 <div id="v-row-client"><dt>Пациент</dt><dd id="v-val-client">—</dd></div>
                 <div id="v-row-status"><dt>Статус</dt><dd id="v-val-status">Идёт диалог</dd></div>
@@ -231,9 +231,9 @@
     (() => {
       const DATA = {
         "1": { slot: "Запрос слотов…", client: "—", status: "Идёт диалог", updated: ["service"], log: "Этап 1/4 · Определена услуга и желаемый день" },
-        "2": { slot: "Доступны: 14:30 и 16:00", client: "—", status: "Ожидает выбора", updated: ["slot"], log: "Этап 2/4 · Сервер вернул 2 свободных окна" },
-        "3": { slot: "Завтра · 14:30", client: "Алексей (тестовая запись)", status: "Создание брони…", updated: ["slot", "client"], log: "Этап 3/4 · Зафиксированы слот 14:30 и имя пациента" },
-        "4": { slot: "Завтра · 14:30", client: "Алексей (тестовая запись)", status: "Подтверждено на сервере", updated: ["status"], log: "Этап 4/4 · Бронь сохранена и показана в карточке визита" }
+        "2": { slot: "Доступны: 14:30 и 15:00", client: "—", status: "Ожидает выбора", updated: ["slot"], log: "Этап 2/4 · Сервер вернул 2 свободных окна" },
+        "3": { slot: "Завтра · 15:00", client: "Алексей (тестовая запись)", status: "Создание брони…", updated: ["slot", "client"], log: "Этап 3/4 · Зафиксированы слот 15:00 и имя пациента" },
+        "4": { slot: "Завтра · 15:00", client: "Алексей (тестовая запись)", status: "Подтверждено на сервере", updated: ["status"], log: "Этап 4/4 · Бронь сохранена и показана в карточке визита" }
       };
       const pills = document.querySelectorAll("[data-v-step]");
       const turns = document.querySelectorAll("[data-v-turn]");

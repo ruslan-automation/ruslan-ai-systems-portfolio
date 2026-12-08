@@ -65,17 +65,7 @@
   const dialog = document.querySelector("#film-dialog");
   const fullFilm = document.querySelector("#full-film");
   const filmOpen = document.querySelector(".film-open");
-  const dealDialog = document.querySelector("#deal-dialog");
-  const dealOpen = document.querySelector(".deal-open");
   const chapterList = document.querySelector(".film-chapters");
-  const chapterNote = document.querySelector("#film-chapter-note");
-
-  const chapterNotes = {
-    request: "Клиент пишет модель и память в Telegram — ассистент уточняет только город.",
-    catalog: "Сверка с каталогом: проверены наличие и цена именно выбранной комплектации.",
-    deal: "Цвет, память и город сохраняются в полях карточки сделки Битрикс24.",
-    handoff: "Менеджер принимает диалог с готовым контекстом, а автоответы ставятся на паузу.",
-  };
 
   const chapters = Array.from(chapterList.querySelectorAll("button"), (button) => ({
     button,
@@ -117,10 +107,6 @@
       button.style.setProperty("--chapter-progress", progress);
       if (time >= start && (!next || time < end)) {
         button.setAttribute("aria-current", "step");
-        const nextText = chapterNotes[button.dataset.chapter];
-        if (chapterNote && nextText && chapterNote.textContent !== nextText) {
-          chapterNote.textContent = nextText;
-        }
       } else {
         button.removeAttribute("aria-current");
       }
@@ -204,7 +190,7 @@
   });
 
   const reconcilePlayback = () => {
-    if (document.hidden || !inView || covered || dialog?.open || dealDialog?.open) video.pause();
+    if (document.hidden || !inView || covered || dialog?.open) video.pause();
     else if (!userPaused && (explicitPlayback || (!motion.matches && !navigator.connection?.saveData))) {
       playInline();
     }
@@ -230,33 +216,6 @@
       video.pause();
     } else reconcilePlayback();
   });
-
-  if (dealOpen && typeof dealDialog?.showModal === "function") {
-    dealOpen.setAttribute("aria-haspopup", "dialog");
-    dealOpen.addEventListener("click", (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      dealDialog.showModal();
-      document.body.classList.add("modal-open");
-      video.pause();
-      const dealChapter = chapters.find(({ button }) => button.dataset.chapter === "deal");
-      if (dealChapter) seekInline(dealChapter.still);
-    });
-    dealDialog.addEventListener("click", (event) => {
-      const box = dealDialog.getBoundingClientRect();
-      if (
-        event.target === dealDialog &&
-        (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)
-      ) {
-        dealDialog.close();
-      }
-    });
-    dealDialog.addEventListener("close", () => {
-      document.body.classList.remove("modal-open");
-      dealOpen.focus({ preventScroll: true });
-      reconcilePlayback();
-    });
-  }
 
   filmOpen.addEventListener("click", () => {
     playingOnOpen = !video.paused;

@@ -16,8 +16,8 @@
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261207e" rel="stylesheet"/>
-  <link href="assets/css/neurofam-inner.css?v=20261207e" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261208a" rel="stylesheet"/>
+  <link href="assets/css/neurofam-inner.css?v=20261208a" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script src="assets/js/demo-navigation.js?v=20261207e"></script>
   <script defer src="assets/js/portfolio.js?v=20261207e"></script>
@@ -125,10 +125,10 @@
           <div class="dash-body">
             <div class="dash-list-pane">
               <div class="dash-tabs" role="group" aria-label="Фильтр обращений">
-                <button type="button" class="dash-tab" data-tab="all" aria-pressed="true">Все примеры</button>
-                <button type="button" class="dash-tab" data-tab="bot" aria-pressed="false">Записал бот</button>
-                <button type="button" class="dash-tab" data-tab="admin" aria-pressed="false">После передачи</button>
-                <button type="button" class="dash-tab" data-tab="wait" aria-pressed="false">Нужен ответ</button>
+                <button type="button" class="dash-tab" data-tab="all" aria-pressed="true">Все примеры <span class="dash-tab-count" data-tab-count="all">9</span></button>
+                <button type="button" class="dash-tab" data-tab="bot" aria-pressed="false">Записал бот <span class="dash-tab-count" data-tab-count="bot">3</span></button>
+                <button type="button" class="dash-tab" data-tab="admin" aria-pressed="false">После передачи <span class="dash-tab-count" data-tab-count="admin">3</span></button>
+                <button type="button" class="dash-tab" data-tab="wait" aria-pressed="false">Нужен ответ <span class="dash-tab-count" data-tab-count="wait">3</span></button>
               </div>
               <ul id="dash-rows" class="dash-rows"></ul>
             </div>
@@ -241,7 +241,6 @@
           id: "d1", branch: "center", branchName: "Москва · Центр", period: "7", kind: "bot",
           pill: "Записал бот · Визит состоялся", pillClass: "dash-pill--bot",
           client: "Клиент +7 ••• •••-42-18", service: "Комплексный уход (2 услуги одним визитом)",
-          summary: "Свободное окно найдено в YCLIENTS · Чт, 18:30",
           messages: [
             ["client", "Клиент", "Здравствуйте! Можно в четверг вечером в филиал в Центре к любому свободному мастеру на уход и коррекцию?"],
             ["bot", "ИИ-ассистент", "Проверил расписание филиала «Москва · Центр»: на четверг свободно окно 18:30–20:00 у мастера Елены (обе услуги подряд, 4 900 ₽). Записать вас?"],
@@ -253,11 +252,10 @@
         {
           id: "d2", branch: "center", branchName: "Москва · Центр", period: "7", kind: "wait",
           pill: "Нужен ответ администратора", pillClass: "dash-pill--wait",
-          client: "Клиент +7 ••• •••-19-04", service: "Индивидуальный эскиз · Нужна оценка по фото",
-          summary: "Передано администратору 24 мин назад · Ответа сотрудника пока нет",
+          client: "Клиент +7 ••• •••-19-04", service: "Сложное окрашивание · Нужна оценка по фото",
           messages: [
-            ["client", "Клиент", "Добрый день, прикрепляю фото — сможете перекрыть старую работу за один сеанс?"],
-            ["bot", "ИИ-ассистент", "Чтобы точно оценить объём и время сеанса по фотографии, передаю диалог старшему администратору филиала «Москва · Центр». Он ответит в этом чате."]
+            ["client", "Клиент", "Добрый день, прикрепляю фото волос — сможете вывести в такой холодный оттенок за один визит?"],
+            ["bot", "ИИ-ассистент", "Чтобы точно оценить объём работы и время мастера по фотографии, передаю диалог старшему администратору филиала «Москва · Центр». Он ответит в этом чате."]
           ],
           system: "Автоответы поставлены на паузу. В amoCRM создана задача и передано вложение, но исходящее сообщение сотрудника ещё не зафиксировано — строка выведена в список «Нужен ответ»."
         },
@@ -265,21 +263,19 @@
           id: "d3", branch: "south", branchName: "Москва · Юг", period: "7", kind: "admin",
           pill: "Запись после передачи", pillClass: "dash-pill--admin",
           client: "Клиент +7 ••• •••-77-51", service: "Перенос существующей записи на выходной",
-          summary: "Бот нашёл бронь по телефону → Администратор согласовал субботу, 12:00",
           messages: [
-            ["client", "Клиент", "Не успеваю сегодня к 17:00 на Южную, можно перенести на субботу утром?"],
+            ["client", "Клиент", "Не успеваю сегодня к 17:00 в филиал на Южной, можно перенести на субботу утром?"],
             ["bot", "ИИ-ассистент", "Нашёл вашу запись на сегодня в 17:00 (Москва · Юг). На субботу у вашего мастера плотная запись — подключил администратора, чтобы подобрать ближайшее окно."],
             ["admin", "Администратор", "Здравствуйте! Освободилось окно в субботу на 12:00 у того же мастера, перенесла вашу запись."]
           ],
           system: "После ответа администратора бот оставался на паузе и не перебивал диалог. Перенесённая запись в YCLIENTS привязана к той же сделке amoCRM."
         },
         {
-          id: "d4", branch: "spb", branchName: "Санкт-Петербург", period: "30", kind: "bot",
+          id: "d4", branch: "spb", branchName: "Санкт-Петербург", period: "7", kind: "bot",
           pill: "Записал бот · Ожидает визита", pillClass: "dash-pill--bot",
-          client: "Клиент +7 ••• •••-63-89", service: "Первичная консультация и подбор процедуры",
-          summary: "Запись оформлена в YCLIENTS на ближайший вторник, 15:00",
+          client: "Клиент +7 ••• •••-63-89", service: "Первичная консультация и подбор ухода",
           messages: [
-            ["client", "Клиент", "В Петербурге на следующей неделе во вторник днём есть место на консультацию?"],
+            ["client", "Клиент", "В Петербурге на этой неделе во вторник днём есть место на консультацию?"],
             ["bot", "ИИ-ассистент", "В филиале «Санкт-Петербург» во вторник доступны окна 14:00 и 15:00 (первичная консультация, 30 минут). Какое время закрепить?"],
             ["client", "Клиент", "Давайте на 15:00."],
             ["bot", "ИИ-ассистент", "Записал вас на вторник в 15:00. Адрес филиала и памятку отправил выше."]
@@ -289,10 +285,9 @@
         {
           id: "d5", branch: "south", branchName: "Москва · Юг", period: "30", kind: "wait",
           pill: "Нужен ответ администратора", pillClass: "dash-pill--wait",
-          client: "Клиент +7 ••• •••-08-35", service: "Запрос подарочного сертификата на нестандартную сумму",
-          summary: "Передано сотруднику · Требуется ручное выставление счёта",
+          client: "Клиент +7 ••• •••-08-35", service: "Корпоративные сертификаты по счёту от юрлица",
           messages: [
-            ["client", "Клиент", "Хочу оформить корпоративный сертификат сразу на 4 человек от юрлица, это возможно?"],
+            ["client", "Клиент", "Хочу оформить подарочные сертификаты сразу на 4 человек от юрлица, это возможно?"],
             ["bot", "ИИ-ассистент", "Оформление по счёту для юрлица ведёт управляющий филиалом. Передал ваш запрос и контакт — коллега напишет сюда с реквизитами."]
           ],
           system: "Исключён ложный зачёт: сам факт перевода сделки в amoCRM не считается ответом клиенту, пока сотрудник не напишет в чат."
@@ -301,13 +296,45 @@
           id: "d6", branch: "spb", branchName: "Санкт-Петербург", period: "30", kind: "admin",
           pill: "Запись после передачи · Визит состоялся", pillClass: "dash-pill--admin",
           client: "Клиент +7 ••• •••-91-26", service: "Подбор мастера под чувствительную кожу",
-          summary: "Бот собрал вводные → Администратор записал к профильному специалисту",
           messages: [
             ["client", "Клиент", "У меня сильная аллергия на часть составов, нужен мастер с гипоаллергенной линейкой."],
             ["bot", "ИИ-ассистент", "Зафиксировал пометку об аллергии и филиал в Санкт-Петербурге. Передаю диалог администратору для точной проверки состава у мастера."],
             ["admin", "Администратор", "Проверила с технологом — подойдёт состав у мастера Анны, записала вас на пятницу в 16:00."]
           ],
           system: "Дашборд связывает первичную квалификацию бота и итоговый визит в YCLIENTS, показывая вклад связки «ассистент + администратор»."
+        },
+        {
+          id: "d7", branch: "spb", branchName: "Санкт-Петербург", period: "30", kind: "wait",
+          pill: "Нужен ответ администратора", pillClass: "dash-pill--wait",
+          client: "Клиент +7 ••• •••-54-12", service: "Свадебный образ с ранним выездом мастера",
+          messages: [
+            ["client", "Клиент", "Подскажите, делаете ли выездной макияж и укладку в субботу к 7:00 утра в центре Петербурга?"],
+            ["bot", "ИИ-ассистент", "Выездные сборы с ранним стартом согласует управляющий филиала «Санкт-Петербург». Передал ваш запрос — администратор уточнит свободного мастера и стоимость."]
+          ],
+          system: "В amoCRM создана задача с пометкой «ранний выезд», автоответы поставлены на паузу. Исходящего сообщения администратора пока нет — диалог на контроле."
+        },
+        {
+          id: "d8", branch: "center", branchName: "Москва · Центр", period: "30", kind: "admin",
+          pill: "Запись после передачи · Визит состоялся", pillClass: "dash-pill--admin",
+          client: "Клиент +7 ••• •••-31-07", service: "Повторная коррекция у своего мастера в лист ожидания",
+          messages: [
+            ["client", "Клиент", "Хочу попасть именно к Ольге на коррекцию до конца недели, но на сайте все окна заняты."],
+            ["bot", "ИИ-ассистент", "У мастера Ольги в «Москва · Центр» ближайшие открытые слоты на следующей неделе. Передал запрос администратору — если освободится окно, вас сразу запишут."],
+            ["admin", "Администратор", "Добрый день! Клиент перенёс визит — появилось окно в пятницу в 13:00 у Ольги, закрепила за вами."]
+          ],
+          system: "Сверка объединила исходный запрос в боте и запись администратора из листа ожидания в YCLIENTS без создания второй сделки."
+        },
+        {
+          id: "d9", branch: "south", branchName: "Москва · Юг", period: "30", kind: "bot",
+          pill: "Записал бот · Визит состоялся", pillClass: "dash-pill--bot",
+          client: "Клиент +7 ••• •••-68-40", service: "Экспресс-уход на вечер буднего дня",
+          messages: [
+            ["client", "Клиент", "Можно записаться завтра после работы в «Москва · Юг» на экспресс-уход, часов в 19:30?"],
+            ["bot", "ИИ-ассистент", "На завтра в «Москва · Юг» свободно окно в 19:30 у мастера Марины (45 минут, 2 800 ₽). Подтвердить запись?"],
+            ["client", "Клиент", "Да, записывайте!"],
+            ["bot", "ИИ-ассистент", "Готово, записал вас на завтра в 19:30. Напоминание придёт за два часа до визита."]
+          ],
+          system: "YCLIENTS: оформлен визит #85104 напрямую через бота. Посещение закрыто кассой и зачтено в «Состоявшиеся визиты»."
         }
       ];
 
@@ -321,6 +348,24 @@
       const rowsEl = document.getElementById("dash-rows");
       const insEl = document.getElementById("dash-inspector");
 
+      function setBranch(branch) {
+        state.branch = branch;
+        document.querySelectorAll("[data-branch]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.branch === branch)));
+        render();
+      }
+
+      function setPeriod(period) {
+        state.period = period;
+        document.querySelectorAll("[data-period]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.period === period)));
+        render();
+      }
+
+      function setTab(tab) {
+        state.tab = tab;
+        document.querySelectorAll("[data-tab]").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.tab === tab)));
+        render();
+      }
+
       function render() {
         const [dialogs, bot, admin, visits, wait] = STATS[state.branch][state.period];
         document.getElementById("kpi-dialogs").textContent = dialogs;
@@ -329,17 +374,54 @@
         document.getElementById("kpi-visits").textContent = visits;
         document.getElementById("kpi-unanswered").textContent = wait;
 
-        const filtered = ITEMS.filter(item => {
+        const scopeItems = ITEMS.filter(item => {
           if (state.branch !== "all" && item.branch !== state.branch) return false;
           if (state.period === "7" && item.period !== "7") return false;
-          if (state.tab !== "all" && item.kind !== state.tab) return false;
           return true;
         });
 
-        const current = filtered.find(i => i.id === state.selectedId) || filtered[0] || ITEMS[0];
+        const counts = {
+          all: scopeItems.length,
+          bot: scopeItems.filter(i => i.kind === "bot").length,
+          admin: scopeItems.filter(i => i.kind === "admin").length,
+          wait: scopeItems.filter(i => i.kind === "wait").length
+        };
+        Object.entries(counts).forEach(([k, val]) => {
+          const el = document.querySelector(`[data-tab-count="${k}"]`);
+          if (el) el.textContent = val;
+        });
+
+        const filtered = state.tab === "all" ? scopeItems : scopeItems.filter(i => i.kind === state.tab);
+
+        if (!filtered.length) {
+          const isCleanWait = state.tab === "wait" && wait === 0;
+          const emptyMsg = isCleanWait
+            ? "За выбранные 7 дней в этом филиале нет зависших диалогов без ответа — все обращения уже взяты в работу."
+            : "В коротком 7-дневном срезе этого филиала показаны примеры других статусов. Переключите период на 30 дней или откройте «Все примеры».";
+          const actionLabel = state.period === "7" ? "Показать срез за 30 дней" : "Показать все примеры";
+          const actionType = state.period === "7" ? "period30" : "tabAll";
+
+          rowsEl.innerHTML = `<li class="dash-empty">
+            <span>${emptyMsg}</span>
+            <button type="button" class="dash-empty-btn" data-empty-action="${actionType}">${actionLabel}</button>
+          </li>`;
+
+          insEl.innerHTML = isCleanWait
+            ? `<div class="dash-ins-empty">
+                <strong>Очередь «Нужен ответ» пуста</strong>
+                <p>За последние 7 дней в выбранном филиале сотрудники ответили на все переданные ботом диалоги. Переключите период на «30 дней», чтобы посмотреть примеры контроля зависших обращений.</p>
+              </div>`
+            : `<div class="dash-ins-empty dash-ins-empty--info">
+                <strong>Выберите другой период или вкладку</strong>
+                <p>В демонстрационной выборке за 7 дней по этому филиалу нет отдельной карточки с таким статусом — за 30 дней доступны все три статуса по каждому филиалу.</p>
+              </div>`;
+          return;
+        }
+
+        const current = filtered.find(i => i.id === state.selectedId) || filtered[0];
         state.selectedId = current.id;
 
-        rowsEl.innerHTML = filtered.length ? filtered.map(item => `
+        rowsEl.innerHTML = filtered.map(item => `
           <li><button type="button" class="dash-row" data-id="${item.id}" aria-current="${item.id === current.id}">
             <span class="dash-row-main">
               <span class="dash-row-title">${item.service}</span>
@@ -347,7 +429,7 @@
             </span>
             <span class="dash-pill ${item.pillClass}">${SHORT_PILL[item.kind]}</span>
           </button></li>
-        `).join("") : `<li style="padding:26px 22px;color:#c7daf8;font-size:14.5px;line-height:1.55;">За выбранные 7 дней в этом филиале нет зависших обращений без ответа. Переключите период на «30 дней» или вкладку «Все примеры».</li>`;
+        `).join("");
 
         insEl.innerHTML = `
           <div class="dash-ins-head">
@@ -372,26 +454,12 @@
       }
 
       document.querySelectorAll("[data-branch]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.branch = btn.dataset.branch;
-          document.querySelectorAll("[data-branch]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-          render();
-        });
+        btn.addEventListener("click", () => setBranch(btn.dataset.branch));
       });
 
       document.querySelectorAll("[data-period]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.period = btn.dataset.period;
-          document.querySelectorAll("[data-period]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
-          render();
-        });
+        btn.addEventListener("click", () => setPeriod(btn.dataset.period));
       });
-
-      function setTab(tab) {
-        state.tab = tab;
-        document.querySelectorAll("[data-tab]").forEach(t => t.setAttribute("aria-pressed", String(t.dataset.tab === tab)));
-        render();
-      }
 
       document.querySelectorAll("[data-tab]").forEach(tab => {
         tab.addEventListener("click", () => setTab(tab.dataset.tab));
@@ -400,6 +468,12 @@
       document.getElementById("kpi-unanswered-btn").addEventListener("click", () => setTab("wait"));
 
       rowsEl.addEventListener("click", e => {
+        const resetBtn = e.target.closest("[data-empty-action]");
+        if (resetBtn) {
+          if (resetBtn.dataset.emptyAction === "period30") setPeriod("30");
+          else setTab("all");
+          return;
+        }
         const btn = e.target.closest("[data-id]");
         if (!btn) return;
         state.selectedId = btn.dataset.id;
