@@ -830,7 +830,7 @@ img, video, svg {
    SECTION 01: ASYMMETRIC BENTO 3 + 2 (Restrained Luxury + Concrete Metrics)
    ========================================================= */
 .nf-directions {
-  padding: clamp(88px, 9vw, 136px) 0 clamp(128px, 13vw, 184px);
+  padding: clamp(112px, 11.5vw, 176px) 0 clamp(156px, 15.5vw, 224px);
 }
 
 .nf-bento-stage {
@@ -843,7 +843,7 @@ img, video, svg {
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px 36px;
-  margin-bottom: clamp(44px, 5vw, 68px);
+  margin-bottom: clamp(52px, 6vw, 82px);
 }
 
 .nf-anchor-link {
@@ -867,7 +867,7 @@ img, video, svg {
 .nf-bento {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 28px;
 }
 
 .nf-bento-card {
@@ -1042,7 +1042,7 @@ img, video, svg {
    LAYER 2: COOL STONE OVERLAPPING SHEET — SECTION 02 AIRY CASES
    ========================================================= */
 .nf-cases {
-  padding: clamp(104px, 11vw, 156px) 0 clamp(120px, 12vw, 176px);
+  padding: clamp(124px, 13vw, 192px) 0 clamp(152px, 15vw, 220px);
 }
 
 .nf-cases .nf-anchor-link {
@@ -1202,7 +1202,7 @@ img, video, svg {
 
 .nf-case-stack {
   display: grid;
-  gap: 26px;
+  gap: 34px;
 }
 
 .nf-case-card {
@@ -1332,7 +1332,7 @@ img, video, svg {
 }
 
 .nf-catalog-sheet {
-  padding: clamp(96px, 10vw, 144px) 0 clamp(128px, 13vw, 176px);
+  padding: clamp(124px, 13vw, 192px) 0 clamp(160px, 16vw, 228px);
 }
 
 .nf-floating-ivory {
@@ -1866,7 +1866,7 @@ img, video, svg {
    LAYER 5: CINEMATIC EXPANDING ABOUT CARD + PROCESS + FAQ + FOOTER
    ========================================================= */
 .nf-about {
-  padding: clamp(88px, 9vw, 136px) 0 clamp(88px, 9vw, 128px);
+  padding: clamp(118px, 12.5vw, 184px) 0 clamp(116px, 12vw, 176px);
 }
 
 .nf-about-cinema {
@@ -1965,10 +1965,10 @@ img, video, svg {
 }
 
 .nf-stack-grid {
-  margin-top: 32px;
+  margin-top: clamp(48px, 5.2vw, 76px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 26px;
 }
 
 .nf-stack-col {
@@ -1996,8 +1996,8 @@ img, video, svg {
 }
 
 .nf-process-wrap {
-  margin-top: clamp(64px, 7vw, 96px);
-  padding-top: clamp(44px, 5vw, 60px);
+  margin-top: clamp(92px, 10vw, 144px);
+  padding-top: clamp(76px, 8.2vw, 120px);
   border-top: 1px solid var(--nf-line-dark);
 }
 
@@ -2047,7 +2047,7 @@ img, video, svg {
 
 /* Section 06: FAQ */
 .nf-faq {
-  padding: clamp(88px, 9vw, 132px) 0 clamp(104px, 10vw, 148px);
+  padding: clamp(116px, 12.2vw, 176px) 0 clamp(132px, 13.5vw, 196px);
   border-top: 1px solid var(--nf-line-dark);
 }
 
@@ -2121,7 +2121,7 @@ img, video, svg {
   position: relative;
   z-index: 7;
   overflow: hidden;
-  padding: clamp(92px, 10vw, 136px) 0 44px;
+  padding: clamp(112px, 12vw, 168px) 0 56px;
   border-top: 1px solid var(--nf-line-dark);
   background:
     radial-gradient(680px 380px at 80% 0%, rgba(37, 99, 235, 0.24), transparent 68%),
@@ -2134,7 +2134,7 @@ img, video, svg {
   align-items: flex-end;
   justify-content: space-between;
   gap: 28px 48px;
-  padding-bottom: clamp(56px, 6.5vw, 88px);
+  padding-bottom: clamp(68px, 7.5vw, 104px);
   border-bottom: 1px solid var(--nf-line-dark);
 }
 
