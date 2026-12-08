@@ -1,7 +1,7 @@
 (() => {
   const cards = {
     "project-dashboard.html": "dashboard",
-    "project-knowledge.html": "knowledge",
+    "project-knowledge.html": "rag-row",
     "project-consultant.html": "consultant",
     "project-questionnaire.html": "quiz",
     "project-voice.html": "voice",
@@ -35,7 +35,7 @@
     if (!link || link.origin !== location.origin || link.target || event.defaultPrevented ||
         event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const targetPage = pageName(link.href);
-    if (gallery && cards[targetPage] && (link.closest("#works") || link.closest("#experience"))) {
+    if (gallery && cards[targetPage] && (link.closest("#works") || link.closest("#experience") || link.closest("#directions"))) {
       saveScroll(scrollY);
     } else if (cards[here] && link.hash === "#" + cards[here] && targetPage === "index.html") {
       const previous = window.navigation?.entries?.()[window.navigation.currentEntry.index - 1];

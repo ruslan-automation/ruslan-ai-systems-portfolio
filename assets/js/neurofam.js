@@ -219,7 +219,7 @@
       const travel = Math.max(1, maskTrack.offsetHeight - vh);
       const raw = clamp(-rect.top / travel, 0, 1);
 
-      const zoomP = clamp(raw / 0.6, 0, 1);
+      const zoomP = clamp(raw / 0.42, 0, 1);
       const scale = 1 + Math.pow(zoomP, 2.2) * 14;
       const scaleTf = `scale(${scale.toFixed(3)})`;
       maskGroup.style.transform = scaleTf;
@@ -229,7 +229,7 @@
         portalRing.style.opacity = clamp(1 - zoomP * 2.1, 0, 1).toFixed(3);
       }
 
-      const textP = clamp((raw - 0.44) / 0.34, 0, 1);
+      const textP = clamp((raw - 0.18) / 0.28, 0, 1);
       portalRevealP = textP;
       maskSticky.style.setProperty("--mask-text-opacity", textP.toFixed(3));
       maskSticky.style.setProperty("--mask-text-y", `${((1 - textP) * 26).toFixed(1)}px`);
@@ -616,11 +616,14 @@
     });
   });
 
-  /* 7. Catalog 5-Stand Live Hover/Focus Preview (Homepage Section 04) */
+  /* 7. Catalog 5-Stand Live Hover/Focus Preview (Homepage Section 03) */
+  const previewFrame = document.getElementById("nf-cat-preview-frame");
   const previewImg = document.getElementById("nf-cat-preview-img");
   const previewTag = document.getElementById("nf-cat-preview-tag");
   const previewTitle = document.getElementById("nf-cat-preview-title");
   const previewDesc = document.getElementById("nf-cat-preview-desc");
+  const previewOpen = document.getElementById("nf-cat-preview-open");
+  const previewBot = document.getElementById("nf-cat-preview-bot");
   const catalogRows = [...document.querySelectorAll("#nf-catalog-list .nf-demo-row[data-preview-img]")];
   if (previewImg && catalogRows.length) {
     const setPreview = (row) => {
@@ -633,6 +636,22 @@
       if (previewTag) previewTag.textContent = row.dataset.previewTag || "";
       if (previewTitle) previewTitle.textContent = row.dataset.previewTitle || "";
       if (previewDesc) previewDesc.textContent = row.dataset.previewDesc || "";
+      const rowHref = row.getAttribute("href") || "project-knowledge.html";
+      if (previewFrame) previewFrame.setAttribute("href", rowHref);
+      if (previewOpen) {
+        previewOpen.setAttribute("href", rowHref);
+        previewOpen.textContent = row.dataset.previewCta || "Открыть стенд →";
+      }
+      if (previewBot) {
+        const botUrl = row.dataset.previewBot || "";
+        if (botUrl) {
+          previewBot.hidden = false;
+          previewBot.setAttribute("href", botUrl);
+          previewBot.textContent = row.dataset.previewBotLabel || "Бот в Telegram ↗";
+        } else {
+          previewBot.hidden = true;
+        }
+      }
     };
     catalogRows.forEach((row) => {
       row.addEventListener("mouseenter", () => setPreview(row));
@@ -730,5 +749,40 @@
     });
 
     updateMatcher();
+  }
+
+  /* 9. Smooth Ambient Cobalt Cursor Halo (Desktop fine pointer only) */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion.matches) {
+    const halo = document.createElement("div");
+    halo.className = "nf-cursor-halo";
+    halo.setAttribute("aria-hidden", "true");
+    document.body.appendChild(halo);
+
+    let hx = -200;
+    let hy = -200;
+    let haloRaf = null;
+
+    const flushHalo = () => {
+      haloRaf = null;
+      halo.style.transform = `translate3d(${hx}px, ${hy}px, 0)`;
+    };
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        hx = e.clientX;
+        hy = e.clientY;
+        halo.classList.add("is-active");
+        const interactive = Boolean(e.target && e.target.closest("a, button, summary, [role='button']"));
+        halo.classList.toggle("is-hover", interactive);
+        if (!haloRaf) haloRaf = requestAnimationFrame(flushHalo);
+      },
+      { passive: true },
+    );
+
+    document.addEventListener("mouseleave", () => {
+      halo.classList.remove("is-active");
+    });
   }
 })();

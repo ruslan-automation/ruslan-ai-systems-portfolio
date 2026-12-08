@@ -13,7 +13,7 @@
 ## Основной стек и системы
 - CRM и системы записи: Битрикс24, amoCRM, RetailCRM, YCLIENTS, «Мой Класс», AlfaCRM
 - Автоматизация и разработка: REST API, вебхуки, JSON, n8n, Python, FastAPI, Google Apps Script
-- ИИ и поиск по документам: LLM, RAG, Qdrant, Whisper, ElevenLabs, Claude Code, Codex
+- ИИ и поиск по документам: OpenAI API, LLM, RAG, Qdrant, Whisper, ElevenLabs, Claude Code, Codex
 - Каналы и инфраструктура: Telegram Bot API, Mini Apps, Wazzup, WaHelp, MAX, Авито, Git, Docker, Linux VPS
 
 ## Ключевые коммерческие кейсы

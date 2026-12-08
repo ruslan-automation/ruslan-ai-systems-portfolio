@@ -120,6 +120,65 @@ body.nf-page {
   overflow-x: clip;
 }
 
+/* Signature Obsidian Arrow Cursor + Soft Cobalt Halo (Desktop fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body.nf-page {
+    cursor: url("../img/cursor-arrow.svg") 6 4, auto;
+  }
+
+  a,
+  button,
+  summary,
+  [role="button"],
+  .nf-bento-card,
+  .nf-demo-row,
+  .film-chapters button {
+    cursor: url("../img/cursor-pointer.svg") 6 4, pointer;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
+.nf-cursor-halo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.24) 0%, rgba(59, 130, 246, 0.11) 44%, rgba(37, 99, 235, 0) 72%);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.22s ease, width 0.22s ease, height 0.22s ease, margin 0.22s ease;
+}
+
+.nf-cursor-halo.is-active {
+  opacity: 1;
+}
+
+.nf-cursor-halo.is-hover {
+  width: 92px;
+  height: 92px;
+  margin-left: -46px;
+  margin-top: -46px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.32) 0%, rgba(59, 130, 246, 0.15) 46%, rgba(37, 99, 235, 0) 74%);
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .nf-cursor-halo {
+    display: none !important;
+  }
+}
+
 h1, h2, h3, h4, p, figure, ul, ol, dl {
   margin: 0;
 }
@@ -1637,6 +1696,7 @@ img, video, svg {
 }
 
 .nf-preview-frame {
+  display: block;
   position: relative;
   aspect-ratio: 16 / 9;
   border-radius: 16px 6px 16px 6px;
@@ -1658,7 +1718,7 @@ img, video, svg {
 
 .nf-preview-meta {
   display: grid;
-  gap: 7px;
+  gap: 8px;
   padding: 0 4px 6px;
 }
 
@@ -1686,12 +1746,31 @@ img, video, svg {
   color: var(--nf-light-body);
 }
 
+.nf-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 8px;
+}
+
+.nf-btn--sm {
+  min-height: 40px;
+  padding: 9px 18px;
+  font-size: 13.5px;
+}
+
+.nf-preview-ext {
+  min-height: 36px;
+  font-size: 13.5px;
+}
+
 /* =========================================================
-   SECTION 05: CONCENTRIC GEOMETRIC PORTAL OVER 3D COBALT DATA FLOWS
+   SECTION 04: CONCENTRIC GEOMETRIC PORTAL OVER 3D COBALT DATA FLOWS
    ========================================================= */
 .nf-mask-track {
   position: relative;
-  height: 230svh;
+  height: 176svh;
   margin-top: -36px;
   background: var(--nf-dark);
   z-index: 5;
@@ -1735,10 +1814,41 @@ img, video, svg {
 }
 
 .nf-mask-caption {
-  margin-top: 22px;
-  max-width: 44ch;
-  font-size: clamp(17px, 1.5vw, 21px);
+  margin-top: 20px;
+  max-width: 46ch;
+  font-size: clamp(16.5px, 1.4vw, 20px);
   line-height: 1.55;
+  color: var(--nf-light-body);
+}
+
+.nf-scale-metrics {
+  margin: clamp(28px, 3.4vw, 42px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 880px;
+}
+
+.nf-scale-metrics > div {
+  padding: 18px 20px;
+  border-radius: 20px 8px 20px 8px;
+  background: rgba(11, 18, 34, 0.72);
+  border: 1px solid rgba(147, 197, 253, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.nf-scale-metrics dt {
+  font-family: var(--nf-display);
+  font-size: clamp(32px, 3.1vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.nf-scale-metrics dd {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: var(--nf-light-body);
 }
 
@@ -2484,7 +2594,20 @@ img, video, svg {
     font-size: 10px;
   }
   .nf-mask-track {
-    height: 165svh;
+    height: 132svh;
+  }
+  .nf-scale-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .nf-scale-metrics > div {
+    padding: 14px 14px;
+  }
+  .nf-scale-metrics dt {
+    font-size: 28px;
+  }
+  .nf-scale-metrics dd {
+    font-size: 12.5px;
   }
 }
 
