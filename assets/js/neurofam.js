@@ -12,7 +12,7 @@
   const recedeLayers = [...document.querySelectorAll(".nf-layer[data-stack-recede]")];
   const expandCards = [...document.querySelectorAll("[data-expand-card]")];
 
-  const trackedIds = ["directions", "experience", "works", "about", "faq"];
+  const trackedIds = ["experience", "works", "about", "faq"];
   const trackedSections = trackedIds.map((id) => document.getElementById(id)).filter(Boolean);
 
   const bentoStage = document.getElementById("nf-bento-stage");

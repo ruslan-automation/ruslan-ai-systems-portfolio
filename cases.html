@@ -16,11 +16,11 @@
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261208d" rel="stylesheet"/>
-  <link href="assets/css/neurofam-inner.css?v=20261208d" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261208f" rel="stylesheet"/>
+  <link href="assets/css/neurofam-inner.css?v=20261208f" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-  <script defer src="assets/js/portfolio.js?v=20261208d"></script>
-  <script defer src="assets/js/neurofam.js?v=20261208d"></script>
+  <script defer src="assets/js/portfolio.js?v=20261208f"></script>
+  <script defer src="assets/js/neurofam.js?v=20261208f"></script>
 </head>
 <body id="top" class="nf-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -28,7 +28,6 @@
   <header class="nf-header" id="nf-header">
     <a class="nf-brand" href="index.html" aria-label="Руслан Зайнуллин — на главную">ruslan<span>.</span></a>
     <nav class="nf-nav" aria-label="Основная навигация">
-      <a href="index.html#directions">Задачи</a>
       <a href="cases.html" aria-current="page">Кейсы</a>
       <a href="index.html#works">Демо</a>
       <a href="index.html#about">Обо мне</a>
@@ -420,7 +419,6 @@
         <div class="nf-footer-col">
           <h4>Разделы</h4>
           <ul>
-            <li><a href="index.html#directions">Задачи</a></li>
             <li><a href="cases.html">Рабочие кейсы</a></li>
             <li><a href="index.html#works">Демо в браузере</a></li>
             <li><a href="index.html#about">Обо мне</a></li>
@@ -625,6 +623,10 @@
         });
 
         renderOp();
+        if (new URLSearchParams(location.search).get("demo") === "panel") {
+          const demoTab = document.querySelector('#experience-panel [data-tab-btn="demo"]');
+          if (demoTab) demoTab.click();
+        }
       }
     })();
   </script>
