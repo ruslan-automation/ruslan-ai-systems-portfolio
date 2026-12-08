@@ -148,17 +148,18 @@ body.nf-page {
   position: fixed;
   left: 0;
   top: 0;
-  width: 68px;
-  height: 68px;
-  margin-left: -34px;
-  margin-top: -34px;
+  width: 46px;
+  height: 46px;
+  /* Center halo behind the arrow body (+7px, +10px from tip) rather than over text above tip */
+  margin-left: -16px;
+  margin-top: -13px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(125, 211, 252, 0.24) 0%, rgba(59, 130, 246, 0.11) 44%, rgba(37, 99, 235, 0) 72%);
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.28) 0%, rgba(56, 189, 248, 0.12) 44%, rgba(37, 99, 235, 0) 72%);
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
   will-change: transform, opacity;
-  transition: opacity 0.22s ease, width 0.22s ease, height 0.22s ease, margin 0.22s ease;
+  transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease, margin 0.2s ease;
 }
 
 .nf-cursor-halo.is-active {
@@ -166,11 +167,11 @@ body.nf-page {
 }
 
 .nf-cursor-halo.is-hover {
-  width: 92px;
-  height: 92px;
-  margin-left: -46px;
-  margin-top: -46px;
-  background: radial-gradient(circle, rgba(147, 197, 253, 0.32) 0%, rgba(59, 130, 246, 0.15) 46%, rgba(37, 99, 235, 0) 74%);
+  width: 60px;
+  height: 60px;
+  margin-left: -23px;
+  margin-top: -20px;
+  background: radial-gradient(circle, rgba(186, 230, 253, 0.36) 0%, rgba(59, 130, 246, 0.16) 46%, rgba(37, 99, 235, 0) 74%);
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {

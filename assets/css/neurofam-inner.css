@@ -284,6 +284,7 @@
 .nf-case-article {
   position: relative;
   overflow: hidden;
+  scroll-margin-top: calc(var(--nf-header-h) + 24px);
   display: grid;
   grid-template-columns: minmax(250px, 0.37fr) minmax(0, 1fr);
   gap: clamp(24px, 3.6vw, 52px);

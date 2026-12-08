@@ -73,9 +73,11 @@
   const getTrueDocTop = (el) => {
     if (!el) return 0;
     if (el.id === "top") return 0;
-    if (layerFlowTop.has(el)) return layerFlowTop.get(el);
     const parentLayer = getTopLayers().find((layer) => layer.contains(el));
-    if (!parentLayer) return el.getBoundingClientRect().top + window.scrollY;
+    if (!parentLayer || getComputedStyle(parentLayer).position !== "sticky") {
+      return el.getBoundingClientRect().top + window.scrollY;
+    }
+    if (el === parentLayer && layerFlowTop.has(el)) return layerFlowTop.get(el);
     return (layerFlowTop.get(parentLayer) || 0) + offsetWithin(el, parentLayer);
   };
 
@@ -85,27 +87,51 @@
     return el ? getTrueDocTop(el) : 0;
   };
 
-  /* Reliable anchor scrolling across sticky curtain layers */
+  /* Reliable anchor scrolling across sticky curtain layers (both in-page clicks & cross-page URL hashes) */
+  const getAnchorDest = (target, id) => {
+    computeCurtainLayout();
+    if (id === "top") return 0;
+    const headerH = header ? header.offsetHeight || 88 : 88;
+    if (id === "about") {
+      const card = document.getElementById("nf-about-cinema") || target;
+      return Math.max(0, Math.round(getTrueDocTop(card) - (headerH + 28)));
+    }
+    if (id === "faq" || id === "directions" || layerFlowTop.has(target)) {
+      return Math.max(0, Math.round(getTrueDocTop(target) - 20));
+    }
+    if (target.closest("#nf-catalog-list")) {
+      return Math.max(0, Math.round(getTrueDocTop(target) - (headerH + 36)));
+    }
+    return Math.max(0, Math.round(getTrueDocTop(target) - (headerH + 16)));
+  };
+
+  const scrollToHashId = (id, smooth) => {
+    const target = document.getElementById(id);
+    if (!target) return false;
+    if (target.hasAttribute("data-reveal")) target.classList.add("is-visible");
+    target.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
+    const dest = getAnchorDest(target, id);
+    const useSmooth =
+      smooth &&
+      !reducedMotion.matches &&
+      getComputedStyle(document.documentElement).scrollBehavior !== "auto";
+    window.scrollTo({ top: dest, behavior: useSmooth ? "smooth" : "instant" });
+    if (!useSmooth) {
+      lastY = dest;
+      if (header) header.classList.remove("is-hidden");
+    }
+    return true;
+  };
+
   document.addEventListener("click", (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (!link) return;
     const hash = link.getAttribute("href");
     if (!hash || hash === "#") return;
     const id = hash.slice(1);
-    const target = document.getElementById(id);
-    if (!target) return;
-
+    if (!document.getElementById(id)) return;
     event.preventDefault();
-    if (target.hasAttribute("data-reveal")) target.classList.add("is-visible");
-    target.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
-    computeCurtainLayout();
-    const isTopSheet = layerFlowTop.has(target) || id === "top";
-    const pad = isTopSheet ? 0 : 88;
-    const dest = Math.max(0, Math.round(getTrueDocTop(target) - pad));
-    const useSmooth =
-      !reducedMotion.matches &&
-      getComputedStyle(document.documentElement).scrollBehavior !== "auto";
-    window.scrollTo({ top: dest, behavior: useSmooth ? "smooth" : "auto" });
+    scrollToHashId(id, true);
     if (history.pushState) {
       history.pushState(null, "", hash);
     }
@@ -262,6 +288,41 @@
     ro.observe(mainEl);
   }
   refreshLayout();
+
+  /* Align initial cross-page / cold-load URL hash & address-bar hashchange */
+  if (mainEl && mainEl.classList.contains("nf-stack")) {
+    if (location.hash.length > 1) {
+      const navType = performance.getEntriesByType("navigation")[0]?.type;
+      if (navType !== "back_forward") {
+        let userWheeled = false;
+        const markUserScroll = () => { userWheeled = true; };
+        window.addEventListener("wheel", markUserScroll, { once: true, passive: true });
+        window.addEventListener("touchmove", markUserScroll, { once: true, passive: true });
+
+        const alignInitialHash = () => {
+          if (userWheeled) return;
+          const id = decodeURIComponent(location.hash.slice(1));
+          if (id) scrollToHashId(id, false);
+        };
+        requestAnimationFrame(alignInitialHash);
+        window.addEventListener(
+          "load",
+          () => {
+            alignInitialHash();
+            setTimeout(alignInitialHash, 60);
+          },
+          { once: true },
+        );
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => requestAnimationFrame(alignInitialHash));
+        }
+      }
+    }
+    window.addEventListener("hashchange", () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id) scrollToHashId(id, false);
+    });
+  }
 
   /* 3. 3D Perspective Electric-Cobalt Data-Flow Highway Canvas (Section 05) */
   const canvas = document.getElementById("nf-ember-canvas");
