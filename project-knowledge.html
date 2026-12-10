@@ -79,7 +79,7 @@
         </div>
         <span class="nf-inner-eyebrow">Стенд 01 · Telegram Mini App · RAG</span>
         <h1 id="project-title">Ответы <span class="nf-accent">по документам</span></h1>
-        <p class="nf-inner-lead">Находит точную информацию в загруженном PDF и прикладывает дословную цитату из регламента. Если ответа в файле нет — честно передаёт вопрос менеджеру.</p>
+        <p class="nf-inner-lead">Находит точную информацию в загруженном PDF и прикладывает дословную цитату со ссылкой на пункт. Если ответа в файле нет — сообщает об этом вместо додумывания.</p>
       </div>
     </section>
 
@@ -95,17 +95,6 @@
           </figure>
           <p class="knowledge-film-error" hidden=""><a class="nf-ink-link" href="media/knowledge-dynamic-16x9-v7.mp4">Открыть видео</a></p>
         </div>
-
-        <div class="nf-project-cta-bar">
-          <a class="nf-btn" href="https://t.me/Ragdemonstrationbot" rel="noopener noreferrer" target="_blank">Загрузить свой PDF в Telegram ↗</a>
-        </div>
-
-        <!-- Open Hairline Spec Strip -->
-        <dl class="nf-spec-bar" data-reveal="">
-          <div class="nf-spec-item"><dt>Формат</dt><dd>Telegram Mini App</dd></div>
-          <div class="nf-spec-item"><dt>Технологии</dt><dd>Python · FastAPI · Qdrant · OpenAI API</dd></div>
-          <div class="nf-spec-item"><dt>Моя работа</dt><dd>Mini App, разбор PDF и сверка цитат</dd></div>
-        </dl>
 
         <!-- Live Interactive PDF Citation Sandbox -->
         <section class="nf-sandbox" aria-label="Интерактивная проверка поиска по документу" data-reveal="">
@@ -159,11 +148,23 @@
           </div>
         </section>
 
+        <div class="nf-project-cta-bar" style="margin-top: 0; flex-direction: column; gap: 10px;">
+          <a class="nf-btn" href="https://t.me/Ragdemonstrationbot" rel="noopener noreferrer" target="_blank">Загрузить тестовый PDF в Telegram ↗</a>
+          <p style="margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--nf-light-muted); text-align: center;">Для проверки используйте тестовый PDF без персональных и рабочих данных.</p>
+        </div>
+
+        <!-- Open Hairline Spec Strip -->
+        <dl class="nf-spec-bar" data-reveal="">
+          <div class="nf-spec-item"><dt>Формат</dt><dd>Telegram Mini App</dd></div>
+          <div class="nf-spec-item"><dt>Технологии</dt><dd>Python · FastAPI · Qdrant · OpenAI API</dd></div>
+          <div class="nf-spec-item"><dt>Моя работа</dt><dd>Mini App, разбор PDF и сверка цитат</dd></div>
+        </dl>
+
         <!-- Open Editorial Split (Zero heavy double boxes) -->
         <div class="nf-editorial-split" data-reveal="">
           <section class="nf-editorial-col">
             <h2>Задача</h2>
-            <p>Дать сотруднику или клиенту мгновенный ответ по внутреннему регламенту с дословной ссылкой на источник — без галлюцинаций и додумывания условий.</p>
+            <p>Дать сотруднику или клиенту точный ответ по документу с дословной цитатой и ссылкой на пункт — а если информации нет в файле, честно сообщить об этом вместо додумывания.</p>
           </section>
           <section class="nf-editorial-col">
             <h2>Что сделал</h2>
@@ -188,7 +189,7 @@
 
         <div class="nf-demo-note">
           <strong>О демо</strong>
-          <p>В Telegram-боте доступен 1 документ до 5 МБ и 10 вопросов — можно проверить как на своих регламентах, так и вопросами вне файла.</p>
+          <p>В Telegram-боте доступен 1 тестовый PDF до 5 МБ и 10 вопросов. Для проверки используйте учебный или обезличенный файл без персональных и рабочих данных.</p>
         </div>
 
         <a class="nf-next-demo" href="project-dashboard.html">
@@ -258,7 +259,7 @@
       const DATA = {
         sat: { state: "hit", tag: "Подтверждено регламентом · § 1", text: "В субботу курьерская доставка работает с 9:00 до 14:00 в пределах города.", note: "Точный ответ с дословной проверкой по тексту документа.", clause: "sat", cls: "is-hit" },
         fri: { state: "hit", tag: "Подтверждено регламентом · § 2", text: "Заказы на субботу нужно подтвердить до пятницы, 16:00 — более поздние переносятся на понедельник.", note: "Фрагмент из § 2 приложен для мгновенной проверки.", clause: "fri", cls: "is-hit" },
-        sun: { state: "miss", tag: "Нет в документе · Передача менеджеру", text: "Курьерская доставка в воскресенье в регламенте не указана — передаю вопрос менеджеру.", note: "Защита от выдумок: бот не придумывает несуществующий интервал.", clause: "sun", cls: "is-warn" }
+        sun: { state: "miss", tag: "Нет в документе · Отказ от додумывания", text: "Курьерская доставка в воскресенье в регламенте не указана — в рабочем сценарии такой вопрос передаётся менеджеру.", note: "Демонстрационный пример в браузере: система не придумывает несуществующий интервал.", clause: "sun", cls: "is-warn" }
       };
       const btns = document.querySelectorAll("[data-rag-q]");
       const clauses = document.querySelectorAll("[data-rag-clause]");
