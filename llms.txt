@@ -5,7 +5,6 @@
 - Сайт: https://ruslanzaynullin.ru/
 - Telegram: https://t.me/RuslanFZ (@RuslanFZ)
 - Почта: rzaynullin108@gmail.com
-- GitHub: https://github.com/ruslan-automation
 - Резюме (веб): https://ruslanzaynullin.ru/resume.html
 - Резюме (PDF): https://ruslanzaynullin.ru/media/ruslan-zaynullin-resume.pdf
 - Рабочие кейсы: https://ruslanzaynullin.ru/cases.html
