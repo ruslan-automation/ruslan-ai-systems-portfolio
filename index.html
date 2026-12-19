@@ -18,7 +18,7 @@
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261208f" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=20261219a" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script type="application/ld+json">
     {
@@ -52,9 +52,9 @@
       ]
     }
   </script>
-  <script src="assets/js/demo-navigation.js?v=20261208f"></script>
-  <script defer src="assets/js/portfolio.js?v=20261208f"></script>
-  <script defer src="assets/js/neurofam.js?v=20261208f"></script>
+  <script src="assets/js/demo-navigation.js?v=20261219a"></script>
+  <script defer src="assets/js/portfolio.js?v=20261219a"></script>
+  <script defer src="assets/js/neurofam.js?v=20261219a"></script>
 </head>
 <body id="top" class="nf-page">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -66,7 +66,7 @@
       <a href="#works">Демо</a>
       <a href="#about">Обо мне</a>
       <a href="#faq">Вопросы</a>
-      <a href="resume.html">Резюме <span class="nf-nav-dot" aria-hidden="true"></span></a>
+      <a href="resume.html">Резюме</a>
     </nav>
     <a class="nf-header-cta" download="" href="media/ruslan-zaynullin-resume.pdf?v=20261210">
       Резюме PDF
@@ -116,6 +116,7 @@
             <div class="nf-hero-actions">
               <a class="nf-btn" href="#experience">Смотреть кейсы <span aria-hidden="true">→</span></a>
               <a class="nf-btn nf-btn--ghost" href="https://t.me/RuslanFZ?text=%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%B2%D0%B0%D1%88%20%D1%81%D0%B0%D0%B9%D1%82%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." rel="noopener noreferrer" target="_blank">Написать в Telegram <span aria-hidden="true">↗</span></a>
+              <button type="button" class="nf-copy-link" data-copy="@RuslanFZ" aria-live="polite">Скопировать @RuslanFZ</button>
             </div>
 
             <a class="nf-scroll-cue" href="#experience">Листай дальше</a>
@@ -164,10 +165,10 @@
                 </div>
                 <figcaption class="nf-video-foot">
                   <div class="film-chapters" role="group" aria-label="Этапы ролика" hidden="">
-                    <button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="story-video" aria-label="Этап 1: Запрос" title="01 · Запрос"></button>
-                    <button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="story-video" aria-label="Этап 2: Каталог" title="02 · Каталог"></button>
-                    <button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="story-video" aria-label="Этап 3: Сделка" title="03 · Сделка"></button>
-                    <button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="story-video" aria-label="Этап 4: Менеджер" title="04 · Менеджер"></button>
+                    <button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="story-video" aria-label="Этап 1: Запрос" title="01 · Запрос"><span>01 Запрос</span></button>
+                    <button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="story-video" aria-label="Этап 2: Каталог" title="02 · Каталог"><span>02 Каталог</span></button>
+                    <button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="story-video" aria-label="Этап 3: Сделка" title="03 · Сделка"><span>03 Сделка</span></button>
+                    <button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="story-video" aria-label="Этап 4: Менеджер" title="04 · Менеджер"><span>04 Менеджер</span></button>
                   </div>
                   <div class="nf-video-bar">
                     <div class="nf-video-title">
@@ -195,8 +196,8 @@
                 <div class="nf-case-top">
                   <span class="nf-case-step">01 · ИНТЕРНЕТ-МАГАЗИН · RETAILCRM</span>
                 </div>
-                <h3>Оформление заказа <span>без дублей</span></h3>
-                <p class="nf-case-body">Пересчёт корзины по API и ссылка на оплату; при повторном подтверждении бот возвращает номер уже созданного заказа.</p>
+                <h3>Заказ и оплата<br/><span>прямо в чате</span></h3>
+                <p class="nf-case-body">Подбор по каталогу, пересчёт корзины по API, выдача ссылки на оплату и передача готового заказа в RetailCRM.</p>
                 <div class="nf-case-links">
                   <a class="nf-case-link" href="cases.html#experience-ecommerce">Подробный разбор →</a>
                 </div>
@@ -207,8 +208,8 @@
                 <div class="nf-case-top">
                   <span class="nf-case-step">02 · МАГАЗИН ТЕХНИКИ · БИТРИКС24</span>
                 </div>
-                <h3>Точная цена <span>и защита стадии</span></h3>
-                <p class="nf-case-body">При смене модели, памяти или города бот заново сверяет остаток и не сбрасывает активную сделку.</p>
+                <h3>Подбор техники<br/><span>в Битрикс24</span></h3>
+                <p class="nf-case-body">Сверка цены и наличия по модели, памяти и городу, заполнение карточки и бережное обновление действующей сделки.</p>
                 <div class="nf-case-links">
                   <a class="nf-case-link" href="cases.html#experience-retail">Подробный разбор →</a>
                 </div>
@@ -219,8 +220,8 @@
                 <div class="nf-case-top">
                   <span class="nf-case-step">03 · ТОВАРЫ ДЛЯ ДОМА · ВЕБ-ПАНЕЛЬ ЧАТОВ</span>
                 </div>
-                <h3>Окно менеджера <span>и пауза бота</span></h3>
-                <p class="nf-case-body">Очереди «Все / Мои / Непрочитанные», сводка от бота и мгновенная остановка автоответов при входе сотрудника.</p>
+                <h3>Рабочее окно<br/><span>для менеджеров</span></h3>
+                <p class="nf-case-body">Очереди «Все / Мои / Непрочитанные», краткая сводка переписки и передача чата сотруднику с остановкой автоответов.</p>
                 <div class="nf-case-links">
                   <a class="nf-case-link nf-case-link--accent" href="cases.html?demo=panel#experience-panel">Открыть макет окна →</a>
                   <a class="nf-case-link" href="cases.html#experience-panel">Разбор →</a>
@@ -248,7 +249,7 @@
           <div class="nf-section-top" data-reveal="">
             <div>
               <h2 class="nf-display-h2" id="catalog-title">Живые стенды<br/><span class="nf-accent">в браузере</span></h2>
-              <p class="nf-catalog-sub">Откройте любой из 5 сценариев с видео и проверкой в один клик — или запустите ботов в едином меню.</p>
+              <p class="nf-catalog-sub">Пять рабочих сценариев: интерактивный разбор прямо на сайте или запуск в боте.</p>
             </div>
             <div class="nf-bot-channels">
               <span>Единое меню ботов:</span>
@@ -260,12 +261,12 @@
           <div class="nf-catalog-layout" data-reveal="">
             <ol class="nf-catalog" id="nf-catalog-list">
               <li id="rag-row">
-                <a class="nf-demo-row is-preview-active" href="project-knowledge.html" data-preview-img="assets/img/knowledge-dynamic-16x9-v1.webp" data-preview-tag="01 · RAG · OpenAI API" data-preview-title="Ответы по PDF со ссылкой" data-preview-desc="Видео сценария, интерактивная проверка регламентов в браузере и загрузка своего PDF в Telegram." data-preview-cta="Открыть стенд →" data-preview-bot="https://t.me/Ragdemonstrationbot" data-preview-bot-label="Бот в Telegram ↗">
+                <a class="nf-demo-row is-preview-active" href="project-knowledge.html" data-preview-img="assets/img/knowledge-dynamic-16x9-v1.webp" data-preview-tag="01 · RAG · OpenAI API" data-preview-title="Ответы по PDF с цитатой" data-preview-desc="Видео сценария, интерактивная проверка цитат в браузере и загрузка тестового PDF в Telegram." data-preview-cta="Открыть стенд →" data-preview-bot="https://t.me/Ragdemonstrationbot" data-preview-bot-label="Бот в Telegram ↗">
                   <span class="nf-demo-thumb" aria-hidden="true"><img src="assets/img/knowledge-dynamic-16x9-v1.webp" alt="" loading="lazy"/></span>
                   <span class="nf-demo-num" aria-hidden="true">01</span>
                   <span class="nf-demo-main">
                     <strong>Ответы по документам со ссылкой на пункт (PDF)</strong>
-                    <span>RAG, Python, Qdrant · проверка цитат в браузере и свой PDF в Telegram</span>
+                    <span>RAG, Python, Qdrant · проверка цитат в браузере и тестовый PDF в Telegram</span>
                   </span>
                   <span class="nf-demo-cta">Открыть →</span>
                 </a>
@@ -322,8 +323,8 @@
               </a>
               <div class="nf-preview-meta">
                 <span class="nf-preview-tag" id="nf-cat-preview-tag">01 · RAG · OpenAI API</span>
-                <strong id="nf-cat-preview-title">Ответы по PDF со ссылкой</strong>
-                <p id="nf-cat-preview-desc">Видео сценария, интерактивная проверка регламентов в браузере и загрузка своего PDF в Telegram.</p>
+                <strong id="nf-cat-preview-title">Ответы по PDF с цитатой</strong>
+                <p id="nf-cat-preview-desc">Видео сценария, интерактивная проверка цитат в браузере и загрузка тестового PDF в Telegram.</p>
                 <div class="nf-preview-actions">
                   <a class="nf-btn nf-btn--sm" id="nf-cat-preview-open" href="project-knowledge.html">Открыть стенд →</a>
                   <a class="nf-anchor-link nf-preview-ext" id="nf-cat-preview-bot" href="https://t.me/Ragdemonstrationbot" rel="noopener noreferrer" target="_blank">Бот в Telegram ↗</a>
@@ -375,12 +376,12 @@
               <span class="nf-rail-text">Масштаб</span>
             </div>
             <div>
-              <h2 class="nf-display-h2" id="scale-title">Системы растут<br/><span class="nf-accent">вместе с бизнесом</span></h2>
-              <p class="nf-mask-caption">От одного пилотного сценария до единой архитектуры продаж, онлайн-записи и отчётности без ручного переноса данных.</p>
+              <h2 class="nf-display-h2" id="scale-title">Опыт на реальных<br/><span class="nf-accent">проектах</span></h2>
+              <p class="nf-mask-caption">От первого бота на одном участке до связки чатов, CRM, онлайн-записи и отчётности без ручного переноса данных.</p>
               <dl class="nf-scale-metrics">
                 <div>
                   <dt>10+</dt>
-                  <dd>коммерческих проектов в работе</dd>
+                  <dd>реализованных коммерческих проектов</dd>
                 </div>
                 <div>
                   <dt>6</dt>
@@ -388,7 +389,7 @@
                 </div>
                 <div>
                   <dt>25</dt>
-                  <dd>сценариев в одном e&#8209;commerce боте</dd>
+                  <dd>сценариев в одном боте для магазина</dd>
                 </div>
                 <div>
                   <dt>5</dt>
@@ -413,9 +414,9 @@
 
             <div class="nf-about-cinema-body">
               <span class="nf-about-eyebrow">04 · Обо мне</span>
-              <h2 class="nf-display-h2" id="about-title">Лично веду<br/><span class="nf-accent">каждый проект</span></h2>
+              <h2 class="nf-display-h2" id="about-title">От живого чата<br/><span class="nf-accent">до чистой CRM</span></h2>
               <p class="nf-about-name">Руслан Зайнуллин</p>
-              <p class="nf-about-text">Строю автоматизацию от живого процесса продаж и сервиса — проверяю обе стороны: удобно ли клиенту в чате и получает ли менеджер в CRM чистые данные без ручного переноса. После запуска сопровождаю систему по реальным диалогам и журналам API.</p>
+              <p class="nf-about-text">Проектирую автоматизацию от реального процесса продаж и сервиса: клиенту удобно в диалоге, а менеджер получает в CRM полные и проверенные данные. После запуска сопровождаю систему по живым обращениям и журналам API.</p>
               <div class="nf-about-links">
                 <a class="nf-anchor-link" href="resume.html">Полное резюме и опыт →</a>
               </div>
@@ -424,16 +425,16 @@
 
           <!-- Compact Visual Tech-Stack Pill Strip (Replaces 3 tall text boxes) -->
           <ul class="nf-stack-strip" aria-label="Ключевой рабочий стек" data-reveal="">
-            <li class="nf-stack-chip nf-stack-chip--key">Битрикс24</li>
-            <li class="nf-stack-chip nf-stack-chip--key">amoCRM</li>
-            <li class="nf-stack-chip nf-stack-chip--key">RetailCRM</li>
-            <li class="nf-stack-chip nf-stack-chip--key">YCLIENTS</li>
+            <li class="nf-stack-chip">Битрикс24</li>
+            <li class="nf-stack-chip">amoCRM</li>
+            <li class="nf-stack-chip">RetailCRM</li>
+            <li class="nf-stack-chip">YCLIENTS</li>
             <li class="nf-stack-chip">«Мой Класс» · AlfaCRM</li>
-            <li class="nf-stack-chip nf-stack-chip--key">OpenAI API</li>
-            <li class="nf-stack-chip nf-stack-chip--key">RAG · Qdrant</li>
+            <li class="nf-stack-chip">OpenAI API</li>
+            <li class="nf-stack-chip">RAG · Qdrant</li>
             <li class="nf-stack-chip">Whisper · ElevenLabs</li>
-            <li class="nf-stack-chip nf-stack-chip--key">n8n</li>
-            <li class="nf-stack-chip nf-stack-chip--key">Python · FastAPI</li>
+            <li class="nf-stack-chip">n8n</li>
+            <li class="nf-stack-chip">Python · FastAPI</li>
             <li class="nf-stack-chip">REST API · Вебхуки</li>
             <li class="nf-stack-chip">Docker · Linux VPS</li>
           </ul>
@@ -451,22 +452,22 @@
                 <li>
                   <span class="nf-proc-badge">01</span>
                   <strong>Схема и поля CRM</strong>
-                  <small>Маршруты, роли и поля до старта</small>
+                  <small>Маршруты, роли и требования до старта</small>
                 </li>
                 <li>
                   <span class="nf-proc-badge">02</span>
                   <strong>Сборка на тесте</strong>
-                  <small>Изолированно от рабочей базы</small>
+                  <small>Все проверки отдельно от рабочей базы</small>
                 </li>
                 <li>
                   <span class="nf-proc-badge">03</span>
-                  <strong>Дубли и паузы</strong>
-                  <small>Сверка сценариев по журналам API</small>
+                  <strong>Проверка на сбои</strong>
+                  <small>Контроль повторных запросов, передач и API</small>
                 </li>
                 <li>
                   <span class="nf-proc-badge">04</span>
                   <strong>Запуск и контроль</strong>
-                  <small>Перенос и разбор живых диалогов</small>
+                  <small>Перенос в работу и разбор живых диалогов</small>
                 </li>
               </ol>
             </div>
@@ -494,7 +495,7 @@
                   <span class="nf-faq-plus" aria-hidden="true">+</span>
                 </button>
                 <div class="nf-faq-panel">
-                  Удалённую работу в продуктовой или интеграционной команде (дневной график, без ночных смен) либо проектные внедрения. Новую задачу удобно начинать с пилота на одном понятном участке.
+                  Удалённую работу в продуктовой или интеграционной команде (дневной график) либо проектные внедрения. Новую задачу удобно начинать с пилота на одном понятном участке.
                 </div>
               </div>
 
@@ -510,7 +511,7 @@
 
               <div class="nf-faq-item">
                 <button type="button" class="nf-faq-trigger" aria-expanded="false">
-                  <span>С какими CRM и системами есть боевой коммерческий опыт?</span>
+                  <span>С какими CRM и сервисами уже работали в проектах?</span>
                   <span class="nf-faq-plus" aria-hidden="true">+</span>
                 </button>
                 <div class="nf-faq-panel" hidden="">
@@ -539,7 +540,7 @@
       <div class="nf-cta-band" data-reveal="">
         <div>
           <h2 class="nf-display-h2">Обсудим<br/><span class="nf-accent">вашу задачу</span></h2>
-          <p>Напишите в Telegram — разберём задачу и подберём рабочий сценарий.</p>
+          <p>Напишите в Telegram — разберём процесс и подберём рабочий сценарий.</p>
           <button type="button" class="nf-matcher-toggle" id="nf-matcher-toggle" aria-expanded="false" aria-controls="nf-matcher">
             Подобрать решение за 3 клика ↓
           </button>
@@ -573,7 +574,7 @@
               <div class="nf-matcher-pills" role="group" aria-label="Главная задача">
                 <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Заказы и чистые поля CRM" aria-pressed="true">Заказы и чистые поля CRM</button>
                 <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Онлайн-запись и контроль визитов" aria-pressed="false">Запись и контроль визитов</button>
-                <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Ответы по документам без выдумок" aria-pressed="false">Ответы по документам</button>
+                <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Ответы по документам с цитатой" aria-pressed="false">Ответы по документам</button>
                 <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Рабочее окно для менеджеров" aria-pressed="false">Окно для менеджеров</button>
               </div>
             </div>
@@ -581,8 +582,8 @@
 
           <div class="nf-matcher-output" aria-live="polite">
             <small>Подобранный ориентир</small>
-            <strong id="nf-match-title">Точная цена и защита стадий в Битрикс24</strong>
-            <p id="nf-match-desc">Связка мессенджера с каталогом и Битрикс24: проверка наличия, заполнение обязательных полей и защита активных сделок.</p>
+            <strong id="nf-match-title">Подбор техники и сделка в Битрикс24</strong>
+            <p id="nf-match-desc">Связка мессенджера с каталогом и Битрикс24: проверка цены и наличия по городу, заполнение полей и бережное обновление действующей сделки.</p>
             <div class="nf-matcher-links">
               <a class="nf-btn" id="nf-match-tg" href="https://t.me/RuslanFZ" rel="noopener noreferrer" target="_blank">Отправить вводную в Telegram ↗</a>
               <a class="nf-anchor-link" id="nf-match-case" href="cases.html#experience-retail">Открыть похожий кейс →</a>
@@ -594,7 +595,7 @@
       <div class="nf-footer-cols">
         <div class="nf-footer-brand">
           <a class="nf-brand" href="#top">ruslan<span>.</span></a>
-          <p>Внедряю ИИ-ассистентов, базы знаний, интеграции с CRM по API и рабочие панели для команд.</p>
+          <p>ИИ-ассистенты, интеграции с CRM по API и внутренние веб-инструменты.</p>
         </div>
         <div class="nf-footer-col">
           <h4>Разделы</h4>
@@ -608,9 +609,9 @@
         <div class="nf-footer-col">
           <h4>Материалы</h4>
           <ul>
-            <li><a href="cases.html">Все 6 кейсов</a></li>
             <li><a href="project-dashboard.html">Макет дашборда</a></li>
             <li><a href="project-knowledge.html">Ответы по документам</a></li>
+            <li><a href="project-voice.html">Голосовой администратор</a></li>
             <li><a href="resume.html">Веб-резюме</a></li>
             <li><a download="" href="media/ruslan-zaynullin-resume.pdf?v=20261210">Резюме PDF ↓</a></li>
           </ul>

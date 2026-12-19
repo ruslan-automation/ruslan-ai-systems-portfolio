@@ -28,7 +28,7 @@
     };
     const update = () => {
       const paused = video.paused || video.ended;
-      play.hidden = failed || (!preview && !paused);
+      play.hidden = failed || (!preview && (!paused || (video.currentTime > 0 && !video.ended)));
       icon(play, paused ? 'play' : 'pause', preview
         ? (paused ? 'Воспроизвести превью' : 'Приостановить превью')
         : (video.ended ? 'Смотреть снова' : 'Смотреть ролик'));

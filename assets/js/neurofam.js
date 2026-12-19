@@ -255,7 +255,7 @@
         portalRing.style.opacity = clamp(1 - zoomP * 2.1, 0, 1).toFixed(3);
       }
 
-      const textP = clamp((raw - 0.18) / 0.28, 0, 1);
+      const textP = clamp((raw - 0.04) / 0.24, 0, 1);
       portalRevealP = textP;
       maskSticky.style.setProperty("--mask-text-opacity", textP.toFixed(3));
       maskSticky.style.setProperty("--mask-text-y", `${((1 - textP) * 26).toFixed(1)}px`);
@@ -616,13 +616,20 @@
   const drawerClose = document.getElementById("nf-drawer-close");
 
   if (burger && drawer && drawerClose) {
+    const setBackgroundInert = (state) => {
+      [header, mainEl, footerEl].forEach((el) => {
+        if (el) el.inert = state;
+      });
+    };
     const openDrawer = () => {
       drawer.hidden = false;
       burger.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
+      setBackgroundInert(true);
       drawerClose.focus();
     };
     const closeDrawer = () => {
+      setBackgroundInert(false);
       drawer.hidden = true;
       burger.setAttribute("aria-expanded", "false");
       document.body.style.overflow = "";
@@ -647,11 +654,14 @@
     });
   }
 
-  /* 5. Hero Video Trigger delegates cleanly to portfolio.js fullscreen modal */
+  /* 5. Hero Video Trigger delegates cleanly to portfolio.js fullscreen modal with immediate playback */
   const heroVideoBtn = document.getElementById("hero-video-open");
   const filmOpen = document.querySelector(".film-open");
   if (heroVideoBtn && filmOpen) {
-    heroVideoBtn.addEventListener("click", () => filmOpen.click());
+    heroVideoBtn.addEventListener("click", () => {
+      filmOpen.dataset.forcePlay = "1";
+      filmOpen.click();
+    });
   }
 
   /* 6. Single-Open FAQ Accordion */
@@ -687,12 +697,39 @@
   const previewBot = document.getElementById("nf-cat-preview-bot");
   const catalogRows = [...document.querySelectorAll("#nf-catalog-list .nf-demo-row[data-preview-img]")];
   if (previewImg && catalogRows.length) {
+    const preloaded = new Map();
+    const warmPreviews = () => {
+      catalogRows.forEach((r) => {
+        const src = r.dataset.previewImg;
+        if (src && !preloaded.has(src)) {
+          const img = new Image();
+          img.src = src;
+          preloaded.set(src, img);
+        }
+      });
+    };
+    if (document.readyState === "complete") setTimeout(warmPreviews, 120);
+    else window.addEventListener("load", () => setTimeout(warmPreviews, 120), { once: true });
+
+    let activePreviewSrc = previewImg.getAttribute("src") || "";
     const setPreview = (row) => {
       catalogRows.forEach((r) => r.classList.toggle("is-preview-active", r === row));
-      if (previewImg.getAttribute("src") !== row.dataset.previewImg) {
-        previewImg.style.opacity = "0.35";
-        previewImg.src = row.dataset.previewImg;
-        requestAnimationFrame(() => { previewImg.style.opacity = "1"; });
+      const nextSrc = row.dataset.previewImg || "";
+      if (nextSrc && activePreviewSrc !== nextSrc) {
+        activePreviewSrc = nextSrc;
+        const cached = preloaded.get(nextSrc);
+        if (cached && cached.complete) {
+          previewImg.src = nextSrc;
+        } else {
+          const loader = cached || new Image();
+          loader.onload = () => {
+            if (activePreviewSrc === nextSrc) previewImg.src = nextSrc;
+          };
+          if (!cached) {
+            loader.src = nextSrc;
+            preloaded.set(nextSrc, loader);
+          }
+        }
       }
       if (previewTag) previewTag.textContent = row.dataset.previewTag || "";
       if (previewTitle) previewTitle.textContent = row.dataset.previewTitle || "";
@@ -736,8 +773,8 @@
 
     const updateMatcher = () => {
       let rec = {
-        title: "Точная цена и защита стадий в Битрикс24",
-        desc: "Связка мессенджера с каталогом и Битрикс24: проверка наличия, заполнение обязательных полей и защита активных сделок.",
+        title: "Подбор техники и сделка в Битрикс24",
+        desc: "Связка мессенджера с каталогом и Битрикс24: проверка цены и наличия по городу, заполнение полей и бережное обновление действующей сделки.",
         href: "cases.html#experience-retail",
         linkText: "Открыть похожий кейс →",
       };
@@ -748,10 +785,10 @@
           href: "project-voice.html",
           linkText: "Послушать голосовой стенд →",
         };
-      } else if (mState.goal === "Ответы по документам без выдумок" || mState.crm === "База документов (PDF)") {
+      } else if (mState.goal === "Ответы по документам с цитатой" || mState.crm === "База документов (PDF)") {
         rec = {
-          title: "База знаний по документам со ссылками",
-          desc: "Поиск по регламентам и прайсам с дословной цитатой и честной передачей менеджеру, если данных нет в файле.",
+          title: "Ответы по документам с точной цитатой",
+          desc: "Поиск по регламентам и прайсам с дословной цитатой и ссылкой на пункт документа без додумывания условий.",
           href: "project-knowledge.html",
           linkText: "Смотреть стенд по PDF →",
         };
@@ -765,14 +802,14 @@
       } else if (mState.goal === "Рабочее окно для менеджеров" || mState.channel === "Чат на сайте") {
         rec = {
           title: "Веб-панель менеджеров для чата сайта",
-          desc: "Очереди обращений, сводка от бота, разграничение прав и мгновенная пауза автоответов при входе сотрудника.",
+          desc: "Очереди обращений, краткая сводка от бота, разграничение прав и остановка автоответов при входе сотрудника.",
           href: "cases.html#experience-panel",
           linkText: "Смотреть кейс веб-панели →",
         };
       } else if (mState.crm === "RetailCRM / каталог") {
         rec = {
-          title: "Оформление заказа без дублей в RetailCRM",
-          desc: "Пересчёт корзины по API сайта на ходу, ссылка на оплату и возврат уже созданного заказа при повторе.",
+          title: "Заказ и оплата в чате · RetailCRM",
+          desc: "Подбор по каталогу, пересчёт корзины по API сайта на ходу, выдача ссылки на оплату и передача готового заказа в RetailCRM.",
           href: "cases.html#experience-ecommerce",
           linkText: "Смотреть кейс RetailCRM →",
         };

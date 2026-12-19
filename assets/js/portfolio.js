@@ -46,7 +46,7 @@
           }
         });
       },
-      { threshold: 0.02, rootMargin: "0px 0px 56px 0px" },
+      { threshold: 0.01, rootMargin: "220px 0px 260px 0px" },
     );
     revealTargets.forEach((element) => {
       element.style.setProperty("--reveal-delay", `${element.dataset.delay || 0}ms`);
@@ -218,7 +218,9 @@
   });
 
   filmOpen.addEventListener("click", () => {
-    playingOnOpen = !video.paused;
+    const forcePlay = filmOpen.dataset.forcePlay === "1";
+    delete filmOpen.dataset.forcePlay;
+    playingOnOpen = forcePlay || !video.paused;
     video.pause();
     dialog.showModal();
     document.body.classList.add("modal-open");
@@ -228,10 +230,19 @@
     fullFilm.poster = portrait ? "assets/img/hero-bitrix-portrait-v5.webp" : video.poster;
     fullFilm.preload = "auto";
     if (fullFilm.getAttribute("src") !== fullUrl) fullFilm.src = fullUrl;
-    fullFilm.currentTime = video.currentTime;
-    fullFilm.muted = video.muted;
-    fullFilm.volume = video.volume;
-    if (playingOnOpen) fullFilm.play().catch(() => {});
+    fullFilm.currentTime = forcePlay ? 0 : video.currentTime;
+    if (forcePlay) {
+      fullFilm.muted = false;
+      fullFilm.volume = 1;
+      fullFilm.play().catch(() => {
+        fullFilm.muted = true;
+        fullFilm.play().catch(() => {});
+      });
+    } else {
+      fullFilm.muted = video.muted;
+      fullFilm.volume = video.volume;
+      if (playingOnOpen) fullFilm.play().catch(() => {});
+    }
   });
 
   document.querySelector("#film-close").addEventListener("click", () => dialog.close());
@@ -261,36 +272,6 @@
     if (resume) reconcilePlayback();
     filmOpen.focus({ preventScroll: true });
   });
-
-  const menuButton = document.querySelector(".menu-toggle");
-  const mobileNav = document.querySelector("#mobile-nav");
-  if (menuButton && mobileNav) {
-    document.querySelector(".site-header").dataset.enhanced = "true";
-    const closeMenu = () => {
-      mobileNav.hidden = true;
-      menuButton.setAttribute("aria-expanded", "false");
-      icon(menuButton, "menu", "Открыть меню");
-    };
-    menuButton.hidden = false;
-    menuButton.addEventListener("click", () => {
-      const open = mobileNav.hidden;
-      mobileNav.hidden = !open;
-      menuButton.setAttribute("aria-expanded", String(open));
-      icon(menuButton, open ? "x" : "menu", open ? "Закрыть меню" : "Открыть меню");
-    });
-    mobileNav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) closeMenu();
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !mobileNav.hidden) {
-        closeMenu();
-        menuButton.focus();
-      }
-    });
-    matchMedia("(min-width:641px)").addEventListener("change", (event) => {
-      if (event.matches) closeMenu();
-    });
-  }
 
   const process = document.querySelector("#process");
   if (process) {

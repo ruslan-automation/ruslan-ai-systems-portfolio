@@ -1105,16 +1105,31 @@ img, video, svg {
 
 .film-chapters button {
   position: relative;
-  height: 12px;
-  padding: 0;
+  height: auto;
+  padding: 11px 0 2px;
   cursor: pointer;
+  text-align: left;
+  font-family: var(--nf-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: rgba(196, 212, 236, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.16s ease;
+}
+
+.film-chapters button:hover,
+.film-chapters button[aria-current="step"] {
+  color: #ffffff;
 }
 
 .film-chapters button::before,
 .film-chapters button::after {
   content: "";
   position: absolute;
-  inset: 4.5px 0 auto;
+  inset: 3px 0 auto;
   height: 3px;
   border-radius: 99px;
   background: rgba(196, 212, 236, 0.18);
@@ -1350,7 +1365,7 @@ img, video, svg {
 }
 
 .nf-catalog-sheet {
-  padding: clamp(124px, 13vw, 192px) 0 clamp(160px, 16vw, 228px);
+  padding: clamp(112px, 11.5vw, 164px) 0 clamp(96px, 9.5vw, 136px);
 }
 
 .nf-floating-ivory {
@@ -1793,7 +1808,7 @@ img, video, svg {
    ========================================================= */
 .nf-mask-track {
   position: relative;
-  height: 176svh;
+  height: 138svh;
   margin-top: -36px;
   background: var(--nf-dark);
   z-index: 5;
@@ -1888,7 +1903,7 @@ img, video, svg {
    LAYER 5: CINEMATIC EXPANDING ABOUT CARD + PROCESS + FAQ + FOOTER
    ========================================================= */
 .nf-about {
-  padding: clamp(118px, 12.5vw, 184px) 0 clamp(116px, 12vw, 176px);
+  padding: clamp(104px, 10.5vw, 152px) 0 clamp(64px, 6.5vw, 92px);
 }
 
 .nf-about-cinema {
@@ -1932,9 +1947,9 @@ img, video, svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 44%;
+  object-position: center 26%;
   transform: scale(var(--about-zoom, 1.02));
-  transform-origin: center 44%;
+  transform-origin: center 26%;
   transition: transform 0.14s linear;
 }
 
@@ -2096,7 +2111,7 @@ img, video, svg {
 
 /* Section 06: FAQ */
 .nf-faq {
-  padding: clamp(116px, 12.2vw, 176px) 0 clamp(132px, 13.5vw, 196px);
+  padding: clamp(68px, 7vw, 100px) 0 clamp(108px, 11vw, 156px);
   border-top: 1px solid var(--nf-line-dark);
 }
 
