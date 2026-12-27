@@ -1,0 +1,192 @@
+.nf-sites {
+  padding: 104px 0 124px;
+}
+
+.nf-sites-body { min-width: 0; }
+.nf-sites .nf-rail-num { color: var(--nf-accent); }
+
+.nf-sites-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 36px;
+}
+
+.nf-sites-head h2 {
+  font-size: 62px;
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+
+.nf-sites-head p {
+  font-size: 15px;
+  color: var(--nf-ink-muted);
+  font-weight: 500;
+  padding-bottom: 4px;
+}
+
+.nf-sites-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 42px 32px;
+}
+
+.nf-site {
+  position: relative;
+  min-width: 0;
+}
+
+.nf-site-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--nf-ivory-tint);
+  box-shadow: 0 8px 24px -14px #0a101d66;
+  transition: box-shadow .25s ease;
+}
+
+.nf-site-frame :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nf-site-frame video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+
+.nf-site-frame video.has-frame { opacity: 1; }
+
+.nf-site-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 11px 0 3px;
+}
+
+.nf-site h3,
+.nf-site-social h3 {
+  font: 700 28px/1.2 var(--nf-display);
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.nf-site-play,
+.nf-site-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 650;
+  padding: 0;
+}
+
+.nf-site-play {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--nf-ink-muted);
+}
+
+.nf-site-play .icon {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  color: var(--nf-ink);
+  background: var(--nf-ivory-card);
+  border-radius: 50%;
+  border: 1px solid var(--nf-line-light);
+  transition: color .15s, background-color .15s;
+}
+
+.nf-site-play:is(:hover, :focus-visible, .playing) .icon {
+  background: var(--nf-accent);
+  color: white;
+}
+
+.nf-site-link {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--nf-accent-hover);
+}
+
+/* The whole project opens the demo, except for its separate video control. */
+.nf-site-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.nf-site-link .icon { transition: transform .18s ease; }
+.nf-site-link:hover .icon { transform: translate(2px, -2px); }
+.nf-site:focus-within .nf-site-frame,
+.nf-site:hover .nf-site-frame { box-shadow: 0 9px 28px -12px #0a101d77; }
+.nf-site :focus-visible { outline-color: var(--nf-accent); }
+
+.nf-site p,
+.nf-site-social p {
+  color: var(--nf-ink-body);
+  font-size: 16px;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+
+.nf-site-social {
+  display: grid;
+  grid-template-columns: minmax(245px, 1fr) 2fr;
+  align-items: center;
+  gap: 18px 32px;
+  margin-top: 48px;
+  padding: 30px 0;
+  border-block: 1px solid var(--nf-line-light);
+}
+
+.nf-site-social span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nf-accent-hover);
+}
+
+@media (max-width: 1150px) {
+  .nf-sites-head h2 { font-size: 48px; }
+  .nf-sites-grid { column-gap: 22px; }
+  .nf-site h3 { font-size: 24px; }
+}
+
+@media (max-width: 880px) {
+  .nf-sites { padding: 80px 0 100px; }
+  .nf-sites-head { display: block; margin-bottom: 24px; }
+  .nf-sites-head p { margin-top: 8px; }
+  .nf-site-row { column-gap: 9px; }
+  .nf-site h3 { font-size: 21px; }
+  .nf-site-link { font-size: 13px; gap: 2px; }
+  .nf-site-social { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+
+@media (max-width: 700px) {
+  .nf-sites-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .nf-sites-head h2 { font-size: 39px; }
+  .nf-site-row { margin: 6px 0 0; }
+  .nf-site h3 { font-size: 23px; }
+  .nf-site p, .nf-site-social p { font-size: 15px; }
+  .nf-site-social { margin-top: 28px; padding: 20px 0; }
+  .nf-site-social h3 { font-size: 24px; }
+}
+
+@media (max-width: 374px) {
+  .nf-sites-head h2 { font-size: 32px; }
+  .nf-site h3 { font-size: 20px; }
+  .nf-site-play { width: 44px; margin-inline: -5px; }
+  .nf-site-play time { display: none; }
+}

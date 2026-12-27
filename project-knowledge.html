@@ -18,13 +18,14 @@
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
   <link href="assets/css/neurofam.css?v=20261219a" rel="stylesheet"/>
   <link href="assets/css/neurofam-inner.css?v=20261219a" rel="stylesheet"/>
+  <link href="assets/css/demo-lab.css" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script src="assets/js/demo-navigation.js?v=20261219a"></script>
-  <script defer src="assets/js/knowledge-film.js?v=20261219a"></script>
+  <script defer src="assets/js/demo-media.js"></script>
   <script defer src="assets/js/portfolio.js?v=20261219a"></script>
   <script defer src="assets/js/neurofam.js?v=20261219a"></script>
 </head>
-<body id="top" class="nf-page">
+<body id="top" class="nf-page demo-page demo-knowledge">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="nf-header" id="nf-header">
@@ -32,6 +33,7 @@
     <nav class="nf-nav" aria-label="Основная навигация">
       <a href="cases.html">Кейсы</a>
       <a href="index.html#works" aria-current="page">Демо</a>
+      <a href="index.html#sites">Сайты</a>
       <a href="index.html#about">Обо мне</a>
       <a href="index.html#faq">Вопросы</a>
       <a href="resume.html">Резюме</a>
@@ -54,6 +56,7 @@
       <a href="index.html">Главная</a>
       <a href="cases.html">Кейсы</a>
       <a href="index.html#works" aria-current="page">Демо</a>
+      <a href="index.html#sites">Сайты</a>
       <a href="index.html#about">Обо мне</a>
       <a href="resume.html">Резюме</a>
       <a href="#contact">Контакты</a>
@@ -68,135 +71,81 @@
     <section class="nf-layer nf-layer--dark nf-inner-hero" data-theme="dark" aria-labelledby="project-title">
       <div class="nf-container nf-inner-hero-inner" data-reveal="">
         <div class="nf-stand-bar">
-          <a class="nf-back-pill" href="index.html#rag-row">← Все стенды</a>
-          <nav class="nf-stand-switcher" aria-label="Быстрое переключение стендов">
-            <a href="project-knowledge.html" aria-current="page"><span>01</span> PDF · RAG</a>
+          <a class="nf-back-pill" href="index.html#rag-row">← Все демо</a>
+          <nav class="nf-stand-switcher" aria-label="Быстрое переключение демо">
+            <a href="project-consultant.html"><span>01</span> Консультант</a>
             <a href="project-dashboard.html"><span>02</span> Дашборд</a>
-            <a href="project-consultant.html"><span>03</span> Консультант</a>
-            <a href="project-questionnaire.html"><span>04</span> Анкета n8n</a>
-            <a href="project-voice.html"><span>05</span> Голос</a>
+            <a href="project-knowledge.html" aria-current="page"><span>03</span> Документы</a>
+            <a href="project-questionnaire.html"><span>04</span> Анкета</a>
           </nav>
         </div>
-        <span class="nf-inner-eyebrow">Стенд 01 · Telegram-бот (Mini App) · RAG</span>
-        <h1 id="project-title">Ответы <span class="nf-accent">по документам</span></h1>
-        <p class="nf-inner-lead">Находит точную информацию в загруженном PDF и прикладывает дословную цитату со ссылкой на пункт. Если ответа в файле нет — сообщает об этом вместо додумывания.</p>
+        <div class="demo-title">
+          <h1 id="project-title">Ответы <span class="nf-accent">по документам</span></h1>
+          <button type="button" class="demo-watch" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg> Видео проекта</button>
+        </div>
+        <p class="nf-inner-lead">Помощник находит ответ в регламенте и выделяет точную фразу в документе.</p>
       </div>
     </section>
 
     <div class="nf-layer nf-layer--dark-alt nf-sheet nf-inner-sheet" data-theme="dark">
       <div class="nf-container nf-project-stack">
 
-        <div>
-          <figure class="knowledge-film nf-film-bezel" data-knowledge-film="">
-            <video aria-label="Ответы по документам: загрузка файла, вопрос, ответ и проверка источника" controls="" data-landscape-poster="assets/img/knowledge-dynamic-16x9-v1.webp" data-landscape-src="media/knowledge-dynamic-16x9-v7.mp4" data-portrait-poster="assets/img/knowledge-dynamic-9x16-v1.webp" data-portrait-src="media/knowledge-dynamic-9x16-v7.mp4" id="knowledge-video" muted="" playsinline="" poster="assets/img/knowledge-dynamic-16x9-v1.webp" preload="none" src="media/knowledge-dynamic-16x9-v7.mp4"></video>
-            <button aria-label="Смотреть ролик" class="knowledge-film-play" hidden="" title="Смотреть ролик" type="button">
-              <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg>
-            </button>
-          </figure>
-          <p class="knowledge-film-error" hidden=""><a class="nf-ink-link" href="media/knowledge-dynamic-16x9-v7.mp4">Открыть видео</a></p>
-        </div>
-
-        <!-- Live Interactive PDF Citation Sandbox -->
-        <section class="nf-sandbox" aria-label="Интерактивная проверка поиска по документу" data-reveal="">
-          <div class="nf-sandbox-head">
-            <div class="nf-sandbox-title">
-              <span class="dash-dot" aria-hidden="true"></span>
-              <strong>Проверьте механику в 1 клик</strong>
+        <section class="demo-surface knowledge-film doc-reader" id="demo" aria-label="Пример поиска по регламенту">
+          <div class="doc-ask">
+            <h2><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#message-circle"></use></svg> Вопросы о доставке</h2>
+            <div class="doc-tabs" role="group" aria-label="Вопросы к документу">
+              <button data-clause="sat" aria-pressed="true">Когда приедет курьер в субботу?</button>
+              <button data-clause="fri" aria-pressed="false">Когда нужно подтвердить заказ?</button>
+              <button data-clause="sun" aria-pressed="false">А в воскресенье доставляете?</button>
             </div>
-            <span class="nf-sandbox-hint">Нажмите вопрос — справа подсветится точный пункт документа</span>
+            <div class="doc-answer" aria-live="polite">
+              <span id="answer-source">Источник: пункт 1</span>
+              <p id="answer-value">В субботу с 9:00 до 14:00, только в пределах города.</p>
+            </div>
           </div>
-          <div class="nf-sandbox-body">
-            <div class="nf-sb-controls">
-              <button type="button" class="nf-sb-choice" data-rag-q="sat" aria-pressed="true">
-                <span>Во сколько курьер привезёт заказ в субботу?</span>
-                <small>§ 1</small>
-              </button>
-              <button type="button" class="nf-sb-choice" data-rag-q="fri" aria-pressed="false">
-                <span>До какого часа пятницы нужно подтвердить?</span>
-                <small>§ 2</small>
-              </button>
-              <button type="button" class="nf-sb-choice" data-rag-q="sun" aria-pressed="false">
-                <span>А в воскресенье сможете доставить?</span>
-                <small>Нет в файле</small>
-              </button>
-
-              <div class="nf-sb-answer" id="rag-sb-answer" data-state="hit" aria-live="polite">
-                <span class="nf-sb-answer-tag" id="rag-sb-tag">Подтверждено регламентом · § 1</span>
-                <p id="rag-sb-text">В субботу курьерская доставка работает с 9:00 до 14:00 в пределах города.</p>
-                <span id="rag-sb-note">Точный ответ с дословной проверкой по тексту документа.</span>
-              </div>
-            </div>
-
-            <div class="nf-sb-doc">
-              <div class="nf-sb-doc-top">
-                <strong>Условия доставки и возврата.pdf</strong>
-                <span>3 пункта · Qdrant</span>
-              </div>
-              <div class="nf-sb-clause is-hit" data-rag-clause="sat">
-                <strong>§ 1 · График доставки</strong>
-                По будням курьер доставляет с 10:00 до 20:00. В субботу курьерская доставка работает с 9:00 до 14:00 в пределах города.
-              </div>
-              <div class="nf-sb-clause" data-rag-clause="fri">
-                <strong>§ 2 · Срок подтверждения</strong>
-                Заказы на субботу передаются на склад заранее и подтверждаются до пятницы, 16:00. Поздние заявки переносятся на понедельник.
-              </div>
-              <div class="nf-sb-clause" data-rag-clause="sun">
-                <strong>§ 3 · Воскресенье и исключения</strong>
-                Пункты выдачи работают по графику ТЦ. Курьерская доставка в воскресенье в регламенте не указана — вопрос переходит менеджеру.
-              </div>
-            </div>
+          <div class="doc-preview">
+            <div class="doc-title"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#file-text"></use></svg> Доставка.pdf <span>1 / 1</span></div>
+            <article class="doc-paper" aria-label="Текст тестового документа">
+              <div class="doc-stamp">Служба доставки <span>Регламент № 08</span></div>
+              <h2>Условия доставки</h2>
+              <h3>1. Работа курьера</h3>
+              <p>По будням курьер доставляет заказы с 10:00 до 20:00. <mark id="sat">В субботу доставка по городу доступна с 9:00 до 14:00.</mark></p>
+              <h3>2. Подтверждение заказа</h3>
+              <p><mark id="fri">Заказы на субботу нужно подтвердить до 16:00 пятницы.</mark> Более поздние заявки переносятся на понедельник.</p>
+              <h3>3. Самовывоз</h3>
+              <p>Пункты выдачи работают по графику торгового центра.</p>
+            </article>
           </div>
         </section>
 
-        <div class="nf-project-cta-bar" style="margin-top: 0; flex-direction: column; gap: 10px;">
-          <a class="nf-btn" href="https://t.me/Ragdemonstrationbot" rel="noopener noreferrer" target="_blank">Загрузить тестовый PDF в Telegram ↗</a>
-          <p style="margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--nf-light-muted); text-align: center;">Для проверки используйте тестовый PDF без персональных и рабочих данных.</p>
-        </div>
-
-        <!-- Open Hairline Spec Strip -->
-        <dl class="nf-spec-bar" data-reveal="">
+        <div class="demo-meta">
+        <dl class="nf-spec-bar">
           <div class="nf-spec-item"><dt>Формат</dt><dd>Telegram-бот · Mini App</dd></div>
           <div class="nf-spec-item"><dt>Технологии</dt><dd>Python · FastAPI · Qdrant · OpenAI API</dd></div>
           <div class="nf-spec-item"><dt>Моя работа</dt><dd>Mini App, разбор PDF и сверка цитат</dd></div>
         </dl>
-
-        <!-- Open Editorial Split (Zero heavy double boxes) -->
-        <div class="nf-editorial-split" data-reveal="">
-          <section class="nf-editorial-col">
-            <h2>Задача</h2>
-            <p>Дать сотруднику или клиенту точный ответ по документу с дословной цитатой и ссылкой на пункт — а если информации нет в файле, честно сообщить об этом вместо додумывания.</p>
-          </section>
-          <section class="nf-editorial-col">
-            <h2>Что сделал</h2>
-            <ul class="nf-case-bullets">
-              <li><strong>Telegram Mini App:</strong> загрузка своего PDF до 5 МБ и диалог в одном окне.</li>
-              <li><strong>Проверка цитат:</strong> каждый фрагмент сверяется с исходным блоком документа до отправки.</li>
-              <li><strong>Изоляция данных:</strong> файлы каждого пользователя разделены, действуют лимиты демо.</li>
-            </ul>
-          </section>
+          <details class="demo-info">
+            <summary>О проекте <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#plus"></use></svg></summary>
+            <p>Собрал Telegram Mini App: в нём можно загрузить PDF и задавать вопросы по содержимому. Ответы сверяются с исходными фрагментами. У каждого пользователя свои файлы. В боте доступен один тестовый PDF до 5 МБ и 10 вопросов. Для проверки используйте обезличенный файл. Здесь показан локальный пример.</p>
+          </details>
+          <div class="demo-links">
+          <a class="demo-out" href="https://t.me/Ragdemonstrationbot" rel="noopener noreferrer" target="_blank">Загрузить тестовый PDF в Telegram ↗</a>
+          </div>
         </div>
 
-        <!-- Open Horizontal Architectural Timeline -->
-        <section class="nf-timeline-wrap" data-reveal="">
-          <h2>Как устроено</h2>
-          <ol class="nf-timeline">
-            <li><span class="nf-timeline-num">01</span><strong>Загрузка</strong><span>Файл попадает в Mini App.</span></li>
-            <li><span class="nf-timeline-num">02</span><strong>Разметка</strong><span>Текст делится на блоки-адреса.</span></li>
-            <li><span class="nf-timeline-num">03</span><strong>Поиск</strong><span>Вопрос сопоставляется с документом.</span></li>
-            <li><span class="nf-timeline-num">04</span><strong>Ответ + цитата</strong><span>Возвращается ответ и точный пункт.</span></li>
-          </ol>
-        </section>
+        <dialog class="demo-film" aria-label="Видео проекта">
+          <button type="button" class="demo-close" title="Закрыть видео" aria-label="Закрыть видео"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#x"></use></svg></button>
+          <figure class="knowledge-film nf-film-bezel" data-knowledge-film="">
+            <video aria-label="Ответы по документам: загрузка файла, вопрос, ответ и проверка источника" controls="" data-landscape-poster="assets/img/knowledge-dynamic-16x9-v1.webp" data-landscape-src="media/knowledge-dynamic-16x9-v7.mp4" data-portrait-poster="assets/img/knowledge-dynamic-9x16-v1.webp" data-portrait-src="media/knowledge-dynamic-9x16-v7.mp4" id="knowledge-video" muted="" playsinline="" poster="assets/img/knowledge-dynamic-16x9-v1.webp" preload="none" src="media/knowledge-dynamic-16x9-v7.mp4"></video>
+          </figure>
+          <p class="knowledge-film-error" hidden=""><a class="nf-ink-link" href="media/knowledge-dynamic-16x9-v7.mp4">Открыть видео</a></p>
+        </dialog>
 
-        <div class="nf-demo-note">
-          <strong>О демо</strong>
-          <p>В Telegram-боте доступен 1 тестовый PDF до 5 МБ и 10 вопросов. Для проверки используйте учебный или обезличенный файл без персональных и рабочих данных.</p>
-        </div>
-
-        <a class="nf-next-demo" href="project-dashboard.html">
-          <img alt="" loading="lazy" src="assets/img/dashboard-teaser-poster-v1.webp"/>
+        <a class="nf-next-demo" href="project-questionnaire.html">
+          <img alt="" loading="lazy" src="assets/img/preview-questionnaire.jpg"/>
           <span>
-            <small>Следующий стенд · 02</small>
-            <strong>Дашборд руководителя сети студий</strong>
+            <small>Следующий пример · 04</small>
+            <strong>Анкета для заказа кухни</strong>
           </span>
           <span aria-hidden="true" class="nf-next-arrow">→</span>
         </a>
@@ -228,6 +177,7 @@
           <ul>
             <li><a href="cases.html">Рабочие кейсы</a></li>
             <li><a href="index.html#works">Демо в браузере</a></li>
+            <li><a href="index.html#sites">Интерактивные сайты</a></li>
             <li><a href="index.html#about">Обо мне</a></li>
             <li><a href="index.html#faq">Частые вопросы</a></li>
           </ul>
@@ -237,7 +187,7 @@
           <ul>
             <li><a href="project-dashboard.html">Макет дашборда</a></li>
             <li><a href="project-knowledge.html">Ответы по документам</a></li>
-            <li><a href="project-voice.html">Голосовой администратор</a></li>
+            <li><a href="project-consultant.html">Заявка из чата</a></li>
             <li><a href="resume.html">Веб-резюме</a></li>
             <li><a download="" href="media/ruslan-zaynullin-resume.pdf?v=20261219">Резюме PDF ↓</a></li>
           </ul>
@@ -256,33 +206,23 @@
 
   <script>
     (() => {
-      const DATA = {
-        sat: { state: "hit", tag: "Подтверждено регламентом · § 1", text: "В субботу курьерская доставка работает с 9:00 до 14:00 в пределах города.", note: "Точный ответ с дословной проверкой по тексту документа.", clause: "sat", cls: "is-hit" },
-        fri: { state: "hit", tag: "Подтверждено регламентом · § 2", text: "Заказы на субботу нужно подтвердить до пятницы, 16:00 — более поздние переносятся на понедельник.", note: "Фрагмент из § 2 приложен для мгновенной проверки.", clause: "fri", cls: "is-hit" },
-        sun: { state: "miss", tag: "Нет в документе · Отказ от додумывания", text: "Курьерская доставка в воскресенье в регламенте не указана — в рабочем сценарии такой вопрос передаётся менеджеру.", note: "Демонстрационный пример в браузере: система не придумывает несуществующий интервал.", clause: "sun", cls: "is-warn" }
+      const answers = {
+        sat: ["Источник: пункт 1", "В субботу с 9:00 до 14:00, только в пределах города."],
+        fri: ["Источник: пункт 2", "До 16:00 пятницы. Если подтвердить позже, заказ привезут в понедельник."],
+        sun: ["В документе нет ответа", "Про воскресную доставку здесь не сказано. Время лучше уточнить у менеджера."]
       };
-      const btns = document.querySelectorAll("[data-rag-q]");
-      const clauses = document.querySelectorAll("[data-rag-clause]");
-      const box = document.getElementById("rag-sb-answer");
-      const tag = document.getElementById("rag-sb-tag");
-      const text = document.getElementById("rag-sb-text");
-      const note = document.getElementById("rag-sb-note");
-
-      btns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = DATA[btn.dataset.ragQ];
-          if (!item) return;
-          btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-          box.dataset.state = item.state;
-          tag.textContent = item.tag;
-          text.textContent = item.text;
-          note.textContent = item.note;
-          clauses.forEach((c) => {
-            c.classList.remove("is-hit", "is-warn");
-            if (c.dataset.ragClause === item.clause) c.classList.add(item.cls);
-          });
-        });
-      });
+      const buttons = document.querySelectorAll("[data-clause]");
+      const marks = document.querySelectorAll(".doc-paper mark");
+      function select(key) {
+        const [source, answer] = answers[key];
+        buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.clause === key));
+        marks.forEach(mark => mark.classList.toggle("found", mark.id === key));
+        document.querySelector(".doc-answer").classList.toggle("missing", key === "sun");
+        document.getElementById("answer-source").textContent = source;
+        document.getElementById("answer-value").textContent = answer;
+      }
+      buttons.forEach(b => b.onclick = () => select(b.dataset.clause));
+      select("sat");
     })();
   </script>
 </body>

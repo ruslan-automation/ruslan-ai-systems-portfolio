@@ -12,7 +12,7 @@
   const recedeLayers = [...document.querySelectorAll(".nf-layer[data-stack-recede]")];
   const expandCards = [...document.querySelectorAll("[data-expand-card]")];
 
-  const trackedIds = ["experience", "works", "about", "faq"];
+  const trackedIds = ["experience", "sites", "works", "about", "faq"];
   const trackedSections = trackedIds.map((id) => document.getElementById(id)).filter(Boolean);
 
   const bentoStage = document.getElementById("nf-bento-stage");
@@ -92,6 +92,8 @@
     computeCurtainLayout();
     if (id === "top") return 0;
     const headerH = header ? header.offsetHeight || 88 : 88;
+    const stories = target.closest(".stories");
+    if (stories) return Math.round(getTrueDocTop(stories));
     if (id === "about") {
       const card = document.getElementById("nf-about-cinema") || target;
       return Math.max(0, Math.round(getTrueDocTop(card) - (headerH + 28)));
@@ -99,9 +101,7 @@
     if (id === "faq" || id === "directions" || layerFlowTop.has(target)) {
       return Math.max(0, Math.round(getTrueDocTop(target) - 20));
     }
-    if (target.closest("#nf-catalog-list")) {
-      return Math.max(0, Math.round(getTrueDocTop(target) - (headerH + 36)));
-    }
+
     return Math.max(0, Math.round(getTrueDocTop(target) - (headerH + 16)));
   };
 
@@ -687,75 +687,6 @@
     });
   });
 
-  /* 7. Catalog 5-Stand Live Hover/Focus Preview (Homepage Section 03) */
-  const previewFrame = document.getElementById("nf-cat-preview-frame");
-  const previewImg = document.getElementById("nf-cat-preview-img");
-  const previewTag = document.getElementById("nf-cat-preview-tag");
-  const previewTitle = document.getElementById("nf-cat-preview-title");
-  const previewDesc = document.getElementById("nf-cat-preview-desc");
-  const previewOpen = document.getElementById("nf-cat-preview-open");
-  const previewBot = document.getElementById("nf-cat-preview-bot");
-  const catalogRows = [...document.querySelectorAll("#nf-catalog-list .nf-demo-row[data-preview-img]")];
-  if (previewImg && catalogRows.length) {
-    const preloaded = new Map();
-    const warmPreviews = () => {
-      catalogRows.forEach((r) => {
-        const src = r.dataset.previewImg;
-        if (src && !preloaded.has(src)) {
-          const img = new Image();
-          img.src = src;
-          preloaded.set(src, img);
-        }
-      });
-    };
-    if (document.readyState === "complete") setTimeout(warmPreviews, 120);
-    else window.addEventListener("load", () => setTimeout(warmPreviews, 120), { once: true });
-
-    let activePreviewSrc = previewImg.getAttribute("src") || "";
-    const setPreview = (row) => {
-      catalogRows.forEach((r) => r.classList.toggle("is-preview-active", r === row));
-      const nextSrc = row.dataset.previewImg || "";
-      if (nextSrc && activePreviewSrc !== nextSrc) {
-        activePreviewSrc = nextSrc;
-        const cached = preloaded.get(nextSrc);
-        if (cached && cached.complete) {
-          previewImg.src = nextSrc;
-        } else {
-          const loader = cached || new Image();
-          loader.onload = () => {
-            if (activePreviewSrc === nextSrc) previewImg.src = nextSrc;
-          };
-          if (!cached) {
-            loader.src = nextSrc;
-            preloaded.set(nextSrc, loader);
-          }
-        }
-      }
-      if (previewTag) previewTag.textContent = row.dataset.previewTag || "";
-      if (previewTitle) previewTitle.textContent = row.dataset.previewTitle || "";
-      if (previewDesc) previewDesc.textContent = row.dataset.previewDesc || "";
-      const rowHref = row.getAttribute("href") || "project-knowledge.html";
-      if (previewFrame) previewFrame.setAttribute("href", rowHref);
-      if (previewOpen) {
-        previewOpen.setAttribute("href", rowHref);
-        previewOpen.textContent = row.dataset.previewCta || "Открыть стенд →";
-      }
-      if (previewBot) {
-        const botUrl = row.dataset.previewBot || "";
-        if (botUrl) {
-          previewBot.hidden = false;
-          previewBot.setAttribute("href", botUrl);
-          previewBot.textContent = row.dataset.previewBotLabel || "Бот в Telegram ↗";
-        } else {
-          previewBot.hidden = true;
-        }
-      }
-    };
-    catalogRows.forEach((row) => {
-      row.addEventListener("mouseenter", () => setPreview(row));
-      row.addEventListener("focus", () => setPreview(row));
-    });
-  }
 
   /* 8. Collapsible 3-Click Task Matcher (Homepage Footer) */
   const matcherToggle = document.getElementById("nf-matcher-toggle");
@@ -778,14 +709,7 @@
         href: "cases.html#experience-retail",
         linkText: "Открыть похожий кейс →",
       };
-      if (mState.channel === "Голосовые звонки") {
-        rec = {
-          title: "Голосовой администратор + запись",
-          desc: "Голосовой ассистент проверяет свободные окна по API, фиксирует визит и передаёт расшифровку звонка.",
-          href: "project-voice.html",
-          linkText: "Послушать голосовой стенд →",
-        };
-      } else if (mState.goal === "Ответы по документам с цитатой" || mState.crm === "База документов (PDF)") {
+      if (mState.goal === "Ответы по документам с цитатой" || mState.crm === "База документов (PDF)") {
         rec = {
           title: "Ответы по документам с точной цитатой",
           desc: "Поиск по регламентам и прайсам с дословной цитатой и ссылкой на пункт документа без додумывания условий.",

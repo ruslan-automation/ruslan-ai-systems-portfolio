@@ -4,7 +4,6 @@
     "project-knowledge.html": "rag-row",
     "project-consultant.html": "consultant",
     "project-questionnaire.html": "quiz",
-    "project-voice.html": "voice",
   };
   const STORAGE_KEY = "rz_gallery_return_y";
   const pageName = (url) => new URL(url, location.href).pathname.split("/").pop() || "index.html";
@@ -59,11 +58,19 @@
     if (event.persisted || navType === "back_forward") restoreGallery();
   });
 
+  function skipCover(transition) {
+    // An intentional skip rejects ready even though navigation succeeds.
+    transition.ready.catch((error) => {
+      if (error.name !== "AbortError") throw error;
+    });
+    transition.skipTransition();
+  }
+
   function pairCover(transition, otherUrl) {
     if (!transition) return;
     // Skip cover morph on narrow mobile screens where aspect ratio switches from 16:10 to 9:16
     if (narrow.matches || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      transition.skipTransition();
+      skipCover(transition);
       return;
     }
     const other = otherUrl && pageName(otherUrl);
@@ -71,7 +78,7 @@
       : cards[here] && other === "index.html" ? ".knowledge-film" : null;
     const cover = selector && document.querySelector(selector);
     if (!cover) {
-      transition.skipTransition();
+      skipCover(transition);
       return;
     }
     cover.style.viewTransitionName = "demo-cover";

@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"/>
+  <meta name="robots" content="noindex"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <title>Голосовой администратор | Руслан Зайнуллин</title>
   <meta content="Голосовой сценарий на ElevenLabs: разговор в браузере, уточнение запроса и результат тестовой записи. Задача, реализация и доступное демо." name="description"/>
@@ -18,13 +19,14 @@
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
   <link href="assets/css/neurofam.css?v=20261219a" rel="stylesheet"/>
   <link href="assets/css/neurofam-inner.css?v=20261219a" rel="stylesheet"/>
+  <link href="assets/css/demo-lab.css" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script src="assets/js/demo-navigation.js?v=20261219a"></script>
-  <script defer src="assets/js/knowledge-film.js?v=20261219a"></script>
+  <script defer src="assets/js/demo-media.js"></script>
   <script defer src="assets/js/portfolio.js?v=20261219a"></script>
   <script defer src="assets/js/neurofam.js?v=20261219a"></script>
 </head>
-<body id="top" class="nf-page">
+<body id="top" class="nf-page demo-page demo-voice">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="nf-header" id="nf-header">
@@ -32,6 +34,7 @@
     <nav class="nf-nav" aria-label="Основная навигация">
       <a href="cases.html">Кейсы</a>
       <a href="index.html#works" aria-current="page">Демо</a>
+      <a href="index.html#sites">Сайты</a>
       <a href="index.html#about">Обо мне</a>
       <a href="index.html#faq">Вопросы</a>
       <a href="resume.html">Резюме</a>
@@ -54,6 +57,7 @@
       <a href="index.html">Главная</a>
       <a href="cases.html">Кейсы</a>
       <a href="index.html#works" aria-current="page">Демо</a>
+      <a href="index.html#sites">Сайты</a>
       <a href="index.html#about">Обо мне</a>
       <a href="resume.html">Резюме</a>
       <a href="#contact">Контакты</a>
@@ -68,118 +72,93 @@
     <section class="nf-layer nf-layer--dark nf-inner-hero" data-theme="dark" aria-labelledby="project-title">
       <div class="nf-container nf-inner-hero-inner" data-reveal="">
         <div class="nf-stand-bar">
-          <a class="nf-back-pill" href="index.html#voice">← Все стенды</a>
-          <nav class="nf-stand-switcher" aria-label="Быстрое переключение стендов">
-            <a href="project-knowledge.html"><span>01</span> PDF · RAG</a>
+          <a class="nf-back-pill" href="index.html#works">← Все демо</a>
+          <nav class="nf-stand-switcher" aria-label="Быстрое переключение демо">
+            <a href="project-consultant.html"><span>01</span> Консультант</a>
             <a href="project-dashboard.html"><span>02</span> Дашборд</a>
-            <a href="project-consultant.html"><span>03</span> Консультант</a>
-            <a href="project-questionnaire.html"><span>04</span> Анкета n8n</a>
-            <a href="project-voice.html" aria-current="page"><span>05</span> Голос</a>
+            <a href="project-knowledge.html"><span>03</span> Документы</a>
+            <a href="project-questionnaire.html"><span>04</span> Анкета</a>
           </nav>
         </div>
-        <span class="nf-inner-eyebrow">Стенд 05 · Разговор в браузере · ElevenLabs</span>
-        <h1 id="project-title">Голосовой <span class="nf-accent">администратор</span></h1>
-        <p class="nf-inner-lead">Отвечает голосом прямо в браузере, проверяет свободные окна клиники по API и сразу показывает созданную запись в интерфейсе стенда.</p>
+        <div class="demo-title">
+          <h1 id="project-title">Голосовой <span class="nf-accent">администратор</span></h1>
+          <button type="button" class="demo-watch" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg> Видео проекта</button>
+        </div>
+        <p class="nf-inner-lead">Пример звонка в клинику. Администратор предлагает два окна и подтверждает выбранное время.</p>
       </div>
     </section>
 
     <div class="nf-layer nf-layer--dark-alt nf-sheet nf-inner-sheet" data-theme="dark">
       <div class="nf-container nf-project-stack">
 
-        <div>
-          <figure class="knowledge-film voice-film nf-film-bezel" data-project-film="">
-            <video aria-label="Голосовой администратор: выбор времени, уточнение пожеланий и подтверждение записи" controls="" data-landscape-poster="assets/img/voice-landscape-poster-v1.webp" data-landscape-src="media/voice-film-landscape-v6.mp4" data-portrait-poster="assets/img/voice-portrait-poster-v1.webp" data-portrait-src="media/voice-film-portrait-v6.mp4" id="voice-video" muted="" playsinline="" poster="assets/img/voice-landscape-poster-v1.webp" preload="none" src="media/voice-film-landscape-v6.mp4"></video>
-            <button aria-label="Смотреть ролик" class="knowledge-film-play" hidden="" title="Смотреть ролик" type="button">
-              <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg>
-            </button>
-          </figure>
-          <p class="knowledge-film-error" hidden=""><a class="nf-ink-link" href="media/voice-film-landscape-v6.mp4">Открыть видео</a></p>
-        </div>
+        <section class="demo-surface knowledge-film clinic" id="demo" aria-label="Тестовый звонок и календарь записи">
+          <div class="call">
+            <div class="call-head">
+              <span class="call-icon"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#phone"></use></svg></span>
+              <div><h2>Входящий звонок</h2><span id="call-state">Демозапись</span></div>
+              <span id="call-position">1 / 4</span>
+            </div>
+            <div class="call-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <audio preload="metadata" src="media/call-request.mp3"></audio>
+            <div class="demo-wave" aria-hidden="true"></div>
+            <div class="call-text" aria-live="polite">
+              <strong>Алексей</strong>
+              <p>Здравствуйте! Хочу записаться на консультацию. Можно завтра после обеда?</p>
+            </div>
+            <div class="call-actions">
+              <button class="call-play"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#pause"></use></svg><span>Слушать звонок</span></button>
+              <button class="call-next">Дальше →</button>
+            </div>
+          </div>
+          <div class="schedule">
+            <img src="assets/img/demo-reception.webp" alt=""/>
+            <div class="schedule-content">
+              <div class="visit-title">
+                <h2>Первичная консультация</h2>
+                <span>30 мин</span>
+              </div>
+              <p class="visit-date"></p>
+              <ol class="visit-week" aria-label="Расписание на неделю"></ol>
+              <div class="visit-times" role="group" aria-label="Время приёма">
+                <button aria-pressed="false">14:30</button>
+                <button aria-pressed="true">15:00</button>
+              </div>
+              <div class="visit-info" role="status">
+                <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#calendar-check"></use></svg><strong>Ожидает подтверждения</strong>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <div class="nf-project-cta-bar">
-          <a class="nf-btn" href="https://demo.ruslanzaynullin.ru/demo/voice/" rel="noopener noreferrer" target="_blank">Попробовать голосового администратора ↗</a>
-          <a class="nf-btn nf-btn--ink-ghost" href="https://t.me/RZAutomationBot" rel="noopener noreferrer" target="_blank">Меню ботов в Telegram ↗</a>
-        </div>
-
-        <dl class="nf-spec-bar" data-reveal="">
+        <div class="demo-meta">
+        <dl class="nf-spec-bar">
           <div class="nf-spec-item"><dt>Формат</dt><dd>Разговор в браузере</dd></div>
           <div class="nf-spec-item"><dt>Технологии</dt><dd>ElevenLabs · OpenAI API · Python</dd></div>
           <div class="nf-spec-item"><dt>Моя работа</dt><dd>Голосовой сценарий и серверная запись</dd></div>
         </dl>
-
-        <!-- Live Interactive Call Timeline -->
-        <section class="nf-sandbox" aria-label="Интерактивный разбор голосового звонка" data-reveal="">
-          <div class="nf-sandbox-head">
-            <div class="nf-sandbox-title">
-              <span class="dash-dot" aria-hidden="true"></span>
-              <strong>Пройдите звонок без микрофона</strong>
-            </div>
-            <span class="nf-sandbox-hint">Переключайте реплики — справа пошагово создаётся запись в клинике</span>
+          <details class="demo-info">
+            <summary>О проекте <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#plus"></use></svg></summary>
+            <p>В рабочем прототипе голосовой агент запрашивает свободное время и создаёт тестовую запись через Python API. Здесь использованы заранее озвученные реплики. Микрофон не нужен, информация в клинику не передаётся.</p>
+          </details>
+          <div class="demo-links">
+          <a class="demo-out" href="https://demo.ruslanzaynullin.ru/demo/voice/" rel="noopener noreferrer" target="_blank">Открыть стенд с микрофоном ↗</a>
+          <a class="demo-out" href="https://t.me/RZAutomationBot" rel="noopener noreferrer" target="_blank">Меню ботов в Telegram ↗</a>
           </div>
-          <div class="nf-sandbox-body">
-            <div>
-              <div class="nf-step-pills" role="group" aria-label="Этапы звонка">
-                <button type="button" class="nf-step-pill" data-v-step="1" aria-pressed="true">01 · Запрос</button>
-                <button type="button" class="nf-step-pill" data-v-step="2" aria-pressed="false">02 · Слоты</button>
-                <button type="button" class="nf-step-pill" data-v-step="3" aria-pressed="false">03 · Выбор 15:00</button>
-                <button type="button" class="nf-step-pill" data-v-step="4" aria-pressed="false">04 · Бронь</button>
-              </div>
-              <div class="nf-chat-list">
-                <div class="nf-turn is-active" data-v-turn="1"><small>Пациент · 0:02</small>Здравствуйте, хочу записаться на первичную консультацию завтра после обеда.</div>
-                <div class="nf-turn nf-turn--bot is-dim" data-v-turn="2"><small>Администратор · 0:06</small>Добрый день! На завтра свободны окна в 14:30 и 15:00. Какое время вам удобнее?</div>
-                <div class="nf-turn is-dim" data-v-turn="3"><small>Пациент · 0:11</small>Давайте на 15:00, меня зовут Алексей.</div>
-                <div class="nf-turn nf-turn--bot is-dim" data-v-turn="4"><small>Администратор · 0:16</small>Записала вас на завтра в 15:00 на первичную консультацию. Подтверждение уже в карточке визита.</div>
-              </div>
-            </div>
-
-            <div class="nf-result-card" aria-live="polite">
-              <h3>Создаваемая запись клиники</h3>
-              <dl class="nf-result-dl">
-                <div id="v-row-service" class="is-updated"><dt>Услуга</dt><dd id="v-val-service">Первичная консультация</dd></div>
-                <div id="v-row-slot"><dt>Дата и время</dt><dd id="v-val-slot">Запрос слотов…</dd></div>
-                <div id="v-row-client"><dt>Пациент</dt><dd id="v-val-client">—</dd></div>
-                <div id="v-row-status"><dt>Статус</dt><dd id="v-val-status">Идёт диалог</dd></div>
-              </dl>
-              <div class="nf-result-status" id="v-log">Этап 1/4 · Определена услуга и желаемый день</div>
-            </div>
-          </div>
-        </section>
-
-        <div class="nf-editorial-split" data-reveal="">
-          <section class="nf-editorial-col">
-            <h2>Задача</h2>
-            <p>Показать сквозной путь голосового обращения: от вопроса о свободных окнах до фактического создания записи на сервере.</p>
-          </section>
-          <section class="nf-editorial-col">
-            <h2>Что сделал</h2>
-            <ul class="nf-case-bullets">
-              <li><strong>Голосовой агент:</strong> естественный сценарий администратора клиники на ElevenLabs.</li>
-              <li><strong>Вызов инструментов:</strong> проверка расписания и фиксация брони через Python API.</li>
-              <li><strong>Веб-стенд:</strong> живая расшифровка реплик и карточка визита на одном экране.</li>
-            </ul>
-          </section>
         </div>
 
-        <section class="nf-timeline-wrap" data-reveal="">
-          <h2>Как устроено</h2>
-          <ol class="nf-timeline">
-            <li><span class="nf-timeline-num">01</span><strong>Звонок</strong><span>Разговор прямо во вкладке.</span></li>
-            <li><span class="nf-timeline-num">02</span><strong>Слоты</strong><span>Проверка свободных часов.</span></li>
-            <li><span class="nf-timeline-num">03</span><strong>Бронь</strong><span>Сервер фиксирует визит.</span></li>
-            <li><span class="nf-timeline-num">04</span><strong>Итог</strong><span>Карточка записи на экране.</span></li>
-          </ol>
-        </section>
+        <dialog class="demo-film" aria-label="Видео проекта">
+          <button type="button" class="demo-close" title="Закрыть видео" aria-label="Закрыть видео"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#x"></use></svg></button>
+          <figure class="knowledge-film voice-film nf-film-bezel" data-project-film="">
+            <video aria-label="Голосовой администратор: выбор времени, уточнение пожеланий и подтверждение записи" controls="" data-landscape-poster="assets/img/voice-landscape-poster-v1.webp" data-landscape-src="media/voice-film-landscape-v6.mp4" data-portrait-poster="assets/img/voice-portrait-poster-v1.webp" data-portrait-src="media/voice-film-portrait-v6.mp4" id="voice-video" muted="" playsinline="" poster="assets/img/voice-landscape-poster-v1.webp" preload="none" src="media/voice-film-landscape-v6.mp4"></video>
+          </figure>
+          <p class="knowledge-film-error" hidden=""><a class="nf-ink-link" href="media/voice-film-landscape-v6.mp4">Открыть видео</a></p>
+        </dialog>
 
-        <div class="nf-demo-note">
-          <strong>О демо</strong>
-          <p>Запись создаётся в тестовой клинике. Доступен один живой звонок до 2 минут (нужен микрофон).</p>
-        </div>
-
-        <a class="nf-next-demo" href="project-knowledge.html">
-          <img alt="" loading="lazy" src="assets/img/knowledge-dynamic-16x9-v1.webp"/>
+        <a class="nf-next-demo" href="project-consultant.html">
+          <img alt="" loading="lazy" src="assets/img/preview-consultant.jpg"/>
           <span>
-            <small>Следующий стенд · 01</small>
-            <strong>Ответы по документам (PDF / RAG)</strong>
+            <small>Следующий пример · 01</small>
+            <strong>ИИ-консультант по кухне</strong>
           </span>
           <span aria-hidden="true" class="nf-next-arrow">→</span>
         </a>
@@ -211,6 +190,7 @@
           <ul>
             <li><a href="cases.html">Рабочие кейсы</a></li>
             <li><a href="index.html#works">Демо в браузере</a></li>
+            <li><a href="index.html#sites">Интерактивные сайты</a></li>
             <li><a href="index.html#about">Обо мне</a></li>
             <li><a href="index.html#faq">Частые вопросы</a></li>
           </ul>
@@ -220,7 +200,7 @@
           <ul>
             <li><a href="project-dashboard.html">Макет дашборда</a></li>
             <li><a href="project-knowledge.html">Ответы по документам</a></li>
-            <li><a href="project-voice.html">Голосовой администратор</a></li>
+            <li><a href="project-consultant.html">Заявка из чата</a></li>
             <li><a href="resume.html">Веб-резюме</a></li>
             <li><a download="" href="media/ruslan-zaynullin-resume.pdf?v=20261219">Резюме PDF ↓</a></li>
           </ul>
@@ -239,37 +219,93 @@
 
   <script>
     (() => {
-      const DATA = {
-        "1": { slot: "Запрос слотов…", client: "—", status: "Идёт диалог", updated: ["service"], log: "Этап 1/4 · Определена услуга и желаемый день" },
-        "2": { slot: "Доступны: 14:30 и 15:00", client: "—", status: "Ожидает выбора", updated: ["slot"], log: "Этап 2/4 · Сервер вернул 2 свободных окна" },
-        "3": { slot: "Завтра · 15:00", client: "Алексей (тестовая запись)", status: "Создание брони…", updated: ["slot", "client"], log: "Этап 3/4 · Зафиксированы слот 15:00 и имя пациента" },
-        "4": { slot: "Завтра · 15:00", client: "Алексей (тестовая запись)", status: "Подтверждено на сервере", updated: ["status"], log: "Этап 4/4 · Бронь сохранена и показана в карточке визита" }
-      };
-      const pills = document.querySelectorAll("[data-v-step]");
-      const turns = document.querySelectorAll("[data-v-turn]");
-      const rows = {
-        service: document.getElementById("v-row-service"),
-        slot: document.getElementById("v-row-slot"),
-        client: document.getElementById("v-row-client"),
-        status: document.getElementById("v-row-status")
-      };
-      pills.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const n = Number(btn.dataset.vStep);
-          const s = DATA[btn.dataset.vStep];
-          pills.forEach((p) => p.setAttribute("aria-pressed", String(p === btn)));
-          turns.forEach((t) => {
-            const tn = Number(t.dataset.vTurn);
-            t.classList.toggle("is-dim", tn > n);
-            t.classList.toggle("is-active", tn === n);
-          });
-          document.getElementById("v-val-slot").textContent = s.slot;
-          document.getElementById("v-val-client").textContent = s.client;
-          document.getElementById("v-val-status").textContent = s.status;
-          document.getElementById("v-log").textContent = s.log;
-          Object.entries(rows).forEach(([k, el]) => el.classList.toggle("is-updated", s.updated.includes(k)));
+      const root = document.querySelector(".clinic");
+      const player = root.querySelector("audio");
+      const play = root.querySelector(".call-play");
+      const next = root.querySelector(".call-next");
+      const slots = root.querySelectorAll(".visit-times button");
+      const status = root.querySelector("#call-state");
+      const date = new Date();
+      date.setHours(12, 0, 0, 0);
+      date.setDate(date.getDate() + 1);
+      const format = (day, options) => day.toLocaleDateString("ru-RU", options);
+      const dayLabel = format(date, {day:"numeric", month:"long"});
+      root.querySelector(".visit-date").textContent = "Завтра, " + dayLabel;
+      const week = root.querySelector(".visit-week");
+      for (let i = -2; i < 5; i++) {
+        const d = new Date(date);
+        d.setDate(date.getDate() + i);
+        const li = document.createElement("li");
+        if (!i) li.setAttribute("aria-current", "date");
+        li.innerHTML = "<span>" + format(d, {weekday:"short"}) + "</span>" + d.getDate();
+        week.append(li);
+      }
+
+      let time = "15:00";
+      let turn = 0;
+      let completed = false;
+      const lines = () => [
+        ["Алексей", "Здравствуйте! Хочу записаться на консультацию. Можно завтра после обеда?", "request"],
+        ["Администратор", "Добрый день! Завтра можно в 14:30 или в 15:00. Какое время вам удобно?", "options"],
+        ["Алексей", "Давайте в " + time + ". Меня зовут Алексей.", time.replace(":", "")],
+        ["Администратор", "Алексей, записала вас на завтра в " + time + ". До встречи!", "done-" + time.replace(":", "")]
+      ];
+      function syncButtons() {
+        const live = !player.paused;
+        play.classList.toggle("playing", live);
+        play.querySelector("span").textContent = live ? "Пауза" : completed ? "Слушать снова" :
+          player.currentTime > 0 ? "Продолжить" : turn ? "Слушать" : "Слушать звонок";
+        status.textContent = completed ? "Звонок завершён" : live ? "Идёт разговор" :
+          player.currentTime ? "На паузе" : "Демозапись";
+      }
+      function playLine() {
+        player.play().catch(error => {
+          if (error.name !== "AbortError") {
+            syncButtons();
+            status.textContent = "Аудио недоступно";
+          }
         });
+      }
+      function show(index, autoplay) {
+        turn = index;
+        completed = false;
+        const [speaker, text, file] = lines()[turn];
+        const src = "media/call-" + file + ".mp3";
+        if (player.getAttribute("src") !== src) {
+          player.pause();
+          player.src = src;
+        }
+        root.dataset.turn = turn;
+        root.querySelector("#call-position").textContent = (turn + 1) + " / 4";
+        root.querySelectorAll(".call-progress i").forEach((el, i) => el.classList.toggle("active", i <= turn));
+        root.querySelector(".call-text strong").textContent = speaker;
+        root.querySelector(".call-text p").textContent = text;
+        next.textContent = turn === 3 ? "Сначала" : "Дальше →";
+        slots.forEach(btn => btn.setAttribute("aria-pressed", btn.textContent === time));
+        root.querySelector(".visit-info strong").textContent = [
+          "Ожидает подтверждения", "Доступно два окна",
+          "Алексей выбрал " + time, "Подтверждено · " + dayLabel + ", " + time
+        ][turn];
+        syncButtons();
+        if (autoplay) playLine();
+      }
+      slots.forEach(btn => btn.onclick = () => {
+        if (time === btn.textContent && turn >= 2) return;
+        time = btn.textContent;
+        show(2, !player.paused);
       });
+      player.onplay = player.onpause = syncButtons;
+      player.onended = () => {
+        if (turn < 3) show(turn + 1, true);
+        else { completed = true; syncButtons(); }
+      };
+      play.onclick = () => {
+        if (completed) show(0, true);
+        else if (player.paused) playLine();
+        else player.pause();
+      };
+      next.onclick = () => show((turn + 1) % 4, turn < 3 && !player.paused);
+      show(0, false);
     })();
   </script>
 </body>

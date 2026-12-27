@@ -18,13 +18,14 @@
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
   <link href="assets/css/neurofam.css?v=20261219a" rel="stylesheet"/>
   <link href="assets/css/neurofam-inner.css?v=20261219a" rel="stylesheet"/>
+  <link href="assets/css/demo-lab.css" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script src="assets/js/demo-navigation.js?v=20261219a"></script>
-  <script defer src="assets/js/knowledge-film.js?v=20261219a"></script>
+  <script defer src="assets/js/demo-media.js"></script>
   <script defer src="assets/js/portfolio.js?v=20261219a"></script>
   <script defer src="assets/js/neurofam.js?v=20261219a"></script>
 </head>
-<body id="top" class="nf-page">
+<body id="top" class="nf-page demo-page demo-consultant">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="nf-header" id="nf-header">
@@ -32,6 +33,7 @@
     <nav class="nf-nav" aria-label="Основная навигация">
       <a href="cases.html">Кейсы</a>
       <a href="index.html#works" aria-current="page">Демо</a>
+      <a href="index.html#sites">Сайты</a>
       <a href="index.html#about">Обо мне</a>
       <a href="index.html#faq">Вопросы</a>
       <a href="resume.html">Резюме</a>
@@ -54,6 +56,7 @@
       <a href="index.html">Главная</a>
       <a href="cases.html">Кейсы</a>
       <a href="index.html#works" aria-current="page">Демо</a>
+      <a href="index.html#sites">Сайты</a>
       <a href="index.html#about">Обо мне</a>
       <a href="resume.html">Резюме</a>
       <a href="#contact">Контакты</a>
@@ -68,116 +71,93 @@
     <section class="nf-layer nf-layer--dark nf-inner-hero" data-theme="dark" aria-labelledby="project-title">
       <div class="nf-container nf-inner-hero-inner" data-reveal="">
         <div class="nf-stand-bar">
-          <a class="nf-back-pill" href="index.html#consultant">← Все стенды</a>
-          <nav class="nf-stand-switcher" aria-label="Быстрое переключение стендов">
-            <a href="project-knowledge.html"><span>01</span> PDF · RAG</a>
+          <a class="nf-back-pill" href="index.html#consultant">← Все демо</a>
+          <nav class="nf-stand-switcher" aria-label="Быстрое переключение демо">
+            <a href="project-consultant.html" aria-current="page"><span>01</span> Консультант</a>
             <a href="project-dashboard.html"><span>02</span> Дашборд</a>
-            <a href="project-consultant.html" aria-current="page"><span>03</span> Консультант</a>
-            <a href="project-questionnaire.html"><span>04</span> Анкета n8n</a>
-            <a href="project-voice.html"><span>05</span> Голос</a>
+            <a href="project-knowledge.html"><span>03</span> Документы</a>
+            <a href="project-questionnaire.html"><span>04</span> Анкета</a>
           </nav>
         </div>
-        <span class="nf-inner-eyebrow">Стенд 03 · Свободный диалог · Текст и голос</span>
-        <h1 id="project-title">ИИ&#8209;консультант <span class="nf-accent">по кухне</span></h1>
-        <p class="nf-inner-lead">Понимает текст и голосовые сообщения в Telegram, пересчитывает варианты при смене бюджета на ходу и собирает чистую карточку для замерщика.</p>
+        <div class="demo-title">
+          <h1 id="project-title">ИИ&#8209;консультант <span class="nf-accent">по кухне</span></h1>
+          <button type="button" class="demo-watch" aria-haspopup="dialog"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg> Видео проекта</button>
+        </div>
+        <p class="nf-inner-lead">Клиент меняет бюджет голосовым сообщением. Бот обновляет заявку, сохраняя размеры и технику.</p>
       </div>
     </section>
 
     <div class="nf-layer nf-layer--dark-alt nf-sheet nf-inner-sheet" data-theme="dark">
       <div class="nf-container nf-project-stack">
 
-        <div>
-          <figure class="knowledge-film consultant-film nf-film-bezel" data-project-film="">
-            <video aria-label="ИИ-консультант по кухне: уточнение деталей, изменение бюджета и сохранение пожеланий" controls="" data-landscape-poster="assets/img/consultant-film-poster-landscape.webp" data-landscape-src="media/consultant-film-landscape-v8.mp4" data-portrait-poster="assets/img/consultant-film-poster-portrait.webp" data-portrait-src="media/consultant-film-portrait-v8.mp4" id="consultant-video" muted="" playsinline="" poster="assets/img/consultant-film-poster-landscape.webp" preload="none" src="media/consultant-film-landscape-v8.mp4"></video>
-            <button aria-label="Смотреть ролик" class="knowledge-film-play" hidden="" title="Смотреть ролик" type="button">
-              <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg>
-            </button>
-          </figure>
-          <p class="knowledge-film-error" hidden=""><a class="nf-ink-link" href="media/consultant-film-landscape-v8.mp4">Открыть видео</a></p>
-        </div>
+        <section class="demo-surface knowledge-film consult" id="demo" aria-label="Пример диалога в Telegram и заявки в CRM">
+          <div class="tg-chat">
+            <div class="tg-title">
+              <img src="assets/img/kitchen-green.webp" width="42" height="42" alt=""/>
+              <div><h2>Кухонная студия</h2><span>бот</span></div>
+              <span class="tg-channel"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#send"></use></svg> Telegram</span>
+            </div>
+            <div class="tg-feed">
+              <p class="tg-out demo-appear">Нужна угловая кухня 3,4 м со встроенным холодильником. Бюджет до 300 тысяч.<time>14:01</time></p>
+              <p class="tg-in demo-appear">Учту холодильник. Ремонт уже закончили или ещё идёт?<time>14:01</time></p>
+              <div class="tg-out tg-audio demo-appear">
+                <audio preload="metadata" src="media/budget-note.mp3"></audio>
+                <button type="button" class="listen" aria-label="Воспроизвести голосовое сообщение" title="Воспроизвести голосовое сообщение">
+                  <span class="note-icon"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#pause"></use></svg></span>
+                  <span class="demo-wave" aria-hidden="true"></span>
+                  <span class="note-length">0:07</span>
+                </button>
+                <p>Ремонт ещё идёт. Давайте всё-таки уложимся в 220 тысяч. Подберёте другие фасады?<time>14:02</time></p>
+              </div>
+              <p class="tg-in demo-appear" id="tg-reply" hidden>Да, предложу матовые фасады из МДФ. Для расчёта оставил ваши 3,4 м и встроенный холодильник.<time>14:02</time></p>
+              <button type="button" class="demo-action" id="tg-advance">Показать ответ бота →</button>
+            </div>
+          </div>
+          <div class="consult-fields" aria-live="polite">
+            <div class="consult-head"><span>CRM</span> Заявка № 104</div>
+            <h2>Расчёт кухни</h2>
+            <div class="consult-budget">
+              <span>Бюджет до</span>
+              <div><del hidden>300 000 ₽</del> <strong>300 000 ₽</strong></div>
+            </div>
+            <dl>
+              <div><dt>Планировка</dt><dd>Угловая · 3,4 м</dd></div>
+              <div><dt>Техника</dt><dd>Встроенный холодильник</dd></div>
+              <div><dt>Ремонт</dt><dd id="repair">Уточняется</dd></div>
+              <div><dt>Фасады</dt><dd id="facade">Ещё не выбраны</dd></div>
+            </dl>
+            <p class="consult-status">Уточнение деталей</p>
+          </div>
+        </section>
 
-        <div class="nf-project-cta-bar">
-          <a class="nf-btn" href="https://t.me/Consultkitchenbot?start=consult" rel="noopener noreferrer" target="_blank">Попробовать в Telegram ↗</a>
-        </div>
-
-        <dl class="nf-spec-bar" data-reveal="">
+        <div class="demo-meta">
+        <dl class="nf-spec-bar">
           <div class="nf-spec-item"><dt>Формат</dt><dd>Свободный диалог</dd></div>
           <div class="nf-spec-item"><dt>Технологии</dt><dd>OpenAI API · Whisper · Python · n8n</dd></div>
           <div class="nf-spec-item"><dt>Моя работа</dt><dd>Сценарий, база знаний и память контекста</dd></div>
         </dl>
-
-        <!-- Live Interactive Context-Memory Stepper -->
-        <section class="nf-sandbox" aria-label="Интерактивный разбор обновления контекста" data-reveal="">
-          <div class="nf-sandbox-head">
-            <div class="nf-sandbox-title">
-              <span class="dash-dot" aria-hidden="true"></span>
-              <strong>Как обновляется карточка в диалоге</strong>
-            </div>
-            <span class="nf-sandbox-hint">Переключайте шаги — справа поля CRM меняются без повторного опроса</span>
+          <details class="demo-info">
+            <summary>О проекте <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#plus"></use></svg></summary>
+            <p>В Telegram бот обрабатывает голосовые и текстовые сообщения в одном диалоге. Настроил распознавание речи, подбор материалов и обновление полей заявки без повторных вопросов. На странице показан пример с заранее подготовленной аудиозаписью.</p>
+          </details>
+          <div class="demo-links">
+          <a class="demo-out" href="https://t.me/Consultkitchenbot?start=consult" rel="noopener noreferrer" target="_blank">Попробовать в Telegram ↗</a>
           </div>
-          <div class="nf-sandbox-body">
-            <div>
-              <div class="nf-step-pills" role="group" aria-label="Шаги диалога">
-                <button type="button" class="nf-step-pill" data-c-step="1" aria-pressed="true">01 · Запрос текстом</button>
-                <button type="button" class="nf-step-pill" data-c-step="2" aria-pressed="false">02 · Голосовая правка</button>
-                <button type="button" class="nf-step-pill" data-c-step="3" aria-pressed="false">03 · Готово для CRM</button>
-              </div>
-              <div class="nf-chat-list">
-                <div class="nf-turn is-active" data-c-turn="1"><small>Клиент · текстом</small>Нужна угловая кухня 3,4 метра, встроенный холодильник, бюджет до 300 тысяч.</div>
-                <div class="nf-turn nf-turn--bot is-active" data-c-turn="1"><small>ИИ-консультант</small>Записал угловую планировку 3,4 м под встроенный холодильник. Ремонт уже завершён или ещё идёт?</div>
-                <div class="nf-turn is-dim" data-c-turn="2"><small>Клиент · голосовое (Whisper)</small>Ремонт ещё идёт, и давайте всё-таки уложимся до 220 тысяч — пересчитайте фасады.</div>
-                <div class="nf-turn nf-turn--bot is-dim" data-c-turn="3"><small>ИИ-консультант</small>Обновил бюджет до 220 тыс. ₽ и подобрал матовые фасады МДФ под ваши 3,4 м без повторного опроса.</div>
-              </div>
-            </div>
-
-            <div class="nf-result-card" aria-live="polite">
-              <h3>Карточка параметров для менеджера</h3>
-              <dl class="nf-result-dl">
-                <div id="c-row-layout" class="is-updated"><dt>Планировка</dt><dd id="c-val-layout">Угловая · 3,4 м</dd></div>
-                <div id="c-row-tech" class="is-updated"><dt>Техника</dt><dd id="c-val-tech">Встроенный холодильник</dd></div>
-                <div id="c-row-budget" class="is-updated"><dt>Бюджет</dt><dd id="c-val-budget">До 300 тыс. ₽</dd></div>
-                <div id="c-row-stage"><dt>Этап и фасады</dt><dd id="c-val-stage">Уточняется…</dd></div>
-              </dl>
-              <div class="nf-result-status" id="c-status">Шаг 1/3 · Первичные параметры зафиксированы</div>
-            </div>
-          </div>
-        </section>
-
-        <div class="nf-editorial-split" data-reveal="">
-          <section class="nf-editorial-col">
-            <h2>Задача</h2>
-            <p>Собрать вводные для расчёта в свободной переписке, не заставляя клиента заново отвечать на все вопросы, если по ходу диалога изменился бюджет или планировка.</p>
-          </section>
-          <section class="nf-editorial-col">
-            <h2>Что сделал</h2>
-            <ul class="nf-case-bullets">
-              <li><strong>Текст + голос:</strong> распознавание голосовых через Whisper в единой истории диалога.</li>
-              <li><strong>Живое обновление полей:</strong> правки клиента перезаписывают только изменённый параметр.</li>
-              <li><strong>База материалов:</strong> ответы по фасадам и комплектациям без выдуманных цен.</li>
-            </ul>
-          </section>
         </div>
 
-        <section class="nf-timeline-wrap" data-reveal="">
-          <h2>Как устроено</h2>
-          <ol class="nf-timeline">
-            <li><span class="nf-timeline-num">01</span><strong>Обращение</strong><span>Текст или голос в Telegram.</span></li>
-            <li><span class="nf-timeline-num">02</span><strong>Память</strong><span>История и расшифровка речи.</span></li>
-            <li><span class="nf-timeline-num">03</span><strong>Пересчёт</strong><span>Актуализация полей на ходу.</span></li>
-            <li><span class="nf-timeline-num">04</span><strong>Сводка</strong><span>Чистая заявка менеджеру.</span></li>
-          </ol>
-        </section>
+        <dialog class="demo-film" aria-label="Видео проекта">
+          <button type="button" class="demo-close" title="Закрыть видео" aria-label="Закрыть видео"><svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#x"></use></svg></button>
+          <figure class="knowledge-film consultant-film nf-film-bezel" data-project-film="">
+            <video aria-label="ИИ-консультант по кухне: уточнение деталей, изменение бюджета и сохранение пожеланий" controls="" data-landscape-poster="assets/img/consultant-film-poster-landscape.webp" data-landscape-src="media/consultant-film-landscape-v8.mp4" data-portrait-poster="assets/img/consultant-film-poster-portrait.webp" data-portrait-src="media/consultant-film-portrait-v8.mp4" id="consultant-video" muted="" playsinline="" poster="assets/img/consultant-film-poster-landscape.webp" preload="none" src="media/consultant-film-landscape-v8.mp4"></video>
+          </figure>
+          <p class="knowledge-film-error" hidden=""><a class="nf-ink-link" href="media/consultant-film-landscape-v8.mp4">Открыть видео</a></p>
+        </dialog>
 
-        <div class="nf-demo-note">
-          <strong>О демо</strong>
-          <p>Консультация работает на тестовых данных мебельной студии — можно отправить и текст, и короткое голосовое сообщение.</p>
-        </div>
-
-        <a class="nf-next-demo" href="project-questionnaire.html">
-          <img alt="" loading="lazy" src="assets/img/questionnaire-landscape-poster-v2.webp"/>
+        <a class="nf-next-demo" href="project-dashboard.html">
+          <img alt="" loading="lazy" src="assets/img/preview-dashboard.jpg"/>
           <span>
-            <small>Следующий стенд · 04</small>
-            <strong>Анкета для заказа кухни</strong>
+            <small>Следующий пример · 02</small>
+            <strong>Дашборд руководителя сети студий</strong>
           </span>
           <span aria-hidden="true" class="nf-next-arrow">→</span>
         </a>
@@ -209,6 +189,7 @@
           <ul>
             <li><a href="cases.html">Рабочие кейсы</a></li>
             <li><a href="index.html#works">Демо в браузере</a></li>
+            <li><a href="index.html#sites">Интерактивные сайты</a></li>
             <li><a href="index.html#about">Обо мне</a></li>
             <li><a href="index.html#faq">Частые вопросы</a></li>
           </ul>
@@ -218,7 +199,7 @@
           <ul>
             <li><a href="project-dashboard.html">Макет дашборда</a></li>
             <li><a href="project-knowledge.html">Ответы по документам</a></li>
-            <li><a href="project-voice.html">Голосовой администратор</a></li>
+            <li><a href="project-consultant.html">Заявка из чата</a></li>
             <li><a href="resume.html">Веб-резюме</a></li>
             <li><a download="" href="media/ruslan-zaynullin-resume.pdf?v=20261219">Резюме PDF ↓</a></li>
           </ul>
@@ -237,39 +218,42 @@
 
   <script>
     (() => {
-      const STEPS = {
-        "1": { budget: "До 300 тыс. ₽", stage: "Уточняется…", updated: ["layout", "tech", "budget"], status: "Шаг 1/3 · Первичные параметры зафиксированы" },
-        "2": { budget: "До 220 тыс. ₽ (обновлён)", stage: "Идёт ремонт", updated: ["budget", "stage"], status: "Шаг 2/3 · Whisper распознал голосовую правку бюджета" },
-        "3": { budget: "До 220 тыс. ₽ (обновлён)", stage: "Идёт ремонт · МДФ мат", updated: ["stage"], status: "Шаг 3/3 · Карточка готова к передаче в CRM без повторного опроса" }
-      };
-      const pills = document.querySelectorAll("[data-c-step]");
-      const turns = document.querySelectorAll("[data-c-turn]");
-      const valBudget = document.getElementById("c-val-budget");
-      const valStage = document.getElementById("c-val-stage");
-      const status = document.getElementById("c-status");
-      const rows = {
-        layout: document.getElementById("c-row-layout"),
-        tech: document.getElementById("c-row-tech"),
-        budget: document.getElementById("c-row-budget"),
-        stage: document.getElementById("c-row-stage")
-      };
-
-      pills.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const n = Number(btn.dataset.cStep);
-          const s = STEPS[btn.dataset.cStep];
-          pills.forEach((p) => p.setAttribute("aria-pressed", String(p === btn)));
-          turns.forEach((t) => {
-            const tn = Number(t.dataset.cTurn);
-            t.classList.toggle("is-dim", tn > n);
-            t.classList.toggle("is-active", tn === n);
+      const root = document.querySelector(".consult");
+      const note = root.querySelector("audio");
+      const play = root.querySelector(".listen");
+      const next = root.querySelector("#tg-advance");
+      const reply = root.querySelector("#tg-reply");
+      const amount = root.querySelector(".consult-budget strong");
+      function update(done) {
+        reply.hidden = !done;
+        root.classList.toggle("revised", done);
+        amount.textContent = done ? "220 000 ₽" : "300 000 ₽";
+        root.querySelector("del").hidden = !done;
+        root.querySelector("#repair").textContent = done ? "В процессе" : "Уточняется";
+        root.querySelector("#facade").textContent = done ? "Матовый МДФ" : "Ещё не выбраны";
+        root.querySelector(".consult-status").textContent = done ? "Заявка обновлена" : "Уточнение деталей";
+        next.textContent = done ? "К началу диалога" : "Показать ответ бота →";
+      }
+      function sync() {
+        const label = note.paused ? "Воспроизвести голосовое сообщение" : "Пауза";
+        play.title = label;
+        play.setAttribute("aria-label", label);
+        play.classList.toggle("playing", !note.paused);
+      }
+      play.onclick = () => {
+        if (note.paused) {
+          note.play().catch(error => {
+            if (error.name !== "AbortError") root.querySelector(".note-length").textContent = "Нет звука";
           });
-          valBudget.textContent = s.budget;
-          valStage.textContent = s.stage;
-          status.textContent = s.status;
-          Object.entries(rows).forEach(([k, el]) => el.classList.toggle("is-updated", s.updated.includes(k)));
-        });
-      });
+        } else note.pause();
+      };
+      note.onplay = note.onpause = sync;
+      note.onended = () => update(true);
+      next.onclick = () => {
+        note.pause();
+        note.currentTime = 0;
+        update(reply.hidden);
+      };
     })();
   </script>
 </body>
