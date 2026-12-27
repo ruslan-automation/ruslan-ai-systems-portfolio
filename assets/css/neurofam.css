@@ -1041,44 +1041,25 @@ img, video, svg {
   transform: translateY(-4px);
 }
 
-/* Case video and shared player controls */
-.nf-video-card {
-  background: #101927;
-  color: var(--nf-light);
-}
-
-.nf-video-screen { overflow: hidden; background: #0d1422; }
-
-.nf-video-screen .story-video {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-}
-
-.nf-video-foot {
-  padding: 12px 19px 13px;
-  display: grid;
-  gap: 10px;
-}
-
+/* Chapter navigation inside the shared video dialog */
 .film-chapters {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .film-chapters button {
   position: relative;
-  height: auto;
-  padding: 11px 0 2px;
+  min-height: 42px;
+  padding: 10px 0 0;
   cursor: pointer;
   text-align: left;
   font-family: var(--nf-sans);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.25;
-  color: rgba(196, 212, 236, 0.56);
+  color: #b6c3d9;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1109,40 +1090,6 @@ img, video, svg {
   background: var(--nf-accent-bright);
   transform: scaleX(var(--chapter-progress, 0));
   transform-origin: left;
-}
-
-.nf-video-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.nf-video-title {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  min-width: 0;
-}
-
-.nf-video-title strong {
-  font-size: 14.5px;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.nf-video-title time {
-  font-family: var(--nf-sans);
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--nf-light-muted);
-}
-
-.nf-video-controls {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex: none;
 }
 
 .nf-icon-btn {
@@ -2165,10 +2112,13 @@ img, video, svg {
 
 .film-dialog video {
   width: 100%;
-  border-radius: 14px 5px 14px 5px;
-  background: #000;
+  max-height: 66dvh;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #070a0f;
 }
 
+.film-dialog .film-fallback a { text-decoration: underline; }
 .film-dialog > p {
   margin-top: 12px;
   font-size: 14px;
@@ -2452,9 +2402,6 @@ img, video, svg {
   }
   .nf-process--flow li:not(:last-child) .nf-proc-badge::after {
     content: "";
-  }
-  .film-chapters button {
-    font-size: 10px;
   }
   .nf-mask-track {
     height: 132svh;

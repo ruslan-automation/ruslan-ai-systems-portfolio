@@ -11,7 +11,7 @@
   --rule: #192f501f;
   --nf-grid-light: #19385706;
   background-color: #f7f9fb;
-  padding: clamp(120px, 15svh, 165px) 0 145px;
+  padding: clamp(104px, 13svh, 146px) 0 145px;
 }
 .work-heading, .work-more, .work-link, .work-index, .work-actions {
   display: flex;
@@ -21,11 +21,12 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px 20px;
-  margin-bottom: 56px;
+  margin-bottom: 42px;
 }
-.work-heading h2, .connect h2 { font-size: 72px; line-height: 1.12; font-weight: 510; }
-.work-heading em, .connect em { font: italic 400 1.05em/1.05 Georgia, "Times New Roman", serif; }
-.work-heading em { color: var(--ink-blue); }
+.work-heading h2 { font-size: 62px; line-height: 1.12; letter-spacing: 0; }
+.nf-cases .nf-rail-num { color: var(--nf-accent); }
+.connect h2 { line-height: 1.12; font-weight: 510; }
+.connect em { font: italic 400 1.05em/1.05 Georgia, "Times New Roman", serif; }
 .work-more, .work-link {
   width: fit-content;
   gap: 12px;
@@ -74,7 +75,7 @@
 }
 .work-index span { display: flex; align-items: center; gap: 14px; color: var(--ink-blue); }
 .work-index span::after { content: ""; height: 1px; width: 30px; background: currentColor; }
-.work-copy h3 { font-weight: 550; font-size: 38px; line-height: 1.16; margin: 18px 0 14px; text-wrap: balance; }
+.work-copy h3 { font-weight: 610; font-size: 38px; line-height: 1.16; margin: 18px 0 14px; text-wrap: balance; }
 .work-copy h3 + p { max-width: 47ch; color: #364358; font-size: 17px; line-height: 1.56; text-wrap: pretty; }
 .work-stack { margin: 20px 0 12px; color: #586981; font-size: 14px; font-weight: 510; }
 .work-link { gap: 9px; color: var(--ink-blue); }
@@ -91,10 +92,6 @@
   color: #162437;
   font: 500 15px/1.45 var(--nf-sans);
 }
-.case-visual.nf-video-card { color: white; }
-.nf-video-title strong { font-weight: 520; }
-.nf-video-foot .film-chapters button { font-size: 12px; color: #b7c5d7; }
-.nf-video-foot .film-chapters button[aria-current] { color: #fff; }
 
 /* All three previews share one sticky grid area. On narrow screens each stays with its own text. */
 .work-list.is-linked .work-entry { display: contents; }
@@ -138,7 +135,7 @@
   z-index: 1;
 }
 
-.case-cart, .case-inbox {
+.case-phone, .case-cart, .case-inbox {
   min-height: 340px;
   aspect-ratio: 1.48;
   display: grid;
@@ -151,7 +148,7 @@
   justify-items: end;
   padding: 5%;
 }
-.case-cart img {
+.case-phone img, .case-cart img {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -159,6 +156,96 @@
   object-fit: cover;
   z-index: -1;
 }
+/* A catalog choice changes the same demo deal. The film only opens on request. */
+.case-phone {
+  align-items: center;
+  justify-items: end;
+  background: #020512;
+  color: #fff;
+}
+.case-phone img { object-position: 54% center; }
+.phone-config {
+  width: 43%;
+  margin-right: 4%;
+  font-family: "Story Manrope", var(--nf-sans);
+}
+.phone-city { color: #b6c8e8; font-size: 14px; margin-bottom: 8px; }
+.phone-config strong { font-weight: 570; font-size: 26px; line-height: 1.24; }
+.phone-capacity {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: min(212px, 100%);
+  padding: 3px;
+  margin-block: 21px 24px;
+  border-radius: 8px;
+  background: #ffffff19;
+  box-shadow: inset 0 0 0 1px #ffffff18;
+}
+.phone-capacity button {
+  min-height: 40px;
+  padding: 4px 0;
+  color: #ced7e9;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 610;
+  transition: background .2s, color .2s;
+}
+.phone-capacity button:hover { color: #fff; background: #ffffff0f; }
+.phone-capacity button[aria-pressed=true] { color: #08142b; background: #f7faff; }
+.phone-price { font-size: 34px; font-weight: 570; line-height: 1.4; }
+.phone-stock { color: #a6e2d4; font-size: 14px; margin-top: 2px; }
+.phone-deal {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #bacbe73d;
+  color: #c9d4e7;
+  font-size: 14px;
+}
+.phone-memory::before { content: " · "; }
+.phone-memory span { display: none; }
+.phone-deal b { color: #fff; font-weight: 600; white-space: nowrap; }
+.phone-deal .icon { color: #87b4ff; }
+.film-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  gap: 8px;
+  color: var(--nf-ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+.film-open time { color: #586981; font-size: 13px; font-weight: 500; }
+.film-open .icon {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: var(--nf-ink);
+  color: white;
+  fill: currentColor;
+  padding: 9px 8px 9px 10px;
+  transition: background .2s;
+}
+.film-open:is(:hover, :focus-visible) .icon { background: var(--ink-blue); }
+@media (prefers-reduced-motion: no-preference) {
+  .case-phone img { transform: scale(1.055); transition: transform 1.25s var(--nf-ease); }
+  .is-active .case-phone img { transform: scale(1); }
+}
+.film-dialog {
+  width: min(920px, calc(100% - 28px));
+  padding: 18px 22px;
+  border-radius: 8px;
+  background-color: #0c1019;
+  font: 500 15px/1.5 "Story Manrope", var(--nf-sans);
+}
+.film-dialog-bar { margin-bottom: 13px; }
+.film-dialog h2 { font: 570 20px/1.25 "Story Manrope", var(--nf-sans); letter-spacing: 0; text-transform: none; }
+.film-dialog .nf-icon-btn { flex: 0 0 38px; height: 38px; }
+.film-dialog :is(button, summary) { cursor: pointer; }
+
 .order-slip {
   background: #ffffffef;
   backdrop-filter: blur(14px);
@@ -317,16 +404,23 @@
 .nf-contact-home .nf-footer-col a:hover { color: #c7ddff; }
 
 @media (max-width: 1220px) {
-  .work-heading h2, .connect h2 { font-size: 62px; }
+  .connect h2 { font-size: 62px; }
   .work-copy h3 { font-size: 32px; }
   .work-copy h3 + p { font-size: 16px; }
-  .nf-video-foot { padding: 9px 13px 10px; }
+  .phone-config { width: 44%; margin-right: 3%; }
+  .phone-config strong { font-size: 20px; }
+  .phone-price { font-size: 27px; }
+  .phone-capacity { margin-block: 16px; }
+  .phone-deal { margin-top: 16px; padding-top: 14px; gap: 5px; font-size: 13px; }
   .order-slip { padding: 5%; width: 57%; }
   .case-cart, .case-inbox { font-size: 14px; }
   .inbox-queue { padding: 7px; }
   .inbox-queue button { grid-template-columns: 28px 1fr; gap: 2px 6px; padding-inline: 5px; font-size: 14px; }
   .inbox-queue small { font-size: 11px; }
   .inbox-chat span { margin: 17px 0; }
+}
+@media (max-width: 1150px) {
+  .work-heading h2 { font-size: 48px; }
 }
 @media (max-width: 960px) {
   .nf-cases { padding-block: 116px; }
@@ -337,24 +431,35 @@
   .work-copy h3 { margin: 13px 0 10px; }
   .work-copy h3 + p { max-width: 56ch; }
   .work-stack { margin: 14px 0 5px; }
-  .work-heading h2, .connect h2 { font-size: 54px; }
+  .connect h2 { font-size: 54px; }
   .work-more { font-size: 14px; }
   .work-end { margin: 42px 0 0; }
   .work-heading .work-more .icon { width: 32px; height: 32px; padding: 6px; }
   .connect { padding-block: 116px; }
 }
+@media (max-width: 700px) {
+  .work-heading { gap: 12px 20px; margin-bottom: 22px; }
+  .work-heading h2 { font-size: 39px; }
+}
 @media (max-width: 680px) {
-  .work-heading { flex-direction: column; align-items: start; gap: 15px; margin-bottom: 24px; }
-  .work-heading h2 { font-size: 46px; }
-  .work-heading em { display: block; }
   .work-heading .work-more { min-height: 36px; }
   .work-copy h3 { font-size: 29px; }
   .work-stack { font-size: 13px; }
   .work-index, .work-actions, .work-link { font-size: 14px; }
-  .nf-video-foot .film-chapters button { font-size: 11px; }
-  .nf-video-bar, .nf-video-title { gap: 6px; }
-  .nf-video-title strong { font-size: 13px; }
-  .nf-video-title time { font-size: 11px; }
+  .film-dialog { padding: 10px 12px 16px; }
+  .film-dialog h2 { font-size: 16px; }
+  .film-dialog-bar { gap: 6px; margin-bottom: 8px; }
+  .film-chapters { gap: 5px; grid-template-columns: 1fr 1fr 1fr 1.18fr; }
+  .film-chapters button { font-size: 11px; }
+  .film-transcript { font-size: 13px; }
+  .case-phone { min-height: 302px; }
+  .phone-config { width: 43%; margin-right: 4%; }
+  .phone-config strong { font-size: 19px; }
+  .phone-price { font-size: 25px; }
+  .phone-city, .phone-stock, .phone-capacity button { font-size: 13px; }
+  .phone-deal { font-size: 12px; }
+  .phone-deal .icon { width: 15px; }
+  .film-open { font-size: 14px; gap: 6px; }
   .case-cart, .case-inbox { min-height: 295px; aspect-ratio: auto; }
   .case-cart { padding: 16px; }
   .order-slip { padding: 17px; width: max(215px, 56%); }
@@ -377,24 +482,63 @@
   .connect-actions { flex-direction: column; gap: 6px; }
   .connect-actions > * { min-height: 51px; font-size: 15px; }
 }
+@media (max-width: 580px) {
+  .nf-cases { padding-top: 87px; }
+  .nf-cases .nf-grid-with-rail { row-gap: 22px; }
+  .work-heading { position: relative; margin-bottom: 18px; }
+  .work-heading .work-more { position: absolute; top: -48px; right: 0; }
+}
+@media (max-width: 480px) {
+  .work-heading h2 { font-size: 36px; }
+  .case-phone {
+    aspect-ratio: auto;
+    min-height: 0;
+    grid-template-columns: 54% minmax(0, 1fr);
+    font-family: "Story Manrope", var(--nf-sans);
+  }
+  .case-phone img { position: static; grid-area: 1 / 1 / 2 / -1; height: auto; }
+  .phone-config { display: contents; }
+  .phone-selection { grid-area: 1 / 2; width: 100%; padding-right: 9%; }
+  .phone-config strong { display: block; text-wrap: balance; }
+  .phone-capacity { margin: 14px 0 0; }
+  .phone-result {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-top: 1px solid #ffffff20;
+    padding: 14px 18px;
+    background: #0c1220;
+  }
+  .phone-stock { grid-column: 1; }
+  .phone-deal { grid-area: 1 / 2 / 3; margin: 0; padding: 0; border: 0; font-size: 13px; }
+  .phone-deal .icon { display: none; }
+  .phone-memory { display: block; margin-top: 4px; font-size: 16px; text-align: right; }
+  .phone-memory::before { content: none; }
+  .phone-memory span { display: inline; font-size: 12px; }
+}
 @media (max-width: 410px) {
   .work-copy h3 { font-size: 26px; }
   .work-copy h3 + p { font-size: 15px; }
-  .nf-video-foot { padding: 9px; gap: 5px; }
-  .nf-video-title { flex-wrap: wrap; gap: 1px 5px; }
-  .nf-video-foot .film-chapters button { font-size: 10px; }
-  .nf-video-title strong { font-size: 12px; }
+  .phone-stock { font-size: 12px; }
+  .phone-capacity button { font-size: 12px; }
   .work-actions { gap: 0 14px; }
   .work-link { gap: 5px; }
   .inbox-queue button { font-size: 13px; }
   .order-replay { left: 12px; }
   .connect h2 { font-size: 35px; }
 }
+@media (max-width: 374px) {
+  .work-heading h2 { font-size: 30px; }
+  .phone-price { font-size: 22px; }
+  .phone-config strong { font-size: 18px; }
+  .phone-deal { font-size: 12px; }
+  .phone-result { padding: 12px 14px; }
+  .phone-memory { font-size: 14px; }
+}
 @media (max-width: 355px) {
-  .nf-video-foot .film-chapters { grid-template-columns: 1fr 1fr 1fr 1.16fr; gap: 4px; }
   .connect h2 { font-size: 31px; }
   .inbox-chat p { max-width: 92%; }
-  .work-heading h2 { font-size: 40px; }
-  .nf-video-title time { display: none; }
   .work-link { font-size: 13px; }
 }

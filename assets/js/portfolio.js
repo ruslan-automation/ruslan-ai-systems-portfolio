@@ -56,192 +56,62 @@
     });
   }
 
-  const video = document.querySelector("#story-video");
-  if (!video) return;
-
-  const pauseButton = document.querySelector("#film-pause");
-  const soundButton = document.querySelector("#film-sound");
   const dialog = document.querySelector("#film-dialog");
-  const fullFilm = document.querySelector("#full-film");
-  const filmOpen = document.querySelector(".film-open");
-  const chapterList = document.querySelector(".film-chapters");
+  if (!dialog) return;
 
-  const chapters = Array.from(chapterList.querySelectorAll("button"), (button) => ({
+  // The hero and the case share one player. Load the film only on request.
+  const video = dialog.querySelector("#full-film");
+  const fallback = dialog.querySelector(".film-fallback");
+  const chapterList = dialog.querySelector(".film-chapters");
+  const chapters = [...chapterList.querySelectorAll("button")].map(button => ({
     button,
     start: Number(button.dataset.start),
     still: Number(button.dataset.still),
   }));
 
-  const narrowFilm = matchMedia("(max-width: 640px)");
-  const filmUrl = "media/hero-bitrix-16x9-v11.mp4";
-  let userPaused = false;
-  let explicitPlayback = false;
-  let inView = false;
-  let covered = false;
-  let playingOnOpen = false;
-  let pendingSeek = null;
-
-  const icon = (button, name, label) => {
-    button.querySelector("use").setAttribute("href", `assets/icons/lucide.svg#${name}`);
-    button.setAttribute("aria-label", label);
-    button.title = label;
-  };
-
-  const playInline = () => {
-    if (!video.getAttribute("src")) video.src = filmUrl;
-    return video.play().catch(() => {});
-  };
-
-  const updatePlayback = () => {
-    const paused = video.paused || video.ended;
-    icon(pauseButton, paused ? "play" : "pause", paused ? "Воспроизвести видео" : "Приостановить видео");
-  };
-
-  const highlightChapterAt = (time) => {
-    chapters.forEach(({ button, start }, index) => {
-      const next = chapters[index + 1];
-      const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 32;
-      const end = next?.start ?? duration;
-      const progress = end > start ? Math.max(0, Math.min(1, (time - start) / (end - start))) : 0;
+  const updateChapters = () => {
+    const time = video.currentTime;
+    chapters.forEach(({ button, start }, i) => {
+      const end = chapters[i + 1]?.start ?? (video.duration || 32);
+      const progress = Math.max(0, Math.min(1, (time - start) / (end - start)));
       button.style.setProperty("--chapter-progress", progress);
-      if (time >= start && (!next || time < end)) {
-        button.setAttribute("aria-current", "step");
-      } else {
-        button.removeAttribute("aria-current");
-      }
+      if (time >= start && time < end) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
     });
   };
-
-  const updateChapters = () => {
-    const effectiveTime = pendingSeek !== null ? pendingSeek : video.currentTime;
-    highlightChapterAt(effectiveTime);
-  };
-
-  const seekInline = (time) => {
-    pendingSeek = time;
-    highlightChapterAt(time);
-    if (!video.getAttribute("src")) {
-      video.preload = "auto";
-      video.src = filmUrl;
-    }
-    if (video.readyState >= 1) {
-      try {
-        video.currentTime = time;
-        pendingSeek = null;
-      } catch {}
-    }
-  };
-
-  video.addEventListener("loadedmetadata", () => {
-    if (pendingSeek !== null) {
-      try {
-        video.currentTime = pendingSeek;
-      } catch {}
-      pendingSeek = null;
-    }
-    updateChapters();
-  });
-
-  video.addEventListener("seeked", () => {
-    pendingSeek = null;
-    updateChapters();
-  });
-
-  video.addEventListener("timeupdate", () => {
-    if (pendingSeek === null) updateChapters();
-  });
-
+  video.addEventListener("timeupdate", updateChapters);
+  video.addEventListener("seeked", updateChapters);
   chapters.forEach(({ button, start, still }) => {
-    button.addEventListener("click", () => seekInline(video.paused ? still : start));
+    button.addEventListener("click", () => {
+      video.currentTime = video.paused ? still : start;
+      updateChapters();
+    });
   });
 
-  updateChapters();
-  chapterList.hidden = false;
-  document.querySelector(".film-controls").hidden = false;
-  video.loop = true;
-  video.muted = true;
-  video.addEventListener("play", updatePlayback);
-  video.addEventListener("pause", updatePlayback);
-  video.addEventListener("ended", updatePlayback);
-  video.addEventListener("error", updatePlayback);
-
-  pauseButton.addEventListener("click", () => {
-    if (video.paused) {
-      userPaused = false;
-      explicitPlayback = true;
-      playInline();
-    } else {
-      userPaused = true;
-      video.pause();
-    }
+  video.addEventListener("error", () => {
+    fallback.hidden = false;
+    video.hidden = chapterList.hidden = true;
   });
-
-  const soundEnabled = () => !video.muted && video.volume > 0;
-  video.addEventListener("volumechange", () => {
-    const audible = soundEnabled();
-    soundButton.setAttribute("aria-pressed", String(audible));
-    icon(soundButton, audible ? "volume-2" : "volume-x", audible ? "Выключить звук" : "Включить звук");
-  });
-
-  soundButton.addEventListener("click", () => {
-    video.muted = soundEnabled();
-    if (!video.muted && video.volume === 0) video.volume = 1;
-  });
-
-  const reconcilePlayback = () => {
-    if (document.hidden || !inView || covered || dialog?.open) video.pause();
-    else if (!userPaused && (explicitPlayback || (!motion.matches && !navigator.connection?.saveData))) {
-      playInline();
-    }
-  };
-
-  new IntersectionObserver(
-    ([entry]) => {
-      inView = entry.isIntersecting && entry.intersectionRatio >= 0.1;
-      reconcilePlayback();
-    },
-    { threshold: 0.1 },
-  ).observe(video);
-
-  document.addEventListener("visibilitychange", reconcilePlayback);
-  video.addEventListener("film-coverage", (event) => {
-    covered = event.detail;
-    reconcilePlayback();
-  });
-
-  motion.addEventListener("change", () => {
-    if (motion.matches) {
-      explicitPlayback = false;
-      video.pause();
-    } else reconcilePlayback();
-  });
-
-  filmOpen.addEventListener("click", () => {
-    const forcePlay = filmOpen.dataset.forcePlay === "1";
-    delete filmOpen.dataset.forcePlay;
-    playingOnOpen = forcePlay || !video.paused;
-    video.pause();
-    dialog.showModal();
-    document.body.classList.add("modal-open");
-    const portrait = narrowFilm.matches;
-    const fullUrl = portrait ? "media/hero-bitrix-9x16-v11.mp4" : filmUrl;
-    fullFilm.style.aspectRatio = portrait ? "9 / 16" : "16 / 9";
-    fullFilm.poster = portrait ? "assets/img/hero-bitrix-portrait-v5.webp" : video.poster;
-    fullFilm.preload = "auto";
-    if (fullFilm.getAttribute("src") !== fullUrl) fullFilm.src = fullUrl;
-    fullFilm.currentTime = forcePlay ? 0 : video.currentTime;
-    if (forcePlay) {
-      fullFilm.muted = false;
-      fullFilm.volume = 1;
-      fullFilm.play().catch(() => {
-        fullFilm.muted = true;
-        fullFilm.play().catch(() => {});
+  document.querySelectorAll('[aria-controls="film-dialog"]').forEach(opener => {
+    opener.addEventListener("click", () => {
+      const portrait = matchMedia("(max-width: 640px) and (orientation: portrait)").matches;
+      const url = portrait ? "media/hero-bitrix-9x16-v11.mp4" : "media/hero-bitrix-16x9-v11.mp4";
+      fallback.hidden = true;
+      video.hidden = chapterList.hidden = false;
+      fallback.querySelector("a").href = url;
+      video.style.aspectRatio = portrait ? "9 / 16" : "16 / 9";
+      video.poster = portrait ? "assets/img/hero-bitrix-portrait-v5.webp" : "assets/img/hero-bitrix-landscape-v5.webp";
+      if (video.error || video.getAttribute("src") !== url) video.src = url;
+      else video.currentTime = 0;
+      updateChapters();
+      dialog.showModal();
+      document.body.classList.add("modal-open");
+      video.play().catch(() => {
+        if (!dialog.open || video.error || video.muted) return;
+        video.muted = true;
+        video.play().catch(() => {});
       });
-    } else {
-      fullFilm.muted = video.muted;
-      fullFilm.volume = video.volume;
-      if (playingOnOpen) fullFilm.play().catch(() => {});
-    }
+    });
   });
 
   document.querySelector("#film-close").addEventListener("click", () => dialog.close());
@@ -256,20 +126,8 @@
   });
 
   dialog.addEventListener("close", () => {
-    const resume = !fullFilm.paused && !fullFilm.ended;
-    fullFilm.pause();
+    video.pause();
     document.body.classList.remove("modal-open");
-    if (fullFilm.readyState >= 1 && (video.getAttribute("src") || fullFilm.currentTime > 0)) {
-      seekInline(fullFilm.currentTime);
-    }
-    video.muted = fullFilm.muted;
-    video.volume = fullFilm.volume;
-    if (resume !== playingOnOpen) {
-      userPaused = !resume;
-      if (resume) explicitPlayback = true;
-    }
-    if (resume) reconcilePlayback();
-    filmOpen.focus({ preventScroll: true });
   });
 
   const process = document.querySelector("#process");

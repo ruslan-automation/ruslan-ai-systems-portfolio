@@ -654,17 +654,7 @@
     });
   }
 
-  /* 5. Hero Video Trigger delegates cleanly to portfolio.js fullscreen modal with immediate playback */
-  const heroVideoBtn = document.getElementById("hero-video-open");
-  const filmOpen = document.querySelector(".film-open");
-  if (heroVideoBtn && filmOpen) {
-    heroVideoBtn.addEventListener("click", () => {
-      filmOpen.dataset.forcePlay = "1";
-      filmOpen.click();
-    });
-  }
-
-  /* 6. Single-Open FAQ Accordion */
+  /* 5. Single-Open FAQ Accordion */
   const faqItems = [...document.querySelectorAll(".nf-faq-item")];
   faqItems.forEach((item) => {
     const btn = item.querySelector(".nf-faq-trigger");
@@ -687,7 +677,7 @@
     });
   });
 
-  /* 7. Smooth Ambient Cobalt Cursor Halo (Desktop fine pointer only) */
+  /* 6. Smooth Ambient Cobalt Cursor Halo (Desktop fine pointer only) */
   if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion.matches) {
     const halo = document.createElement("div");
     halo.className = "nf-cursor-halo";

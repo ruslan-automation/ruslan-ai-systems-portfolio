@@ -18,10 +18,10 @@
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=editorial" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=catalog" rel="stylesheet"/>
   <link href="assets/css/sites.css" rel="stylesheet"/>
   <link href="assets/css/stories.css?v=titanium" rel="stylesheet"/>
-  <link href="assets/css/editorial.css" rel="stylesheet"/>
+  <link href="assets/css/editorial.css?v=catalog" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script type="application/ld+json">
     {
@@ -62,9 +62,9 @@
     }
   </script>
   <script src="assets/js/demo-navigation.js?v=20261219a"></script>
-  <script defer src="assets/js/portfolio.js?v=edition"></script>
-  <script defer src="assets/js/neurofam.js?v=edition"></script>
-  <script defer src="assets/js/editorial.js"></script>
+  <script defer src="assets/js/portfolio.js?v=catalog"></script>
+  <script defer src="assets/js/neurofam.js?v=catalog"></script>
+  <script defer src="assets/js/editorial.js?v=catalog"></script>
   <script defer src="assets/js/sites.js"></script>
   <script defer src="assets/js/stories.js?v=titanium"></script>
 </head>
@@ -141,7 +141,7 @@
                 <img src="assets/img/ruslan-hero-cobalt.webp" width="1200" height="2150" alt="Руслан Зайнуллин"/>
               </div>
             </div>
-            <button type="button" class="nf-hero-video-pill" id="hero-video-open" aria-controls="film-dialog">
+            <button type="button" class="nf-hero-video-pill" id="hero-video-open" aria-controls="film-dialog" aria-haspopup="dialog">
               <span class="nf-play-dot" aria-hidden="true">
                 <svg class="icon small-icon"><use href="assets/icons/lucide.svg#play"></use></svg>
               </span>
@@ -164,51 +164,46 @@
 
         <div>
           <div class="work-heading" data-reveal="">
-            <h2 id="experience-title">Рабочие <em>внедрения</em></h2>
+            <h2 class="nf-display-h2" id="experience-title">Рабочие <span class="nf-accent">внедрения</span></h2>
             <a class="work-more" href="cases.html">Все 6 кейсов <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
           </div>
 
-          <div class="work-list">
+          <div class="work-list" id="film">
             <article class="work-entry is-active" aria-labelledby="tech-title">
               <div class="work-copy" id="experience-retail">
                 <p class="work-index"><span>01</span> Магазин техники</p>
-                <h3 id="tech-title">От запроса до сделки</h3>
-                <p>Покупатель меняет цвет или объём памяти. Бот заново сверяет цену и наличие в его городе, а менеджер получает обновлённую сделку без сброса стадии.</p>
+                <h3 id="tech-title">Из чата в Битрикс24</h3>
+                <p>Если покупатель меняет объём памяти, бот заново проверяет цену и наличие в его городе. Менеджер видит новый вариант в той же сделке.</p>
                 <p class="work-stack">Telegram · Битрикс24 · API каталога</p>
-                <a class="work-link" href="cases.html#experience-retail">Разбор кейса <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
+                <div class="work-actions">
+                  <a class="work-link" href="cases.html#experience-retail">Разбор кейса <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
+                  <button class="film-open" type="button" aria-controls="film-dialog" aria-haspopup="dialog" aria-label="Смотреть видео об интеграции с Битрикс24, 32 секунды" title="Смотреть видео">
+                    <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#play"></use></svg>
+                    Видео <time datetime="PT32S">0:32</time>
+                  </button>
+                </div>
               </div>
-                <figure class="case-visual nf-video-card" id="film">
-                  <div class="nf-video-screen">
-                    <video aria-label="Ролик: от сообщения клиента до передачи менеджеру" class="story-video" id="story-video" muted="" playsinline="" poster="assets/img/hero-bitrix-landscape-v5.webp" preload="none">
-                      <track kind="captions" label="Русские титры" src="media/hero-bitrix-ru-v10.vtt" srclang="ru"/>
-                    </video>
+              <figure class="case-visual case-phone" aria-label="Пример подбора смартфона на тестовых данных">
+                <img src="assets/img/phone-blue.webp" alt="Тёмно-синий iPhone 17 Pro Max" width="1536" height="1024" decoding="async">
+                <figcaption class="phone-config">
+                  <div class="phone-selection">
+                    <p class="phone-city">Демо · Омск</p>
+                    <strong>iPhone 17 Pro Max</strong>
+                    <div class="phone-capacity" role="group" aria-label="Объём памяти">
+                      <button type="button" aria-pressed="true" data-price="129990" data-stock="3">256 ГБ</button>
+                      <button type="button" aria-pressed="false" data-price="149990" data-stock="1">512 ГБ</button>
+                    </div>
                   </div>
-                  <figcaption class="nf-video-foot">
-                    <div class="film-chapters" role="group" aria-label="Этапы ролика" hidden="">
-                      <button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="story-video" aria-label="Этап 1: Запрос" title="01 · Запрос"><span>01 Запрос</span></button>
-                      <button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="story-video" aria-label="Этап 2: Каталог" title="02 · Каталог"><span>02 Каталог</span></button>
-                      <button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="story-video" aria-label="Этап 3: Сделка" title="03 · Сделка"><span>03 Сделка</span></button>
-                      <button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="story-video" aria-label="Этап 4: Менеджер" title="04 · Менеджер"><span>04 Менеджер</span></button>
-                    </div>
-                    <div class="nf-video-bar">
-                      <div class="nf-video-title">
-                        <strong>Telegram и Битрикс24</strong>
-                        <time datetime="PT32S">0:32</time>
-                      </div>
-                      <div class="nf-video-controls film-controls" hidden="">
-                        <button aria-label="Воспроизвести видео" class="nf-icon-btn" id="film-pause" title="Воспроизвести видео" type="button">
-                          <svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#play"></use></svg>
-                        </button>
-                        <button aria-label="Включить звук" aria-pressed="false" class="nf-icon-btn" id="film-sound" title="Включить звук" type="button">
-                          <svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#volume-x"></use></svg>
-                        </button>
-                        <button class="nf-icon-btn film-open" type="button" aria-haspopup="dialog" aria-controls="film-dialog" aria-label="Развернуть видео" title="Развернуть видео">
-                          <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
-                        </button>
-                      </div>
-                    </div>
-                  </figcaption>
-                </figure>
+                  <div class="phone-result" aria-live="polite" aria-atomic="true">
+                    <p class="phone-price">129 990 ₽</p>
+                    <p class="phone-stock">В наличии · 3 шт.</p>
+                    <p class="phone-deal">
+                      <svg aria-hidden="true" class="icon"><use href="assets/icons/lucide.svg#check-check"></use></svg>
+                      <span>Сделка №024<span class="phone-memory"><b>256 ГБ</b><span> · В работе</span></span></span>
+                    </p>
+                  </div>
+                </figcaption>
+              </figure>
             </article>
 
             <article class="work-entry" aria-labelledby="order-title">
@@ -781,7 +776,13 @@
     <video aria-label="Полный ролик об ИИ-ассистенте и CRM" controls="" id="full-film" playsinline="" poster="assets/img/hero-bitrix-landscape-v5.webp" preload="none">
       <track kind="captions" label="Русские титры" src="media/hero-bitrix-ru-v10.vtt" srclang="ru"/>
     </video>
-    <p>Демонстрационный ролик сценария интеграции каталога и Битрикс24.</p>
+    <p class="film-fallback" hidden>Не удалось запустить видео. <a href="media/hero-bitrix-16x9-v11.mp4">Открыть файл</a></p>
+    <div class="film-chapters" role="group" aria-label="Этапы ролика">
+      <button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="full-film" aria-label="Этап 1: Запрос" title="01 · Запрос">Запрос</button>
+      <button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="full-film" aria-label="Этап 2: Каталог" title="02 · Каталог">Каталог</button>
+      <button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="full-film" aria-label="Этап 3: Сделка" title="03 · Сделка">Сделка</button>
+      <button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="full-film" aria-label="Этап 4: Менеджер" title="04 · Менеджер">Менеджер</button>
+    </div>
     <details class="film-transcript">
       <summary>Сценарий ролика текстом</summary>
       <p>Клиент спрашивает в Telegram об iPhone 17 Pro Max на 256 ГБ в тёмно-синем цвете. Обращение появляется в Битрикс24. ИИ-ассистент уточняет город, проверяет комплектацию по каталогу и сохраняет параметры запроса в карточке сделки. Менеджер продолжает разговор с сохранёнными деталями.</p>

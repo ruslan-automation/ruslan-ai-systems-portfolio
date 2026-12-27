@@ -3,7 +3,6 @@
   if (!list) return;
   const entries = [...list.querySelectorAll(".work-entry")];
   const copies = entries.map(el => el.querySelector(".work-copy"));
-  const film = list.querySelector("#story-video");
   const slip = list.querySelector(".order-slip");
   const replay = list.querySelector(".order-replay");
   const wide = matchMedia("(min-width: 961px) and (min-height: 610px)");
@@ -11,12 +10,10 @@
   let current = -1;
   let frame = 0;
 
-  // Use the existing player's visibility gate so a manual pause survives the switch.
   function show(index) {
     if (index === current) return;
     current = index;
     entries.forEach((entry, i) => entry.classList.toggle("is-active", i === index));
-    film.dispatchEvent(new CustomEvent("film-coverage", { detail: wide.matches && index !== 0 }));
     slip.classList.toggle("play", index === 1 && !reduced.matches);
   }
 
@@ -55,6 +52,20 @@
       effect.play();
     }
   });
+
+  const capacityButtons = list.querySelectorAll(".phone-capacity button");
+  const result = list.querySelector(".phone-result");
+  capacityButtons.forEach(button => button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    capacityButtons.forEach(item => item.setAttribute("aria-pressed", item === button));
+    const { price, stock } = button.dataset;
+    result.querySelector(".phone-price").textContent = Number(price).toLocaleString("ru-RU") + " ₽";
+    result.querySelector(".phone-stock").textContent = "В наличии · " + stock + " шт.";
+    result.querySelector(".phone-deal b").textContent = button.textContent;
+    if (!reduced.matches) {
+      result.animate([{ transform: "translateY(4px)", opacity: .45 }, { transform: "none", opacity: 1 }], 260);
+    }
+  }));
 
   const chatButtons = list.querySelectorAll(".inbox-queue button");
   chatButtons.forEach(button => button.addEventListener("click", () => {
