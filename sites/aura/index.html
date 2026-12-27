@@ -4687,18 +4687,69 @@ function facade(){
  q('.down').onclick=()=>setFloor(floor-1)
  q('.plan').onclick=()=>enter(true)
  q('.enter').onclick=()=>enter(false)
- let dragMatrix
- function fromPoint(e){
-   const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(dragMatrix)
-   setFloor(1+(pos.y-levelY(1))*99/(levelY(100)-levelY(1)))
+ let pointerMatrix,lastHover,hoverFrame
+ function resetPointer(){
+   cancelAnimationFrame(hoverFrame)
+   pointerMatrix=lastHover=null
+ }
+ function towardControls(e){
+   const dx=e.clientX-lastHover.clientX,dy=e.clientY-lastHover.clientY
+   if(dx<0&&dy>0){
+     const row=q('.base .row').getBoundingClientRect()
+     const x=e.clientX+dx*(row.top-e.clientY)/dy
+     return x>=row.left&&x<=row.right
+   }
+   if(dx>0){
+     const rail=cue.getBoundingClientRect()
+     const y=e.clientY+dy*(rail.left-e.clientX)/dx
+     return y>=rail.top&&y<=rail.bottom
+   }
+   return false
+ }
+ function fromPoint(e,hover=false){
+   cancelAnimationFrame(hoverFrame)
+   // Keep the pointer anchored while the photo pans to reveal the lower floors.
+   pointerMatrix??=svg.getScreenCTM().inverse()
+   const {x,y}=new DOMPoint(e.clientX,e.clientY).matrixTransform(pointerMatrix)
+   // Follow the slope of each face, using the same reference decks as the beam.
+   const height=([cy,l,dl,m,r,dr])=>cy+(x<m?dl*clamp((m-x)/(m-l)):dr*clamp((x-m)/(r-m)))
+   const decks=art.decks
+   let i=1
+   while(i<decks.length-1&&height(decks[i])<y)i++
+   const a=decks[i-1],b=decks[i],ay=height(a)
+   const t=(y-ay)/(height(b)-ay)
+   const center=lerp(a[0],b[0],t)
+   if(hover&&(x<lerp(a[1],b[1],t)||x>lerp(a[4],b[4],t)||
+      center<levelY(100)-art.half||center>levelY(1)+art.half)){
+     return resetPointer()
+   }
+   const select=()=>{
+     lastHover=e
+     setFloor(1+(center-levelY(1))*99/(levelY(100)-levelY(1)))
+   }
+   if(!hover||!lastHover||!towardControls(e))return select()
+   // Only settle a diagonal move toward the controls if it stops on the tower.
+   let frames=0
+   function settle(){
+     if(++frames===5)select()
+     else hoverFrame=requestAnimationFrame(settle)
+   }
+   hoverFrame=requestAnimationFrame(settle)
  }
  svg.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0)return
-   dragMatrix=svg.getScreenCTM().inverse()
+   resetPointer()
    svg.setPointerCapture(e.pointerId)
    fromPoint(e)
  }
- svg.onpointermove=e=>{if(e.isPrimary&&svg.hasPointerCapture(e.pointerId))fromPoint(e)}
+ svg.onpointermove=e=>{
+   if(!e.isPrimary||state!=='home')return
+   if(svg.hasPointerCapture(e.pointerId))fromPoint(e)
+   else if(e.pointerType==='mouse'&&!e.buttons)fromPoint(e,true)
+ }
+ svg.onpointerleave=svg.onlostpointercapture=resetPointer
+ svg.onwheel=svg.onkeydown=resetPointer
+ addEventListener('resize',resetPointer)
  let scrollAt=-1e3
  el.onwheel=e=>{if(e.deltaY&&e.timeStamp-scrollAt>65){scrollAt=e.timeStamp;setFloor(floor-Math.sign(e.deltaY))}}
  return function renderFacade(){
