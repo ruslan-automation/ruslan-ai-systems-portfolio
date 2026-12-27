@@ -8,6 +8,16 @@
     }
   });
 
+  const warmup = new IntersectionObserver(entries => {
+    for (const {target: video, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      warmup.unobserve(video);
+      if (video.src || navigator.connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) continue;
+      video.preload = "auto";
+      video.src = video.dataset.src;
+    }
+  }, {rootMargin: "360px 0px"});
+
   for (const card of document.querySelectorAll(".nf-site")) {
     const video = card.querySelector("video");
     const button = card.querySelector("button");
@@ -65,6 +75,7 @@
       button.hidden = true;
     });
     offscreen.observe(card);
+    if (video.hasAttribute("data-warm")) warmup.observe(video);
   }
 
   document.addEventListener("visibilitychange", () => {
