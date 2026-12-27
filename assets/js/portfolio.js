@@ -2,7 +2,8 @@
   const copyButtons = document.querySelectorAll("[data-copy], #copy-email");
   copyButtons.forEach((btn) => {
     let timer = null;
-    const initialLabel = btn.textContent.trim();
+    const label = btn.querySelector("[aria-live]") || btn;
+    const initialLabel = label.textContent.trim();
     btn.addEventListener("click", async () => {
       const value = btn.dataset.copy || btn.dataset.email || "";
       if (!value) return;
@@ -22,15 +23,13 @@
         } catch {}
         area.remove();
       }
-      if (ok) {
-        btn.textContent = "Скопировано ✓";
-        btn.classList.add("is-copied");
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-          btn.textContent = initialLabel;
-          btn.classList.remove("is-copied");
-        }, 2200);
-      }
+      label.textContent = ok ? "Скопировано" : value;
+      btn.classList.toggle("is-copied", ok);
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        label.textContent = initialLabel;
+        btn.classList.remove("is-copied");
+      }, ok ? 2200 : 8000);
     });
   });
 

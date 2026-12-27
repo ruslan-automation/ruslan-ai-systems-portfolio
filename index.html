@@ -18,9 +18,10 @@
   <link as="font" crossorigin="" href="assets/fonts/oswald-cyrillic-700.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-cyrillic.woff2" rel="preload" type="font/woff2"/>
   <link as="font" crossorigin="" href="assets/fonts/onest-latin.woff2" rel="preload" type="font/woff2"/>
-  <link href="assets/css/neurofam.css?v=20261219a" rel="stylesheet"/>
+  <link href="assets/css/neurofam.css?v=editorial" rel="stylesheet"/>
   <link href="assets/css/sites.css" rel="stylesheet"/>
   <link href="assets/css/stories.css?v=titanium" rel="stylesheet"/>
+  <link href="assets/css/editorial.css" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script type="application/ld+json">
     {
@@ -61,8 +62,9 @@
     }
   </script>
   <script src="assets/js/demo-navigation.js?v=20261219a"></script>
-  <script defer src="assets/js/portfolio.js?v=20261219a"></script>
-  <script defer src="assets/js/neurofam.js?v=editorial"></script>
+  <script defer src="assets/js/portfolio.js?v=edition"></script>
+  <script defer src="assets/js/neurofam.js?v=edition"></script>
+  <script defer src="assets/js/editorial.js"></script>
   <script defer src="assets/js/sites.js"></script>
   <script defer src="assets/js/stories.js?v=titanium"></script>
 </head>
@@ -161,88 +163,118 @@
         </div>
 
         <div>
-          <div class="nf-section-top" data-reveal="">
-            <h2 class="nf-display-h2" id="experience-title">Рабочие<br/>внедрения<span class="nf-accent">.</span></h2>
-            <a class="nf-anchor-link" href="cases.html">Все 6 кейсов подробно →</a>
+          <div class="work-heading" data-reveal="">
+            <h2 id="experience-title">Рабочие <em>внедрения</em></h2>
+            <a class="work-more" href="cases.html">Все 6 кейсов <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
           </div>
 
-          <div class="nf-cases-split">
-            <div class="nf-cases-sticky" data-reveal="">
-              <figure class="nf-video-card" id="film">
-                <div class="nf-video-screen">
-                  <video aria-label="Ролик: от сообщения клиента до передачи менеджеру" class="story-video" id="story-video" muted="" playsinline="" poster="assets/img/hero-bitrix-landscape-v5.webp" preload="none">
-                    <track kind="captions" label="Русские титры" src="media/hero-bitrix-ru-v10.vtt" srclang="ru"/>
-                  </video>
+          <div class="work-list">
+            <article class="work-entry is-active" aria-labelledby="tech-title">
+              <div class="work-copy" id="experience-retail">
+                <p class="work-index"><span>01</span> Магазин техники</p>
+                <h3 id="tech-title">От запроса до сделки</h3>
+                <p>Покупатель меняет цвет или объём памяти. Бот заново сверяет цену и наличие в его городе, а менеджер получает обновлённую сделку без сброса стадии.</p>
+                <p class="work-stack">Telegram · Битрикс24 · API каталога</p>
+                <a class="work-link" href="cases.html#experience-retail">Разбор кейса <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
+              </div>
+                <figure class="case-visual nf-video-card" id="film">
+                  <div class="nf-video-screen">
+                    <video aria-label="Ролик: от сообщения клиента до передачи менеджеру" class="story-video" id="story-video" muted="" playsinline="" poster="assets/img/hero-bitrix-landscape-v5.webp" preload="none">
+                      <track kind="captions" label="Русские титры" src="media/hero-bitrix-ru-v10.vtt" srclang="ru"/>
+                    </video>
+                  </div>
+                  <figcaption class="nf-video-foot">
+                    <div class="film-chapters" role="group" aria-label="Этапы ролика" hidden="">
+                      <button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="story-video" aria-label="Этап 1: Запрос" title="01 · Запрос"><span>01 Запрос</span></button>
+                      <button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="story-video" aria-label="Этап 2: Каталог" title="02 · Каталог"><span>02 Каталог</span></button>
+                      <button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="story-video" aria-label="Этап 3: Сделка" title="03 · Сделка"><span>03 Сделка</span></button>
+                      <button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="story-video" aria-label="Этап 4: Менеджер" title="04 · Менеджер"><span>04 Менеджер</span></button>
+                    </div>
+                    <div class="nf-video-bar">
+                      <div class="nf-video-title">
+                        <strong>Telegram и Битрикс24</strong>
+                        <time datetime="PT32S">0:32</time>
+                      </div>
+                      <div class="nf-video-controls film-controls" hidden="">
+                        <button aria-label="Воспроизвести видео" class="nf-icon-btn" id="film-pause" title="Воспроизвести видео" type="button">
+                          <svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#play"></use></svg>
+                        </button>
+                        <button aria-label="Включить звук" aria-pressed="false" class="nf-icon-btn" id="film-sound" title="Включить звук" type="button">
+                          <svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#volume-x"></use></svg>
+                        </button>
+                        <button class="nf-icon-btn film-open" type="button" aria-haspopup="dialog" aria-controls="film-dialog" aria-label="Развернуть видео" title="Развернуть видео">
+                          <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </figcaption>
+                </figure>
+            </article>
+
+            <article class="work-entry" aria-labelledby="order-title">
+              <div class="work-copy" id="experience-ecommerce">
+                <p class="work-index"><span>02</span> Товары для сна</p>
+                <h3 id="order-title">Заказ и оплата в чате</h3>
+                <p>Бот собирает корзину и присылает ссылку на оплату. Сайт рассчитывает скидку и доставку, а в RetailCRM попадает один заказ, даже если покупатель подтвердил его дважды.</p>
+                <p class="work-stack">RetailCRM · API корзины · 25 групп сценариев</p>
+                <a class="work-link" href="cases.html#experience-ecommerce">Разбор кейса <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
+              </div>
+              <figure class="case-visual case-cart" aria-label="Пример оформления заказа на тестовых данных">
+                <img src="assets/img/linen.webp" alt="" loading="lazy" decoding="async">
+                <div class="order-slip">
+                  <div class="order-top"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#shopping-bag"></use></svg> Заказ <span>Демо</span></div>
+                  <dl>
+                    <div><dt>Подушка</dt><dd>4 900 ₽</dd></div>
+                    <div><dt>Наволочки</dt><dd>1 200 ₽</dd></div>
+                    <div><dt>Доставка</dt><dd>400 ₽</dd></div>
+                  </dl>
+                  <div class="order-total">К оплате <strong>6 500 ₽</strong></div>
+                  <p><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#check-check"></use></svg> Ссылка в чате</p>
                 </div>
-                <figcaption class="nf-video-foot">
-                  <div class="film-chapters" role="group" aria-label="Этапы ролика" hidden="">
-                    <button type="button" data-chapter="request" data-start="0" data-still="1.25" aria-controls="story-video" aria-label="Этап 1: Запрос" title="01 · Запрос"><span>01 Запрос</span></button>
-                    <button type="button" data-chapter="catalog" data-start="10.767" data-still="14.9" aria-controls="story-video" aria-label="Этап 2: Каталог" title="02 · Каталог"><span>02 Каталог</span></button>
-                    <button type="button" data-chapter="deal" data-start="16.017" data-still="20.4" aria-controls="story-video" aria-label="Этап 3: Сделка" title="03 · Сделка"><span>03 Сделка</span></button>
-                    <button type="button" data-chapter="handoff" data-start="22" data-still="24.8" aria-controls="story-video" aria-label="Этап 4: Менеджер" title="04 · Менеджер"><span>04 Менеджер</span></button>
-                  </div>
-                  <div class="nf-video-bar">
-                    <div class="nf-video-title">
-                      <strong>Из Telegram в Битрикс24</strong>
-                      <time datetime="PT32S">0:32</time>
-                    </div>
-                    <div class="nf-video-controls film-controls" hidden="">
-                      <button aria-label="Воспроизвести видео" class="nf-icon-btn" id="film-pause" title="Воспроизвести видео" type="button">
-                        <svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#play"></use></svg>
-                      </button>
-                      <button aria-label="Включить звук" aria-pressed="false" class="nf-icon-btn" id="film-sound" title="Включить звук" type="button">
-                        <svg aria-hidden="true" class="icon small-icon"><use href="assets/icons/lucide.svg#volume-x"></use></svg>
-                      </button>
-                      <button class="nf-icon-btn film-open" type="button" aria-haspopup="dialog" aria-controls="film-dialog" aria-label="Развернуть видео" title="Развернуть видео">
-                        <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
-                      </button>
-                    </div>
-                  </div>
-                </figcaption>
+                <button class="order-replay" type="button" aria-label="Повторить сборку заказа" title="Повторить сборку заказа" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#rotate-ccw"></use></svg></button>
               </figure>
-            </div>
+            </article>
 
-            <div class="nf-case-stack">
-              <article class="nf-case-card" id="experience-ecommerce" data-reveal="">
-                <div class="nf-case-top">
-                  <span class="nf-case-step">01 · ИНТЕРНЕТ-МАГАЗИН · RETAILCRM</span>
+            <article class="work-entry" aria-labelledby="inbox-title">
+              <div class="work-copy" id="experience-panel">
+                <p class="work-index"><span>03</span> Товары для дома</p>
+                <h3 id="inbox-title">Чат для менеджеров</h3>
+                <p>Менеджер открывает диалог из уведомления и видит, о чём покупатель уже говорил с ботом. Как только сотрудник вступает в разговор, бот замолкает.</p>
+                <p class="work-stack">Веб-панель · Shop-Script · Webasyst</p>
+                <div class="work-actions">
+                  <a class="work-link" href="cases.html?demo=panel#experience-panel">Открыть макет <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
+                  <a class="work-link" href="cases.html#experience-panel">Разбор кейса <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
                 </div>
-                <h3>Заказ и оплата<br/><span>прямо в чате</span></h3>
-                <p class="nf-case-body">Подбор по каталогу, пересчёт корзины по API, выдача ссылки на оплату и передача готового заказа в RetailCRM.</p>
-                <div class="nf-case-links">
-                  <a class="nf-case-link" href="cases.html#experience-ecommerce">Подробный разбор →</a>
+              </div>
+              <figure class="case-visual case-inbox" aria-label="Демонстрационные диалоги менеджера">
+                <figcaption><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#message-circle"></use></svg> Диалоги <small>Демо</small></figcaption>
+                <div class="inbox-queue" role="group" aria-label="Диалоги с покупателями">
+                  <button type="button" aria-pressed="true" aria-controls="chat-1"><span>А</span>Анна<small>Выбор цвета</small></button>
+                  <button type="button" aria-pressed="false" aria-controls="chat-2"><span>М</span>Михаил<small>Доставка</small></button>
+                  <button type="button" aria-pressed="false" aria-controls="chat-3"><span>О</span>Ольга<small>Комплект</small></button>
                 </div>
-                <span class="nf-card-watermark" aria-hidden="true">01</span>
-              </article>
-
-              <article class="nf-case-card" id="experience-retail" data-reveal="">
-                <div class="nf-case-top">
-                  <span class="nf-case-step">02 · МАГАЗИН ТЕХНИКИ · БИТРИКС24</span>
+                <div class="inbox-chat" id="chat-1">
+                  <p>А можно такой же плед в синем цвете?</p>
+                  <span>Бот передал чат менеджеру</span>
+                  <p>Да, есть тёмно-синий. Прислать фото?</p>
+                  <small>Менеджер · 14:26 <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#check-check"></use></svg></small>
                 </div>
-                <h3>Подбор техники<br/><span>в Битрикс24</span></h3>
-                <p class="nf-case-body">Сверка цены и наличия по модели, памяти и городу, заполнение карточки и бережное обновление действующей сделки.</p>
-                <div class="nf-case-links">
-                  <a class="nf-case-link" href="cases.html#experience-retail">Подробный разбор →</a>
+                <div class="inbox-chat" id="chat-2" hidden>
+                  <p>Можно получить заказ в субботу?</p>
+                  <span>Бот передал чат менеджеру</span>
+                  <p>Да, с 10 до 14 часов. Подойдёт?</p>
+                  <small>Менеджер · 14:18 <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#check-check"></use></svg></small>
                 </div>
-                <span class="nf-card-watermark" aria-hidden="true">02</span>
-              </article>
-
-              <article class="nf-case-card" id="experience-panel" data-reveal="">
-                <div class="nf-case-top">
-                  <span class="nf-case-step">03 · ТОВАРЫ ДЛЯ ДОМА · ВЕБ-ПАНЕЛЬ ЧАТОВ</span>
+                <div class="inbox-chat" id="chat-3" hidden>
+                  <p>К этим чашкам есть блюдца?</p>
+                  <span>Бот передал чат менеджеру</span>
+                  <p>Да, в той же коллекции. Добавить пару?</p>
+                  <small>Менеджер · 14:05 <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#check-check"></use></svg></small>
                 </div>
-                <h3>Рабочее окно<br/><span>для менеджеров</span></h3>
-                <p class="nf-case-body">Очереди «Все / Мои / Непрочитанные», краткая сводка переписки и передача чата сотруднику с остановкой автоответов.</p>
-                <div class="nf-case-links">
-                  <a class="nf-case-link nf-case-link--accent" href="cases.html?demo=panel#experience-panel">Открыть макет окна →</a>
-                  <a class="nf-case-link" href="cases.html#experience-panel">Разбор →</a>
-                </div>
-                <span class="nf-card-watermark" aria-hidden="true">03</span>
-              </article>
-
-              <a class="nf-cases-more" href="cases.html">Ещё 3 кейса: сеть студий, международная логистика и «Мой Класс» →</a>
-            </div>
+              </figure>
+            </article>
           </div>
+          <a class="work-more work-end" href="cases.html">Ещё 3 кейса: студии, логистика и образование <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#arrow-up-right"></use></svg></a>
         </div>
       </div>
     </section>
@@ -689,62 +721,19 @@
     </div>
   </main>
 
-  <footer class="nf-footer" id="contact" data-theme="dark">
-    <div class="nf-container">
-      <div class="nf-cta-band" data-reveal="">
-        <div>
-          <h2 class="nf-display-h2">Обсудим<br/><span class="nf-accent">вашу задачу</span></h2>
-          <p>Напишите в Telegram — разберём процесс и подберём рабочий сценарий.</p>
-          <button type="button" class="nf-matcher-toggle" id="nf-matcher-toggle" aria-expanded="false" aria-controls="nf-matcher">
-            Подобрать решение за 3 клика ↓
-          </button>
-        </div>
-        <div class="nf-cta-actions">
-          <a class="nf-btn" href="https://t.me/RuslanFZ?text=%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D0%BB%20%D0%B2%D0%B0%D1%88%20%D1%81%D0%B0%D0%B9%D1%82%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83." rel="noopener noreferrer" target="_blank">Написать в Telegram ↗</a>
-          <button type="button" class="nf-copy-link" data-copy="@RuslanFZ" aria-live="polite">Скопировать @RuslanFZ</button>
-        </div>
-
-        <div class="nf-matcher" id="nf-matcher" hidden="">
-          <div class="nf-matcher-groups">
-            <div class="nf-matcher-group">
-              <span>01 · Где общаются клиенты</span>
-              <div class="nf-matcher-pills" role="group" aria-label="Канал общения">
-                <button type="button" class="nf-matcher-pill" data-match-group="channel" data-val="Telegram / мессенджеры" aria-pressed="true">Telegram / мессенджеры</button>
-                <button type="button" class="nf-matcher-pill" data-match-group="channel" data-val="Чат на сайте" aria-pressed="false">Чат на сайте</button>
-              </div>
-            </div>
-            <div class="nf-matcher-group">
-              <span>02 · Система учёта</span>
-              <div class="nf-matcher-pills" role="group" aria-label="Система учёта">
-                <button type="button" class="nf-matcher-pill" data-match-group="crm" data-val="Битрикс24" aria-pressed="true">Битрикс24</button>
-                <button type="button" class="nf-matcher-pill" data-match-group="crm" data-val="amoCRM / YCLIENTS" aria-pressed="false">amoCRM / YCLIENTS</button>
-                <button type="button" class="nf-matcher-pill" data-match-group="crm" data-val="RetailCRM / каталог" aria-pressed="false">RetailCRM / каталог</button>
-                <button type="button" class="nf-matcher-pill" data-match-group="crm" data-val="База документов (PDF)" aria-pressed="false">База документов (PDF)</button>
-              </div>
-            </div>
-            <div class="nf-matcher-group">
-              <span>03 · Главная задача</span>
-              <div class="nf-matcher-pills" role="group" aria-label="Главная задача">
-                <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Заказы и чистые поля CRM" aria-pressed="true">Заказы и чистые поля CRM</button>
-                <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Онлайн-запись и контроль визитов" aria-pressed="false">Запись и контроль визитов</button>
-                <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Ответы по документам с цитатой" aria-pressed="false">Ответы по документам</button>
-                <button type="button" class="nf-matcher-pill" data-match-group="goal" data-val="Рабочее окно для менеджеров" aria-pressed="false">Окно для менеджеров</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="nf-matcher-output" aria-live="polite">
-            <small>Подобранный ориентир</small>
-            <strong id="nf-match-title">Подбор техники и сделка в Битрикс24</strong>
-            <p id="nf-match-desc">Связка мессенджера с каталогом и Битрикс24: проверка цены и наличия по городу, заполнение полей и бережное обновление действующей сделки.</p>
-            <div class="nf-matcher-links">
-              <a class="nf-btn" id="nf-match-tg" href="https://t.me/RuslanFZ" rel="noopener noreferrer" target="_blank">Отправить вводную в Telegram ↗</a>
-              <a class="nf-anchor-link" id="nf-match-case" href="cases.html#experience-retail">Открыть похожий кейс →</a>
-            </div>
-          </div>
+  <footer class="nf-footer nf-contact-home" id="contact" data-theme="dark">
+    <div class="connect" aria-labelledby="connect-title">
+      <canvas class="connect-wave" aria-hidden="true"></canvas>
+      <div class="nf-container" data-reveal="">
+        <h2 id="connect-title">Давайте обсудим<br><em>вашу задачу.</em></h2>
+        <p>Расскажите о проекте или предложите сотрудничество.</p>
+        <div class="connect-actions">
+          <a href="https://t.me/RuslanFZ" rel="noopener noreferrer" target="_blank"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#send"></use></svg> Написать в Telegram</a>
+          <button type="button" data-copy="rzaynullin108@gmail.com" title="rzaynullin108@gmail.com"><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#copy"></use></svg><span aria-live="polite">Скопировать почту</span></button>
         </div>
       </div>
-
+    </div>
+    <div class="nf-container">
       <div class="nf-footer-cols">
         <div class="nf-footer-brand">
           <a class="nf-brand" href="#top">ruslan<span>.</span></a>
