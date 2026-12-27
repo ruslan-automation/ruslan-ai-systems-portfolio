@@ -21,7 +21,7 @@
   <link href="assets/css/neurofam.css?v=catalog" rel="stylesheet"/>
   <link href="assets/css/sites.css" rel="stylesheet"/>
   <link href="assets/css/stories.css?v=titanium" rel="stylesheet"/>
-  <link href="assets/css/editorial.css?v=catalog" rel="stylesheet"/>
+  <link href="assets/css/editorial.css?v=inbox" rel="stylesheet"/>
   <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
   <script type="application/ld+json">
     {
@@ -242,29 +242,54 @@
                 </div>
               </div>
               <figure class="case-visual case-inbox" aria-label="Демонстрационные диалоги менеджера">
-                <figcaption><svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#message-circle"></use></svg> Диалоги <small>Демо</small></figcaption>
-                <div class="inbox-queue" role="group" aria-label="Диалоги с покупателями">
-                  <button type="button" aria-pressed="true" aria-controls="chat-1"><span>А</span>Анна<small>Выбор цвета</small></button>
-                  <button type="button" aria-pressed="false" aria-controls="chat-2"><span>М</span>Михаил<small>Доставка</small></button>
-                  <button type="button" aria-pressed="false" aria-controls="chat-3"><span>О</span>Ольга<small>Комплект</small></button>
-                </div>
-                <div class="inbox-chat" id="chat-1">
-                  <p>А можно такой же плед в синем цвете?</p>
-                  <span>Бот передал чат менеджеру</span>
-                  <p>Да, есть тёмно-синий. Прислать фото?</p>
-                  <small>Менеджер · 14:26 <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#check-check"></use></svg></small>
-                </div>
-                <div class="inbox-chat" id="chat-2" hidden>
-                  <p>Можно получить заказ в субботу?</p>
-                  <span>Бот передал чат менеджеру</span>
-                  <p>Да, с 10 до 14 часов. Подойдёт?</p>
-                  <small>Менеджер · 14:18 <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#check-check"></use></svg></small>
-                </div>
-                <div class="inbox-chat" id="chat-3" hidden>
-                  <p>К этим чашкам есть блюдца?</p>
-                  <span>Бот передал чат менеджеру</span>
-                  <p>Да, в той же коллекции. Добавить пару?</p>
-                  <small>Менеджер · 14:05 <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#check-check"></use></svg></small>
+                <figcaption class="inbox-nav">
+                  <div class="inbox-title">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/lucide.svg#message-circle"></use></svg>
+                    Диалоги <small>Демо</small>
+                  </div>
+                  <div class="inbox-queue" role="group" aria-label="Диалоги с покупателями">
+                    <button type="button" aria-pressed="true" aria-controls="chat-1">
+                      <span class="inbox-avatar" aria-hidden="true"></span>
+                      Анна <time>14:26</time>
+                      <small>Выбор цвета</small>
+                    </button>
+                    <button type="button" aria-pressed="false" aria-controls="chat-2">
+                      <span class="inbox-avatar" aria-hidden="true"></span>
+                      Михаил <time>14:18</time>
+                      <small>Доставка</small>
+                    </button>
+                    <button type="button" aria-pressed="false" aria-controls="chat-3">
+                      <span class="inbox-avatar" aria-hidden="true"></span>
+                      Ольга <time>14:05</time>
+                      <small>Комплект</small>
+                    </button>
+                  </div>
+                </figcaption>
+                <div class="inbox-thread" aria-live="polite" aria-atomic="true">
+                  <div class="inbox-chat" id="chat-1">
+                    <p><span>Анна <time>14:24</time></span>А такой плед есть в синем цвете?</p>
+                    <small>Бот передал чат менеджеру</small>
+                    <p>
+                      <span>Менеджер <time>14:26</time><svg class="icon" aria-label="Прочитано" role="img"><use href="assets/icons/lucide.svg#check-check"></use></svg></span>
+                      Да, вот тёмно-синий вариант.
+                    </p>
+                  </div>
+                  <div class="inbox-chat" id="chat-2" hidden>
+                    <p><span>Михаил <time>14:16</time></span>Доставите подарок в субботу?</p>
+                    <small>Бот передал чат менеджеру</small>
+                    <p>
+                      <span>Менеджер <time>14:18</time><svg class="icon" aria-label="Прочитано" role="img"><use href="assets/icons/lucide.svg#check-check"></use></svg></span>
+                      Да, с 10 до 14. Вам удобно?
+                    </p>
+                  </div>
+                  <div class="inbox-chat" id="chat-3" hidden>
+                    <p><span>Ольга <time>14:04</time></span>К чашкам есть блюдца?</p>
+                    <small>Бот передал чат менеджеру</small>
+                    <p>
+                      <span>Менеджер <time>14:05</time><svg class="icon" aria-label="Прочитано" role="img"><use href="assets/icons/lucide.svg#check-check"></use></svg></span>
+                      Да, они идут в комплекте.
+                    </p>
+                  </div>
                 </div>
               </figure>
             </article>
