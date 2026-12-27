@@ -143,10 +143,12 @@
   font-variant-numeric: tabular-nums;
 }
 .case-cart {
-  background: #1c2a38;
+  container-type: inline-size;
+  background: #090f17;
   align-items: center;
   justify-items: end;
-  padding: 5%;
+  font: 500 16px/1.32 "Story Manrope", var(--nf-sans);
+  color: #f9fbff;
 }
 .case-phone img, .case-cart img {
   position: absolute;
@@ -246,33 +248,49 @@
 .film-dialog .nf-icon-btn { flex: 0 0 38px; height: 38px; }
 .film-dialog :is(button, summary) { cursor: pointer; }
 
+/* Fade the pillow into the fabric behind the order, keeping the ribbon in view. */
+.case-cart img {
+  left: -3%;
+  object-position: 63% center;
+  mask-image: linear-gradient(to right, #000 34%, #0001 53%, #0005 84%, transparent);
+}
 .order-slip {
-  background: #ffffffef;
-  backdrop-filter: blur(14px);
-  border-radius: 6px;
-  width: 53%;
-  padding: 7% 5%;
-  box-shadow: 0 18px 30px #121e2c29;
+  --space: clamp(16px, 3.3cqw, 25px);
+  width: 43%;
+  margin-right: 5.5%;
 }
 .order-top, .order-slip dl div, .order-total, .order-slip p {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
 }
-.order-top { font-size: 18px; font-weight: 630; }
-.order-top span { color: #647284; font-size: 12px; font-weight: 480; margin-left: auto; }
+.order-top { font-size: 22px; font-weight: 550; }
+.order-top .icon { width: 22px; height: 22px; stroke-width: 1.6; }
+.order-top span { color: #c1ccda; font-size: 12px; margin-left: auto; font-weight: 480; }
 .order-slip dl {
-  margin: 18px 0 14px;
-  padding: 16px 0;
-  border-block: 1px solid #14254028;
+  margin-block: var(--space);
+  padding-block: var(--space);
+  border-block: 1px solid #e6efff30;
   display: grid;
-  gap: 10px;
+  gap: calc(var(--space) * .8);
 }
-.order-slip dl div, .order-total { justify-content: space-between; }
-.order-slip dt, .order-total { color: #516074; }
-.order-slip dd, .order-total strong { color: #121d2b; }
-.order-total strong { font-size: 22px; font-weight: 570; }
-.order-slip p { margin-top: 15px; color: #056148; font-size: 14px; }
+.order-slip dt { color: #ced7e3; }
+.order-slip .order-product dt { color: #fff; font-weight: 560; }
+.order-product small { display: block; margin-top: 3px; font-size: 12px; font-weight: 470; color: #c1ccda; }
+.order-product::before {
+  content: "";
+  flex: none;
+  width: clamp(46px, 9.5cqw, 68px);
+  aspect-ratio: 1.2;
+  background: url(../img/order-linen.webp) left center / 195% auto no-repeat;
+  filter: drop-shadow(0 3px 4px #01081152);
+}
+.order-product + .order-product::before { background-position: right center; background-size: 204% auto; }
+.order-slip dd, .order-total strong { margin-left: auto; white-space: nowrap; font-weight: 560; }
+.order-total strong { font-size: 32px; font-weight: 550; line-height: 1.12; }
+.order-slip p { margin-top: calc(var(--space) * .75); color: #94ead0; font-size: 14px; font-weight: 550; }
+.order-slip p .icon { width: 19px; height: 19px; }
+
 .order-replay {
   position: absolute;
   left: 18px;
@@ -283,18 +301,45 @@
   color: #fff;
   border: 1px solid #ffffff50;
   border-radius: 50%;
+  backdrop-filter: blur(12px);
   display: grid;
   place-items: center;
 }
 .order-replay:hover { background: #101623; }
+@container (max-width: 560px) {
+  .case-cart img {
+    left: -2%;
+    object-position: 60% center;
+    mask-image: linear-gradient(to right, #000 30%, #0001 49%, #0005 84%, transparent);
+  }
+  .order-slip { width: max(209px, 46%); margin-right: 4.5%; font-size: 14px; }
+  .order-top { font-size: 19px; }
+  .order-total strong { font-size: 27px; }
+  .order-slip p { font-size: 13px; }
+  .order-product small { font-size: 11px; }
+}
+@container (max-width: 415px) {
+  .case-cart img {
+    left: 0;
+    height: 63cqw;
+    object-position: 50% 40%;
+    mask-image: linear-gradient(to bottom, #000 40%, transparent 81%);
+  }
+  .order-slip { width: 100%; margin: 42cqw 0 0; padding: 14px 6% 22px; font-size: 15px; }
+  .order-slip dl { gap: 12px; }
+  .order-top { font-size: 20px; }
+  .order-product::before { width: 52px; }
+  .order-product small { font-size: 12px; }
+  .order-replay { inset: 15px 15px auto auto; }
+}
 @keyframes enter-row {
   from { transform: translateY(8px); opacity: 0; }
 }
-.order-slip.play :is(dl div, .order-total, p) { animation: enter-row .48s both; }
-.order-slip.play dl div:nth-child(2) { animation-delay: .34s; }
-.order-slip.play dl div:nth-child(3) { animation-delay: .68s; }
-.order-slip.play .order-total { animation-delay: 1.07s; }
-.order-slip.play p { animation-delay: 1.63s; }
+.order-slip.play :is(dl div, .order-total, p) { animation: enter-row .42s var(--nf-ease) both; }
+.order-slip.play dl div:nth-child(2) { animation-delay: .16s; }
+.order-slip.play dl div:nth-child(3) { animation-delay: .32s; }
+.order-slip.play .order-total { animation-delay: .5s; }
+.order-slip.play p { animation-delay: .78s; }
 
 /* Each conversation pairs a portrait with a product in the same column of the image. */
 .case-inbox {
@@ -518,8 +563,6 @@
   .phone-price { font-size: 27px; }
   .phone-capacity { margin-block: 16px; }
   .phone-deal { margin-top: 16px; padding-top: 14px; gap: 5px; font-size: 13px; }
-  .order-slip { padding: 5%; width: 57%; }
-  .case-cart { font-size: 14px; }
 }
 @media (max-width: 1150px) {
   .work-heading h2 { font-size: 48px; }
@@ -562,11 +605,6 @@
   .phone-deal { font-size: 12px; }
   .phone-deal .icon { width: 15px; }
   .film-open { font-size: 14px; gap: 6px; }
-  .case-cart { min-height: 295px; aspect-ratio: auto; padding: 16px; }
-  .order-slip { padding: 17px; width: max(215px, 56%); }
-  .order-slip dl { padding-block: 11px; gap: 8px; margin: 12px 0; }
-  .order-total strong { font-size: 20px; }
-  .order-slip p { margin-top: 10px; }
 
   .connect { padding-block: 112px 86px; }
   .connect-wave { opacity: .63; }
@@ -582,7 +620,7 @@
   .work-heading .work-more { position: absolute; top: -48px; right: 0; }
 }
 @media (max-width: 480px) {
-  .case-inbox { aspect-ratio: auto; }
+  .case-cart, .case-inbox { aspect-ratio: auto; }
   .work-heading h2 { font-size: 36px; }
   .case-phone {
     aspect-ratio: auto;
@@ -619,7 +657,6 @@
   .phone-capacity button { font-size: 12px; }
   .work-actions { gap: 0 14px; }
   .work-link { gap: 5px; }
-  .order-replay { left: 12px; }
   .connect h2 { font-size: 35px; }
 }
 @media (max-width: 374px) {
